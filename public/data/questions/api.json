@@ -1,0 +1,1448 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "skillset": "api",
+  "note": "Approved questions are served to users. The batch generator appends new ones with status pending_review; run npm run pool:index after editing.",
+  "questions": [
+    {
+      "id": "api-beg-01",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "HTTP status codes",
+      "question": "A POST to /orders successfully creates a new order. Which status code is most appropriate?",
+      "options": {
+        "A": "200 OK",
+        "B": "201 Created",
+        "C": "204 No Content",
+        "D": "302 Found"
+      },
+      "correct_answer": "B",
+      "explanation": "201 states that a new resource was created and conventionally carries a Location header pointing at it. 200 OK is the frequent shortcut — it is not wrong enough to break clients, but it loses the explicit 'a resource now exists here' signal that 201 gives.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-02",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "HTTP method semantics",
+      "question": "What does it mean that GET is a safe method?",
+      "options": {
+        "A": "It is encrypted by default",
+        "B": "It cannot return an error",
+        "C": "It is not expected to change server state, so it can be repeated, cached and prefetched",
+        "D": "It requires authentication"
+      },
+      "correct_answer": "C",
+      "explanation": "Safety is about side effects: because GET should only read, infrastructure and browsers are free to cache, retry and prefetch it. Confusing safe with 'encrypted' is common — transport security is HTTPS's job and is entirely independent of method semantics.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-03",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "PUT versus PATCH",
+      "question": "You need to update only a user's email address, leaving all other fields untouched. Which method fits best?",
+      "options": {
+        "A": "PATCH, sending only the changed field",
+        "B": "PUT, sending only the changed field",
+        "C": "POST to /users/update",
+        "D": "DELETE followed by POST"
+      },
+      "correct_answer": "A",
+      "explanation": "PATCH is defined for partial modification, so sending just the email is exactly its purpose. PUT with only one field is the dangerous near-answer: PUT means replace the resource, so a strict implementation will clear every field you omitted.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-04",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "REST resource design",
+      "question": "Which URL best follows REST conventions for retrieving the orders belonging to customer 42?",
+      "options": {
+        "A": "GET /getOrdersByCustomer?id=42",
+        "B": "GET /customers/42/orders",
+        "C": "POST /orders/fetch with a body of {\"customerId\": 42}",
+        "D": "GET /api?action=orders&customer=42"
+      },
+      "correct_answer": "B",
+      "explanation": "REST identifies resources with nouns in a hierarchy and uses the HTTP method for the action, so /customers/42/orders reads as 'the orders of customer 42'. /getOrdersByCustomer?id=42 is the most common alternative and puts the verb in the path, which is remote-procedure-call style rather than REST.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-05",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "HTTP headers",
+      "question": "What is the difference between the Content-Type and Accept request headers?",
+      "options": {
+        "A": "Content-Type describes the format of the body being sent; Accept states the formats the client can handle in the response",
+        "B": "They are aliases for the same thing",
+        "C": "Content-Type is for requests only; Accept is set by the server",
+        "D": "Accept describes the request body; Content-Type describes the response"
+      },
+      "correct_answer": "A",
+      "explanation": "Content-Type labels what you are sending, Accept negotiates what you want back — one describes the payload in hand, the other the payload you expect. The reversed answer is the usual slip; a useful anchor is that Content-Type always describes the message it appears on.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-01",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Authentication and authorisation responses",
+      "question": "A valid, authenticated token is sent to an endpoint the user's role is not permitted to use. What should the API return?",
+      "options": {
+        "A": "401 Unauthorized",
+        "B": "403 Forbidden",
+        "C": "404 Not Found",
+        "D": "400 Bad Request"
+      },
+      "correct_answer": "B",
+      "explanation": "403 means the server knows who you are and refuses the action anyway, which is exactly this case; 401 means authentication is missing or invalid, which it is not. 404 is a defensible deliberate choice in some designs — hiding a resource's existence from unauthorised callers — but it is a privacy hardening decision, not the semantically correct default.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-02",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Pagination",
+      "question": "An endpoint uses offset pagination. Users report that items are occasionally missing or duplicated while paging through a busy list. Why?",
+      "options": {
+        "A": "The page size is too large",
+        "B": "Rows inserted or deleted between page requests shift the offsets, so the window slides underneath the client",
+        "C": "The client is not sending the Accept header",
+        "D": "Offsets are always cached by proxies"
+      },
+      "correct_answer": "B",
+      "explanation": "Offset pagination is a positional window over a moving dataset, so concurrent writes shift every subsequent row — the standard remedy is cursor or keyset pagination anchored to a stable sort key. Page size is the tempting answer: a smaller page makes the effect less visible per request while leaving the underlying instability untouched.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-03",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Schema validation",
+      "question": "Your API tests assert only on specific field values. A release changes a field's type from number to string and no test fails until downstream clients break. What was missing?",
+      "options": {
+        "A": "More assertions on individual values",
+        "B": "Response schema validation asserting types, required fields and structure",
+        "C": "A longer timeout on the request",
+        "D": "Testing with more concurrent users"
+      },
+      "correct_answer": "B",
+      "explanation": "Schema validation checks the response's shape and types as a contract, catching structural drift that value assertions step straight past. Adding more value assertions is the natural instinct and would still have passed here, since the values themselves were unchanged — only their type was.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-04",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Idempotency",
+      "question": "A payment POST is retried after a network timeout and the customer is charged twice. Which design prevents this?",
+      "options": {
+        "A": "Changing the endpoint to use PUT",
+        "B": "Requiring a client-generated idempotency key, so the server returns the original result for a repeat of the same key",
+        "C": "Increasing the client's timeout",
+        "D": "Disabling client retries entirely"
+      },
+      "correct_answer": "B",
+      "explanation": "An idempotency key lets the server recognise the retry as the same logical operation and replay the original outcome instead of performing it again. Disabling retries is the closest alternative and trades a double charge for a worse failure mode — genuinely lost requests now silently fail with no recovery path.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-05",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Service virtualisation",
+      "question": "Your API tests depend on a third-party service that is slow, rate-limited and occasionally down. What is the most appropriate testing strategy?",
+      "options": {
+        "A": "Skip those tests whenever the third party is unavailable",
+        "B": "Stub the third party for functional tests, and run a small separate suite against the real service to detect contract drift",
+        "C": "Always call the real service so tests stay realistic",
+        "D": "Copy the third party's responses into permanent hard-coded fixtures and never revisit them"
+      },
+      "correct_answer": "B",
+      "explanation": "Stubbing makes the bulk of the suite fast and deterministic, while a small real-service suite still catches the day the provider changes its contract. Permanently frozen fixtures are the seductive shortcut: they give the same speed and hide provider changes indefinitely, so the first sign of drift is a production failure.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-01",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Contract testing",
+      "question": "In consumer-driven contract testing with a tool like Pact, what exactly is verified on the provider side?",
+      "options": {
+        "A": "That the provider's response satisfies the expectations recorded by each consumer's tests",
+        "B": "That the provider's performance meets its SLA",
+        "C": "That the provider's database schema matches the consumer's",
+        "D": "That both sides use the same programming language"
+      },
+      "correct_answer": "A",
+      "explanation": "Consumers publish the interactions they actually rely on, and provider verification replays those expectations against the real provider — so a breaking change is caught before deployment. Schema matching is the closest distractor: contracts are about the interface exchanged over the wire, and the provider's internal storage is deliberately none of the consumer's business.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-02",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "GraphQL risks",
+      "question": "Which risk is materially greater in a GraphQL API than in a comparable REST API?",
+      "options": {
+        "A": "Deeply nested or recursive client queries causing resource exhaustion and N+1 database access",
+        "B": "Incorrect use of HTTP status codes",
+        "C": "Missing TLS on the transport",
+        "D": "Inconsistent URL naming conventions"
+      },
+      "correct_answer": "A",
+      "explanation": "Because clients compose their own queries, a single request can demand an expensive nested traversal — which is why depth limiting, cost analysis and dataloader batching are standard GraphQL hardening. Status code misuse is a real GraphQL quirk, since most responses are 200 regardless of errors, but it is a client-handling annoyance rather than an availability risk.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-03",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "API versioning",
+      "question": "You must add a required field to a request body used by dozens of external clients. What is the safest approach?",
+      "options": {
+        "A": "Add it as required immediately; clients should keep up",
+        "B": "Introduce it as optional with a defined default, communicate a deprecation timeline, and make it required only in a new version",
+        "C": "Add it as required but return 200 when it is missing",
+        "D": "Create an entirely new API product"
+      },
+      "correct_answer": "B",
+      "explanation": "Additive-optional first is the definition of a backward-compatible change: existing clients keep working while new ones adopt the field, and the hard requirement lands in a version clients opt into. Returning 200 when the field is missing is the worst option — it presents success while the request was not processed as intended, which is far harder to detect than a clean error.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-04",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Rate limiting",
+      "question": "A downstream API returns 429 with a Retry-After header. What should you verify in the calling service's tests?",
+      "options": {
+        "A": "That the caller retries immediately to minimise latency",
+        "B": "That the caller honours Retry-After, applies backoff with jitter, caps its attempts and surfaces a clear failure when exhausted",
+        "C": "That the caller treats 429 as a permanent failure and stops calling",
+        "D": "That the caller switches to a different HTTP method"
+      },
+      "correct_answer": "B",
+      "explanation": "429 is a request to slow down, so correct behaviour is to wait as instructed, add jitter to avoid synchronised retry storms, bound the attempts and fail visibly rather than silently. Treating 429 as permanent is the closest distractor and over-corrects — it is explicitly a temporary condition, and giving up turns a brief throttle into an outage.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-05",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Eventual consistency",
+      "question": "A POST returns 202 Accepted; the created record appears via GET a few seconds later. Your test asserts immediately after the POST and fails intermittently. What is the correct test design?",
+      "options": {
+        "A": "Add a fixed three-second sleep before asserting",
+        "B": "Change the API to be synchronous so the test can assert immediately",
+        "C": "Poll the read endpoint until the expected state appears or a bounded timeout expires, and assert on the eventual state",
+        "D": "Assert against the database directly, bypassing the API"
+      },
+      "correct_answer": "C",
+      "explanation": "202 is an explicit promise of asynchronous processing, so the test must express eventual consistency — poll to a bounded timeout and assert the settled state. Reading the database directly is the tempting shortcut: it removes the flake and also stops testing the API contract clients actually depend on, so a broken read path would now pass.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-06",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Path and query parameters",
+      "question": "When should a value go in the path rather than the query string?",
+      "options": {
+        "A": "When it identifies the specific resource, such as the order id in /orders/1043 — query parameters are for filtering, sorting and pagination",
+        "B": "When the value is a number",
+        "C": "When the value is short",
+        "D": "When the request is a GET"
+      },
+      "correct_answer": "A",
+      "explanation": "The path identifies what you are addressing while the query modifies how the collection is presented, which keeps URLs predictable and cacheable. Choosing based on whether the value is a number is the closest superficial rule and misses the semantic distinction entirely, since ids can be strings and filters can be numeric.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-07",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "DELETE semantics",
+      "question": "A DELETE request to /orders/1043 succeeds. The client repeats the same request. What should happen?",
+      "options": {
+        "A": "The API should return 500, since the resource is gone",
+        "B": "The API should recreate and then delete the resource",
+        "C": "The API should return 404 or 204 — DELETE is idempotent, so repeating it must not cause an error or a different side effect",
+        "D": "The API should return 400 for an invalid request"
+      },
+      "correct_answer": "C",
+      "explanation": "Idempotency means the second call leaves the system in the same state, so either 404 for a missing resource or 204 for a no-op is acceptable, and neither is an error condition. Returning 500 is the response some implementations produce and wrongly signals a server fault for an entirely normal client retry.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-08",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "400 versus 422",
+      "question": "A request body is valid JSON but the 'email' field contains 'not-an-email'. Which status code is most appropriate?",
+      "options": {
+        "A": "400 Bad Request",
+        "B": "422 Unprocessable Content, since the syntax is fine but the content fails validation",
+        "C": "500 Internal Server Error",
+        "D": "404 Not Found"
+      },
+      "correct_answer": "B",
+      "explanation": "422 distinguishes well-formed but semantically invalid content from a malformed request, which helps clients tell a parsing problem from a validation problem. 400 is widely used for both and is not wrong in practice, which is precisely why many APIs lose the useful distinction.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-09",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "API documentation",
+      "question": "What is an OpenAPI specification used for?",
+      "options": {
+        "A": "It measures the API's performance",
+        "B": "It is a machine-readable description of the API's endpoints, parameters, schemas and responses, used to generate documentation, clients, mock servers and validation",
+        "C": "It is a security standard for authenticating APIs",
+        "D": "It records which teams consume the API"
+      },
+      "correct_answer": "B",
+      "explanation": "Because it is machine-readable, one specification drives documentation, generated clients, mocks and automated response validation from a single source of truth. Assuming it is a security standard is the closest misconception and confuses the description of the interface with the mechanisms that protect it.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-10",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Authentication schemes",
+      "question": "An API expects the header 'Authorization: Bearer eyJhbGciOi...'. What kind of credential is this?",
+      "options": {
+        "A": "A basic authentication username and password",
+        "B": "A bearer token — typically a JWT — where possession of the token alone grants access",
+        "C": "An API key tied to the client's IP address",
+        "D": "A session cookie"
+      },
+      "correct_answer": "B",
+      "explanation": "Bearer means exactly what it says: whoever holds the token can use it, which is why transport security and short lifetimes matter so much. Basic authentication is the closest alternative scheme and sends base64-encoded credentials rather than an issued token.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-11",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Timeouts",
+      "question": "Why should an API client always set an explicit timeout?",
+      "options": {
+        "A": "To reduce the number of requests sent",
+        "B": "To comply with REST principles",
+        "C": "Because without one, a hung server can leave the client waiting indefinitely, exhausting its connections and threads and propagating the failure upstream",
+        "D": "Because the server requires it"
+      },
+      "correct_answer": "C",
+      "explanation": "An unbounded wait converts a slow dependency into your own outage, since every waiting request holds resources that nothing releases. Compliance with REST principles is the closest formal-sounding rationale and has nothing to do with timeouts, which are a resilience concern rather than an architectural style.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-12",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "500 versus 503",
+      "question": "What is the difference between 500 and 503?",
+      "options": {
+        "A": "500 indicates an unexpected server-side failure; 503 indicates the service is temporarily unavailable, such as overloaded or under maintenance, and is often retryable",
+        "B": "500 is for GET requests and 503 for POST requests",
+        "C": "500 means the client sent bad data; 503 means the server is offline permanently",
+        "D": "They are interchangeable"
+      },
+      "correct_answer": "A",
+      "explanation": "The distinction tells a client whether retrying is sensible, and 503 may include a Retry-After header indicating when to try again. Treating them as interchangeable is common in implementations and removes the signal a well-behaved client needs to decide between retrying and failing.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-13",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Required and optional fields",
+      "question": "An API documents 'phone' as optional. Which tests should you run?",
+      "options": {
+        "A": "Only a request that includes phone",
+        "B": "Only a request that omits phone",
+        "C": "Requests that include it, omit it entirely, and send it as null or empty — since implementations often treat these three cases differently",
+        "D": "A request with phone set to a very long string only"
+      },
+      "correct_answer": "C",
+      "explanation": "Omitted, null and empty are three distinct inputs that frequently take different code paths, and a field being optional says nothing about how each is handled. Testing only the included case is the natural happy path and leaves the two conditions where optional-field defects actually appear untested.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-14",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Empty collections",
+      "question": "A search endpoint finds no matching results. What is the most appropriate response?",
+      "options": {
+        "A": "404 Not Found, since nothing was found",
+        "B": "200 OK with an empty array, since the collection resource exists and searching successfully returned zero matches",
+        "C": "204 No Content with no body",
+        "D": "400 Bad Request"
+      },
+      "correct_answer": "B",
+      "explanation": "The search succeeded and the answer happens to be empty, so 200 with an empty array lets clients handle results uniformly without special-casing. Returning 404 is the intuitive reading of 'nothing found' and conflates a missing endpoint or resource with a successful query that matched nothing.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-15",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Error response design",
+      "question": "What makes an API error response useful to the client developer?",
+      "options": {
+        "A": "A stack trace from the server",
+        "B": "A plain text message",
+        "C": "An HTTP status code alone",
+        "D": "A consistent structure with a machine-readable error code, a human-readable message, and details identifying which field or condition failed"
+      },
+      "correct_answer": "D",
+      "explanation": "A stable machine-readable code lets clients branch on the error reliably, while field-level detail tells the user what to fix. A server stack trace is genuinely informative to a developer and must never be returned, since it leaks internal structure that assists an attacker.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-16",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Content negotiation",
+      "question": "A client sends 'Accept: application/xml' but the API only produces JSON. What should the API return?",
+      "options": {
+        "A": "200 with JSON, ignoring the header",
+        "B": "406 Not Acceptable, indicating it cannot produce a representation matching the request",
+        "C": "500 Internal Server Error",
+        "D": "415 Unsupported Media Type"
+      },
+      "correct_answer": "B",
+      "explanation": "406 is the defined response when no representation satisfies the Accept header, telling the client the problem is format negotiation. 415 is the closest status and applies to the request body's Content-Type being unsupported, which is the opposite direction of the exchange.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-17",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "JSON data types",
+      "question": "An API returns a monetary amount as the JSON number 19.99. What risk does this carry?",
+      "options": {
+        "A": "JSON does not support decimal numbers",
+        "B": "The number will be rounded to 20",
+        "C": "JSON numbers are typically parsed as binary floating point, which cannot represent many decimals exactly — so money is safer as an integer count of minor units or a string",
+        "D": "The value will be interpreted as a string"
+      },
+      "correct_answer": "C",
+      "explanation": "Floating point representation introduces tiny errors that accumulate across arithmetic, which is why financial APIs commonly use integer pence or a decimal string. Claiming JSON does not support decimals is the closest technical-sounding objection and is untrue — the format allows them, the parsing is where precision is lost.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-18",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "CRUD mapping",
+      "question": "Which HTTP method and path best represents 'update a customer's entire record'?",
+      "options": {
+        "A": "POST /customers/updateCustomer",
+        "B": "GET /customers/42?action=update",
+        "C": "PUT /customers/42 with the complete representation",
+        "D": "PATCH /customers/42 with the complete representation"
+      },
+      "correct_answer": "C",
+      "explanation": "PUT means replace the resource with the representation supplied, which is exactly a full update. PATCH with a complete body is the closest alternative and would work in most implementations, but PATCH signals partial modification, so PUT states the intent more accurately.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-19",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Negative testing",
+      "question": "Which negative test is most commonly omitted from API test suites?",
+      "options": {
+        "A": "Sending a request with no authentication",
+        "B": "Sending malformed JSON",
+        "C": "Sending an empty request body",
+        "D": "Sending valid data of the wrong type — a string where a number is expected, or an array where an object is expected"
+      },
+      "correct_answer": "D",
+      "explanation": "Type confusion frequently reaches deeper into the code than malformed JSON, which is usually rejected cleanly by the parser, and can produce unhandled exceptions or silent coercion. Missing authentication is the negative case most suites do cover, since it is the most obvious one to think of.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-20",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "HEAD and OPTIONS",
+      "question": "What is the OPTIONS method used for?",
+      "options": {
+        "A": "To retrieve a resource without its body",
+        "B": "To discover which methods and options are supported for a resource, and to perform the CORS preflight check in browsers",
+        "C": "To delete a resource safely",
+        "D": "To update part of a resource"
+      },
+      "correct_answer": "B",
+      "explanation": "OPTIONS advertises capabilities and is what browsers issue before certain cross-origin requests, which is why blocking it breaks CORS entirely. Retrieving a resource without its body is HEAD, which is the closest method and serves a different purpose — checking existence, size or freshness cheaply.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-21",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Testing with curl",
+      "question": "Which curl command sends a JSON POST correctly?",
+      "options": {
+        "A": "curl -X POST -H 'Content-Type: application/json' -d '{\"name\":\"test\"}' https://api.example.com/items",
+        "B": "curl -X POST -d 'name=test' https://api.example.com/items",
+        "C": "curl https://api.example.com/items -X POST",
+        "D": "curl -X POST -H 'Accept: application/json' https://api.example.com/items"
+      },
+      "correct_answer": "A",
+      "explanation": "A JSON POST needs both the Content-Type header declaring the body format and the JSON body itself supplied with -d. Sending 'name=test' is the closest alternative and posts form-encoded data, which an API expecting JSON will reject or misparse.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-22",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Environments in API tools",
+      "question": "Why are environment variables used in Postman or similar API clients?",
+      "options": {
+        "A": "To make requests execute faster",
+        "B": "To keep a history of previous responses",
+        "C": "So the same collection runs against local, staging and production by switching one environment, without editing every request",
+        "D": "To encrypt the request body"
+      },
+      "correct_answer": "C",
+      "explanation": "Externalising the base URL and credentials into an environment means one collection serves every deployment, and secrets stay out of the shared collection file. Keeping a history of responses is a genuine feature of these tools and is unrelated to what environments are for.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-23",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Response headers",
+      "question": "After a successful POST that creates a resource, which response header should tell the client where to find it?",
+      "options": {
+        "A": "Content-Type",
+        "B": "Location",
+        "C": "ETag",
+        "D": "Cache-Control"
+      },
+      "correct_answer": "B",
+      "explanation": "The Location header carries the URL of the newly created resource, which is the conventional companion to a 201 response. ETag is the closest resource-related header and identifies a version for caching and concurrency control rather than an address.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-24",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Test independence for APIs",
+      "question": "Your API test suite creates a customer in one test and expects it in the next. What is the risk?",
+      "options": {
+        "A": "The tests become order-dependent and cannot run individually or in parallel, and a failure in the first cascades misleadingly into the second",
+        "B": "The API will reject the second request",
+        "C": "The tests will run too slowly",
+        "D": "The customer will be duplicated"
+      },
+      "correct_answer": "A",
+      "explanation": "Chaining tests through shared state makes them unrunnable in isolation and turns one root cause into several confusing failures. Slower execution is a plausible concern and is not the issue, since sharing setup usually makes the suite faster while making it far less reliable.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-25",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Redirects",
+      "question": "An API returns 301 for a moved endpoint. What should a well-behaved client do?",
+      "options": {
+        "A": "Treat it as an error and stop",
+        "B": "Follow the Location header and, because 301 signals a permanent move, update its stored endpoint rather than following the redirect on every call",
+        "C": "Retry the original URL after a delay",
+        "D": "Convert the request to a GET and retry"
+      },
+      "correct_answer": "B",
+      "explanation": "301 means permanent, so continuing to call the old URL wastes a round trip on every request and eventually breaks when the redirect is removed. Converting the request to a GET is what some legacy clients historically did with 301 on a POST, which is why 308 exists to preserve the method explicitly.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-26",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Transport security",
+      "question": "An internal API is served over plain HTTP because it is 'only used inside the network'. Why is this a concern?",
+      "options": {
+        "A": "HTTP is slower than HTTPS",
+        "B": "Anyone able to observe internal traffic — including a compromised machine or an insider — can read tokens and data, and internal networks are routinely breached",
+        "C": "Some clients cannot send requests over HTTP",
+        "D": "HTTP does not support POST requests"
+      },
+      "correct_answer": "B",
+      "explanation": "The internal network is not a trust boundary you can rely on, and unencrypted bearer tokens crossing it are directly reusable by anyone who captures them. Claiming HTTP is slower is the closest technical-sounding objection and is generally the reverse, since HTTP/2 and HTTP/3 require TLS in practice.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-27",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Sorting and filtering",
+      "question": "Which test is important for an endpoint supporting a 'sort' query parameter?",
+      "options": {
+        "A": "That sorting is faster than not sorting",
+        "B": "That the sort parameter is documented",
+        "C": "That an invalid or unsupported sort field is rejected clearly rather than ignored silently or causing a server error",
+        "D": "That the default sort is alphabetical"
+      },
+      "correct_answer": "C",
+      "explanation": "Silently ignoring an unrecognised sort field returns data in an unexpected order that clients may trust, and passing it unchecked into a query is a classic injection sink. Checking the default sort is alphabetical is the closest functional test and is an arbitrary expectation rather than a correctness requirement.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-28",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Status code for unsupported method",
+      "question": "A client sends DELETE to an endpoint that only supports GET and POST. What should the API return?",
+      "options": {
+        "A": "404 Not Found",
+        "B": "405 Method Not Allowed, ideally with an Allow header listing the supported methods",
+        "C": "400 Bad Request",
+        "D": "403 Forbidden"
+      },
+      "correct_answer": "B",
+      "explanation": "405 states that the resource exists but does not support this method, and the Allow header tells the client what it can use instead. 404 is the closest alternative and misleads the client into thinking the resource does not exist at all.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-29",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "Response size",
+      "question": "An endpoint returns all 50,000 records when called with no parameters. What should be raised?",
+      "options": {
+        "A": "Nothing, since clients can ignore what they do not need",
+        "B": "That responses should be paginated with a sensible default and a maximum page size, since unbounded responses risk timeouts, memory pressure and a trivial denial of service",
+        "C": "That the records should be sorted",
+        "D": "That the endpoint should require authentication"
+      },
+      "correct_answer": "B",
+      "explanation": "An unbounded collection endpoint is both a performance and an availability risk, since a single unauthenticated call can consume substantial server and network resources. Suggesting the records be sorted is a reasonable usability point and does nothing about the size of the response.",
+      "status": "approved"
+    },
+    {
+      "id": "api-beg-30",
+      "skillset": "api",
+      "difficulty": "beginner",
+      "sub_topic": "API test coverage",
+      "question": "Which combination gives meaningful coverage of a single endpoint?",
+      "options": {
+        "A": "One request with valid data",
+        "B": "Valid data, each required field missing, invalid types and values, boundary values, unauthenticated and unauthorised calls, and verification that the change actually persisted",
+        "C": "Many requests with the same valid data",
+        "D": "One valid request and one malformed request"
+      },
+      "correct_answer": "B",
+      "explanation": "An endpoint has a contract covering success, validation, authorisation and persistence, and each of those is a separate way it can be wrong. A valid request plus a malformed one is the usual starting suite and leaves authorisation and persistence — where the costly defects live — entirely unchecked.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-06",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Optimistic concurrency",
+      "question": "Two clients read the same record and both submit updates. The second silently overwrites the first. How is this prevented?",
+      "options": {
+        "A": "Optimistic concurrency control — the client sends the version it read via ETag and If-Match, and the server rejects the update with 412 if the resource has changed",
+        "B": "Increasing the request timeout",
+        "C": "Making the endpoint idempotent",
+        "D": "Rate limiting the endpoint"
+      },
+      "correct_answer": "A",
+      "explanation": "Conditional requests let the server detect that the client's view is stale and refuse the write, turning a silent lost update into an explicit conflict the client can resolve. Making the endpoint idempotent is the closest-sounding remedy and addresses duplicate submissions of the same request, not two different clients overwriting each other.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-07",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Cursor pagination",
+      "question": "Why does cursor pagination handle busy datasets better than offset pagination?",
+      "options": {
+        "A": "It returns more records per page",
+        "B": "The cursor anchors to a stable sort key, so rows inserted or deleted between requests do not shift the window and cause skipped or duplicated items",
+        "C": "It requires fewer database indexes",
+        "D": "It allows clients to jump to any page number"
+      },
+      "correct_answer": "B",
+      "explanation": "Anchoring to a value rather than a position means concurrent writes no longer move the boundary underneath the client. Jumping to an arbitrary page number is precisely what cursors give up, which is the trade-off you accept for consistency.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-08",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Bulk operations",
+      "question": "A bulk endpoint accepts 500 items and three fail validation. What response design is most useful to clients?",
+      "options": {
+        "A": "Return 400 and reject the entire batch with no detail",
+        "B": "Return 200 and silently skip the failures",
+        "C": "Return a per-item result identifying which succeeded and which failed with reasons, and document clearly whether the operation is atomic or partial",
+        "D": "Process the valid items and return 500 for the batch"
+      },
+      "correct_answer": "C",
+      "explanation": "The client needs to know exactly which items to correct and resubmit, and whether the successful ones were committed. Silently skipping failures is the most damaging option, since the client believes all 500 succeeded and the missing records surface much later.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-09",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Webhook testing",
+      "question": "Your application receives webhooks. What behaviours must the tests cover beyond a valid payload?",
+      "options": {
+        "A": "Only that the endpoint returns 200",
+        "B": "Only the payload schema",
+        "C": "Signature verification failure, replayed events, out-of-order delivery, duplicate delivery of the same event id, and that a slow handler does not cause the provider to time out and retry unnecessarily",
+        "D": "Only that the webhook arrives quickly"
+      },
+      "correct_answer": "C",
+      "explanation": "Webhook endpoints are public and delivery is at-least-once, so duplicates, replays and ordering are normal conditions rather than edge cases. Returning 200 is the minimum the provider needs and says nothing about whether the event was processed correctly or exactly once.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-10",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Caching headers",
+      "question": "An API response includes 'Cache-Control: max-age=300'. What must you verify?",
+      "options": {
+        "A": "That the response is smaller than 300 bytes",
+        "B": "That personalised or authorisation-dependent responses are not cacheable by shared caches, since a stale or cross-user response would otherwise be served",
+        "C": "That the endpoint responds within 300 milliseconds",
+        "D": "That the cache is cleared on every deployment"
+      },
+      "correct_answer": "B",
+      "explanation": "A shared cache serving one user's personalised response to another is a serious data exposure, which is why private or no-store is required for authorised content. Clearing the cache on deployment is a reasonable operational practice and does nothing about the cross-user risk during the five-minute window.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-11",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Partial failure",
+      "question": "An API call creates an order and sends a confirmation email. The email service fails. What is the best design?",
+      "options": {
+        "A": "Fail the whole request and roll back the order",
+        "B": "Return success for the order and queue the email for retry, since the email is a secondary effect that should not lose the customer's order",
+        "C": "Retry the email synchronously until it succeeds",
+        "D": "Return 500 so the client retries the whole operation"
+      },
+      "correct_answer": "B",
+      "explanation": "The order is the primary outcome and must not be lost because a secondary notification failed, so decoupling the email into a retryable queue preserves both. Returning 500 so the client retries is the closest alternative and risks creating duplicate orders on the retry.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-12",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "OpenAPI-driven testing",
+      "question": "How can an OpenAPI specification strengthen automated API testing?",
+      "options": {
+        "A": "By generating the application's business logic",
+        "B": "By replacing the need for functional tests",
+        "C": "By validating every response against the declared schema automatically, generating baseline contract tests, and detecting drift when the implementation and specification diverge",
+        "D": "By measuring API performance"
+      },
+      "correct_answer": "C",
+      "explanation": "Automatic schema validation on every request catches structural drift that value-based assertions walk straight past, and the specification becomes an enforced contract rather than documentation. Believing it replaces functional tests is the overreach — a schema-valid response can still contain entirely wrong values.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-13",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Authorisation scopes",
+      "question": "An OAuth access token carries the scope 'orders:read'. Which test matters most?",
+      "options": {
+        "A": "That the token is correctly formatted",
+        "B": "That the token has not expired",
+        "C": "That a write endpoint rejects this token with 403, and that scopes are enforced per endpoint rather than only checked at login",
+        "D": "That the token is stored securely by the client"
+      },
+      "correct_answer": "C",
+      "explanation": "Scope enforcement must happen at each endpoint, and the common defect is a token that authenticates successfully being allowed to perform actions outside its granted scope. Checking expiry is a necessary and separate test that verifies the token's validity rather than the boundaries of what it permits.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-14",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Test data isolation for APIs",
+      "question": "Your API tests run in parallel against a shared environment and intermittently interfere. What is the most robust remedy?",
+      "options": {
+        "A": "Run the tests serially",
+        "B": "Add delays between tests",
+        "C": "Give each test run a unique namespace — its own tenant, account or generated identifier prefix — so no two runs can touch the same records",
+        "D": "Clear the database before each test"
+      },
+      "correct_answer": "C",
+      "explanation": "Namespacing removes the collision entirely while preserving parallelism, which serialising sacrifices. Clearing the database before each test is the thorough-sounding alternative and is destructive under parallel execution, since one test's cleanup deletes another's data mid-run.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-15",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Long-running operations",
+      "question": "An export endpoint takes several minutes. What is the appropriate API design?",
+      "options": {
+        "A": "Hold the connection open until the export completes",
+        "B": "Return 202 Accepted with a status URL the client polls, or a webhook on completion, so no connection is held for minutes",
+        "C": "Return 200 immediately with an empty body",
+        "D": "Increase the server timeout to ten minutes"
+      },
+      "correct_answer": "B",
+      "explanation": "Asynchronous acceptance with a status resource avoids holding connections and survives client disconnects, proxy timeouts and retries. Increasing the server timeout is the closest workaround and merely postpones the problem while consuming a connection and thread for the full duration.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-16",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Backward compatibility",
+      "question": "Which change to an existing API response is backward compatible?",
+      "options": {
+        "A": "Adding a new optional field to the response body",
+        "B": "Renaming an existing field",
+        "C": "Changing a field's type from string to object",
+        "D": "Removing a field that some clients ignore"
+      },
+      "correct_answer": "A",
+      "explanation": "Additive changes leave existing clients unaffected, provided they ignore unknown fields, which well-behaved parsers do. Removing a field that some clients ignore is the closest candidate and is unsafe, because you cannot reliably know which clients read it without telemetry proving so.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-17",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Mocking downstream services",
+      "question": "You stub a downstream service to make your API tests deterministic. What risk must you actively manage?",
+      "options": {
+        "A": "The stub responding too quickly",
+        "B": "The stub drifting from the real service's actual behaviour, so tests pass while the real integration is broken",
+        "C": "The stub consuming too much memory",
+        "D": "The stub requiring authentication"
+      },
+      "correct_answer": "B",
+      "explanation": "A stub encodes your assumption about the provider at a point in time, and nothing updates it when the provider changes — which is why contract tests or a small real-service suite are needed alongside. The stub responding too quickly is a genuine realism gap and affects timing behaviour rather than correctness of the contract.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-18",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Input size limits",
+      "question": "Why should an API enforce a maximum request body size?",
+      "options": {
+        "A": "To improve response formatting",
+        "B": "Because clients cannot send large bodies",
+        "C": "Because an unbounded body lets a single request exhaust memory or disk, and it is a trivial denial of service vector on a public endpoint",
+        "D": "Because HTTP limits bodies to 1 MB"
+      },
+      "correct_answer": "C",
+      "explanation": "Without a limit, a single caller can consume disproportionate server resources, and parsing a very large payload may happen before any authorisation check runs. Believing HTTP imposes a 1 MB limit is the closest factual-sounding claim and is untrue — any limit is one you or your infrastructure configure.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-19",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Correlation identifiers",
+      "question": "What is the practical value of a correlation identifier passed through API calls?",
+      "options": {
+        "A": "It authenticates the request",
+        "B": "It lets a single user-facing request be traced across every service and log entry it touched, making distributed debugging feasible",
+        "C": "It caches the response",
+        "D": "It measures the response size"
+      },
+      "correct_answer": "B",
+      "explanation": "A shared identifier is what turns thousands of unrelated log lines across services into one coherent story for a specific request. Assuming it authenticates the request is the closest misconception and is dangerous, since a correlation id is client-supplied and must never be trusted as an identity.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-20",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Deprecation",
+      "question": "You must retire a widely used endpoint. What is the responsible sequence?",
+      "options": {
+        "A": "Remove it and announce the change afterwards",
+        "B": "Announce the deprecation with a timeline, mark responses with a Deprecation or Sunset header, monitor remaining usage, contact the callers still using it, and remove only once traffic has stopped",
+        "C": "Make it return errors so callers notice",
+        "D": "Leave it in place indefinitely"
+      },
+      "correct_answer": "B",
+      "explanation": "Telemetry-driven deprecation means removal happens when you can see nobody is calling it, rather than when you hope they have migrated. Making it return errors so callers notice is the forcing approach and breaks production systems without warning, which is exactly what the process exists to avoid.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-21",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Testing rate limits",
+      "question": "How would you verify an API's rate limiting is implemented correctly?",
+      "options": {
+        "A": "Send requests until you see an error",
+        "B": "Check the documentation states the limit",
+        "C": "Confirm the limit resets eventually",
+        "D": "Send requests at just under and just over the documented limit, verify 429 with correct Retry-After and rate-limit headers, that the window resets as documented, and that limits are enforced per client rather than globally"
+      },
+      "correct_answer": "D",
+      "explanation": "Testing both sides of the boundary plus the reset behaviour and the scoping is what proves the limiter matches its contract, and per-client scoping matters because a global limit lets one caller lock out everyone. Sending requests until an error appears is the crude version and confirms something happens without verifying any of the documented behaviour.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-22",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Nullable fields",
+      "question": "An API returns 'discount: null' for orders without a discount. What should the schema declare and the tests cover?",
+      "options": {
+        "A": "Nothing special, since null is a valid JSON value",
+        "B": "That the field is explicitly nullable in the schema, and tests should cover null, absent and populated cases separately since clients often handle them differently",
+        "C": "That null should be replaced with zero",
+        "D": "That the field should be omitted entirely when null"
+      },
+      "correct_answer": "B",
+      "explanation": "Declaring nullability makes the contract explicit and generated clients handle it correctly, while null, absent and populated are three distinct client code paths. Replacing null with zero is the closest design alternative and destroys the distinction between no discount and a discount of nothing, which can matter in reporting.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-23",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Search endpoint testing",
+      "question": "A search endpoint accepts a free-text query. Which test set is most valuable?",
+      "options": {
+        "A": "Common search terms only",
+        "B": "Empty query, very long query, special characters and wildcards, terms with no matches, unicode and accented characters, and injection-style payloads to confirm they are treated as data",
+        "C": "Only queries that return results",
+        "D": "Only single-word queries"
+      },
+      "correct_answer": "B",
+      "explanation": "Free-text input reaches a query engine, so the interesting cases are the ones that stress parsing, encoding and escaping rather than the ones that work. Testing only queries that return results is the natural happy path and misses every input class where search endpoints actually fail.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-24",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "HTTP versus business errors",
+      "question": "An API returns 200 OK with a body containing 'status: error, message: insufficient funds'. What is the concern?",
+      "options": {
+        "A": "Using 200 for a failed operation means clients, proxies, caches and monitoring all treat it as success, so failures are invisible in dashboards and require special-case parsing",
+        "B": "The message is not detailed enough",
+        "C": "The response should be XML",
+        "D": "There is no concern; this is standard practice"
+      },
+      "correct_answer": "A",
+      "explanation": "The HTTP status is what infrastructure and monitoring act on, so encoding failure only in the body hides errors from everything except bespoke client code. Calling it standard practice is the closest defence and, while some APIs do this deliberately, it forfeits the signalling that status codes exist to provide.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-25",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "API gateway behaviour",
+      "question": "Requests succeed when sent directly to the service but fail through the API gateway. What should you check?",
+      "options": {
+        "A": "Whether the service is running",
+        "B": "Gateway-level configuration — request and response size limits, timeouts, header stripping or rewriting, authentication enforcement and path rewriting",
+        "C": "Whether the database is reachable",
+        "D": "Whether the client's clock is correct"
+      },
+      "correct_answer": "B",
+      "explanation": "A gateway transforms and constrains traffic, so its limits and header handling are the natural suspects when behaviour differs by path. Checking whether the service is running is a sensible first instinct and is ruled out by the premise, since direct requests already succeed.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-26",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Verifying side effects",
+      "question": "A POST returns 201 with the created resource. Why is asserting on that response body alone insufficient?",
+      "options": {
+        "A": "The response body is always unreliable",
+        "B": "It only shows what the server intended to return — a follow-up read, or a check of the downstream effect, confirms the data was actually persisted correctly",
+        "C": "201 responses cannot contain a body",
+        "D": "The body may be compressed"
+      },
+      "correct_answer": "B",
+      "explanation": "Echoing the submitted data proves the request was parsed, not that it was committed, indexed or propagated correctly. Claiming 201 responses cannot contain a body is the closest factual-sounding objection and is untrue — returning the created representation is conventional.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-27",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Multi-step workflows",
+      "question": "An API workflow requires create, then approve, then dispatch. Which test is most important beyond the happy path?",
+      "options": {
+        "A": "That each endpoint returns quickly",
+        "B": "That each step's response includes a timestamp",
+        "C": "That steps cannot be performed out of order or skipped — dispatching an unapproved order must be rejected server-side, not merely prevented by the user interface",
+        "D": "That the endpoints share a common URL prefix"
+      },
+      "correct_answer": "C",
+      "explanation": "State transition rules must be enforced by the server, because a client can call any endpoint directly regardless of what the interface offers. Response timestamps are a reasonable auditing feature and have no bearing on whether the workflow can be subverted.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-28",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Compression",
+      "question": "An API supports gzip compression when the client sends 'Accept-Encoding: gzip'. What should be verified?",
+      "options": {
+        "A": "That compressed responses are always smaller",
+        "B": "That the client correctly negotiates and decompresses, that the response is identical to the uncompressed one, and that behaviour is correct when the client does not request compression",
+        "C": "That compression is faster than no compression",
+        "D": "That all clients support gzip"
+      },
+      "correct_answer": "B",
+      "explanation": "The correctness question is that content survives the round trip identically and that negotiation works in both directions. Assuming compressed responses are always smaller is the intuitive expectation and is false for tiny or already-compressed payloads, where framing overhead can make them marginally larger.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-29",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Time and time zones in APIs",
+      "question": "What is the safest convention for timestamps in an API?",
+      "options": {
+        "A": "Local server time as a formatted string",
+        "B": "UTC in ISO 8601 with an explicit offset, for example 2026-08-18T09:30:00Z, so there is no ambiguity about the instant referred to",
+        "C": "Unix epoch seconds only, with no documentation",
+        "D": "The client's local time, converted by the server"
+      },
+      "correct_answer": "B",
+      "explanation": "An explicit offset removes ambiguity entirely and survives daylight saving transitions and clients in any region. Epoch seconds are genuinely unambiguous too and become a problem when undocumented, since callers cannot tell seconds from milliseconds and are off by a factor of a thousand.",
+      "status": "approved"
+    },
+    {
+      "id": "api-int-30",
+      "skillset": "api",
+      "difficulty": "intermediate",
+      "sub_topic": "Testing across environments",
+      "question": "API tests pass in staging and fail in production with 403 errors. What is the most likely cause?",
+      "options": {
+        "A": "The production API is broken",
+        "B": "The test data is different",
+        "C": "Environment-specific configuration — different scopes or roles on the credentials, stricter gateway policies, or IP allowlisting that staging does not enforce",
+        "D": "The production server is slower"
+      },
+      "correct_answer": "C",
+      "explanation": "A 403 is an authorisation decision, so the difference lies in the credentials' permissions or in a policy layer that staging configures more permissively. Concluding the production API is broken is the alarming reading and is unlikely, since production is serving real traffic successfully.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-06",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Saga and compensation",
+      "question": "A booking spans flight, hotel and car services with no distributed transaction. The hotel step fails after the flight is booked. What pattern handles this and what must be tested?",
+      "options": {
+        "A": "Two-phase commit; test that all services support it",
+        "B": "The saga pattern with compensating actions; test that each compensation runs, is itself idempotent, and leaves no partial state when a compensation also fails",
+        "C": "Retry the whole booking from the start",
+        "D": "Roll back the database transaction"
+      },
+      "correct_answer": "B",
+      "explanation": "Sagas replace atomicity with explicit compensating actions, so the interesting tests are compensation correctness and what happens when a compensation itself fails. Retrying the whole booking is the intuitive recovery and risks double-booking the flight that already succeeded.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-07",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Contract test governance",
+      "question": "With 40 services publishing and verifying contracts, what capability is essential before allowing independent deployment?",
+      "options": {
+        "A": "A weekly meeting to coordinate releases",
+        "B": "A single shared integration environment where all services are deployed together",
+        "C": "A broker that records which consumer and provider versions have verified against each other, so a deployment can be checked for compatibility against what is actually running in production",
+        "D": "Requiring all services to use the same programming language"
+      },
+      "correct_answer": "C",
+      "explanation": "Independent deployment requires answering whether this specific provider version is safe given the consumer versions currently deployed, which only recorded verification results per version pair can establish. A shared integration environment is the traditional alternative and reintroduces the coordination bottleneck that contract testing exists to remove.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-08",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Idempotency key design",
+      "question": "You are designing idempotency keys for a payments API. Which detail most affects correctness?",
+      "options": {
+        "A": "The key should be generated by the server",
+        "B": "The key should be a UUID",
+        "C": "The key should expire after one minute",
+        "D": "The stored result must be scoped to the key and the request payload, so a retry with the same key but different content is rejected rather than returning the earlier result"
+      },
+      "correct_answer": "D",
+      "explanation": "Binding the key to the request content prevents a client bug from reusing a key for a different payment and silently receiving the previous outcome. Generating the key server-side is the closest design alternative and defeats the purpose, since the client needs a stable key it can reuse across a retry when it never saw the first response.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-09",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Event-driven contracts",
+      "question": "Your service publishes domain events consumed by teams you do not control. What is the most important testing discipline?",
+      "options": {
+        "A": "Testing that events are published quickly",
+        "B": "Versioned event schemas with a compatibility policy enforced in the pipeline — new fields optional, no field removed or retyped without a new version — plus consumer contract verification",
+        "C": "Testing only that events are published",
+        "D": "Requiring all consumers to update whenever the event changes"
+      },
+      "correct_answer": "B",
+      "explanation": "Events are a published contract consumed asynchronously, and unlike a synchronous API you cannot see a broken consumer immediately — so compatibility must be enforced mechanically at publish time. Requiring all consumers to update in step is the coordination-heavy alternative and removes the decoupling that event-driven architecture is chosen for.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-10",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Testing eventual consistency",
+      "question": "A write to the primary is replicated asynchronously to read replicas. A client writes then immediately reads and sees stale data. How should this be addressed?",
+      "options": {
+        "A": "Treat it as a defect and make all reads go to the primary",
+        "B": "Define the acceptable replication lag, test that the system converges within it, and provide read-your-writes consistency where the user experience demands it — for example by routing that client's reads to the primary briefly",
+        "C": "Add a delay in the client after every write",
+        "D": "Ignore it, since replicas always catch up"
+      },
+      "correct_answer": "B",
+      "explanation": "Replication lag is a design property to be bounded and tested, with a targeted consistency guarantee applied only where staleness is actually visible to a user. Routing all reads to the primary is the safe-sounding fix and discards the read scaling that replicas were introduced to provide.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-11",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "API security testing",
+      "question": "Which vulnerability class does the OWASP API Security Top 10 rank as the most prevalent, and how is it tested?",
+      "options": {
+        "A": "Broken object level authorisation — tested by authenticating as one user and attempting to access identifiers belonging to another, systematically across every endpoint",
+        "B": "SQL injection — tested with automated scanners",
+        "C": "Cross-site scripting — tested by submitting script tags",
+        "D": "Insecure transport — tested by checking TLS configuration"
+      },
+      "correct_answer": "A",
+      "explanation": "APIs expose object identifiers directly and authorisation checks are easy to omit on one endpoint among hundreds, which is why systematic cross-account testing is essential. SQL injection is the classic vulnerability people reach for and is comparatively well handled by modern frameworks and scanners.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-12",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "gRPC and binary protocols",
+      "question": "What changes about testing when an API uses gRPC with protocol buffers instead of JSON over REST?",
+      "options": {
+        "A": "Nothing, since the business logic is the same",
+        "B": "The schema is enforced by the generated code so structural validation is largely automatic, but you must test backward compatibility of field numbering, streaming semantics, deadlines and error status codes",
+        "C": "Only performance testing is required",
+        "D": "Tests must be written in the same language as the server"
+      },
+      "correct_answer": "B",
+      "explanation": "Protobuf gives you strong typing for free while introducing its own compatibility rules — reusing or renumbering a field breaks consumers silently — and streaming and deadlines are new behaviours to verify. Assuming nothing changes is the closest position and misses that the failure modes move rather than disappear.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-13",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Backend for frontend",
+      "question": "A team introduces a backend-for-frontend layer aggregating six services for a mobile app. What new risk should testing address?",
+      "options": {
+        "A": "The mobile app becoming too small",
+        "B": "The BFF becoming a coupling point where one slow or failing downstream degrades the whole screen — so partial failure, per-dependency timeouts and fallback behaviour must be tested",
+        "C": "The BFF requiring its own database",
+        "D": "Increased JSON payload size"
+      },
+      "correct_answer": "B",
+      "explanation": "Aggregation means the response inherits the worst latency and any failure among six dependencies, so bounded timeouts and graceful partial responses are the properties that matter. Larger payload size is a genuine secondary consideration and is a performance concern rather than an availability one.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-14",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Versioning strategy",
+      "question": "Which API versioning approach best balances client stability against maintenance cost?",
+      "options": {
+        "A": "A new major version for every change, however small",
+        "B": "Never versioning, and requiring clients to adapt",
+        "C": "Evolving the API additively without a version bump wherever possible, reserving new major versions for genuinely breaking changes, with a published support window and usage telemetry driving retirement",
+        "D": "Versioning every endpoint independently"
+      },
+      "correct_answer": "C",
+      "explanation": "Most changes can be additive and therefore need no version at all, which keeps the number of concurrently supported versions low. Versioning each endpoint independently is the flexible-sounding option and produces a combinatorial support matrix nobody can reason about.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-15",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Testing at the edge",
+      "question": "Your API sits behind a CDN and edge functions that modify requests and responses. What must the test strategy account for?",
+      "options": {
+        "A": "Only the origin's behaviour, since the edge is transparent",
+        "B": "That the edge layer is part of the API's observable behaviour — caching decisions, header manipulation, geographic routing and edge-side rewrites must be tested through the public URL, not only against the origin",
+        "C": "Only the CDN vendor's uptime",
+        "D": "Only TLS termination"
+      },
+      "correct_answer": "B",
+      "explanation": "Clients experience the edge, so a response can be correct at the origin and wrong by the time it reaches a user, particularly through caching and header rewriting. Treating the edge as transparent is the natural simplification and is precisely how cache-related incidents reach production untested.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-16",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Consumer impact analysis",
+      "question": "You must change an API used by 30 internal consumers. How do you determine the real impact?",
+      "options": {
+        "A": "Ask each team whether they use the affected field",
+        "B": "Assume all consumers use everything",
+        "C": "Analyse actual usage telemetry per field and per consumer, combine it with contract verification results, and confirm with the teams whose traffic shows the dependency",
+        "D": "Check the API documentation for documented consumers"
+      },
+      "correct_answer": "C",
+      "explanation": "Telemetry shows what is genuinely being used rather than what teams believe they use, and contracts show what consumers have declared they depend on. Asking each team is a reasonable supplementary step and produces unreliable answers, since teams frequently do not know what their older clients still call.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-17",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Circuit breaking",
+      "question": "What should be tested about a circuit breaker protecting a downstream dependency?",
+      "options": {
+        "A": "Only that it opens when the dependency fails",
+        "B": "That it opens at the configured failure threshold, that calls fail fast while open, that it transitions to half-open and probes correctly, that it closes on recovery, and that the fallback behaviour is acceptable to users throughout",
+        "C": "That it never opens in production",
+        "D": "That it retries indefinitely"
+      },
+      "correct_answer": "B",
+      "explanation": "A breaker is a state machine, and the half-open probe and recovery transition are where misconfiguration causes either a permanently open circuit or a stampede back onto a still-failing dependency. Testing only that it opens is the usual coverage and leaves the recovery path — the part that determines how long an outage lasts — unverified.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-18",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Multi-tenant API design",
+      "question": "In a multi-tenant API, where must the tenant be derived from?",
+      "options": {
+        "A": "A tenant id supplied in the request body or query string",
+        "B": "The subdomain the request arrived on",
+        "C": "A header the client sets",
+        "D": "The authenticated principal's token claims, enforced server-side at the data access layer and never overridable by client-supplied input"
+      },
+      "correct_answer": "D",
+      "explanation": "Deriving tenancy from the verified token and enforcing it at query time means no crafted request can reach another tenant's data. Using a subdomain is the closest infrastructure-based approach and is still client-controlled at the request level, so it must never be the authoritative source.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-19",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Load shedding",
+      "question": "Under extreme load, what behaviour should a well-designed API exhibit?",
+      "options": {
+        "A": "Queue all requests until they can be served",
+        "B": "Shed excess load early with 429 or 503 and Retry-After, prioritising critical operations, so accepted requests are served within their latency objective rather than everything degrading together",
+        "C": "Reduce the response payload size",
+        "D": "Disable authentication to reduce processing"
+      },
+      "correct_answer": "B",
+      "explanation": "Rejecting early keeps latency predictable for accepted work and prevents unbounded queues from exhausting memory, which is what turns a slowdown into an outage. Queueing everything is the instinctively fair approach and produces the worst outcome, since every client eventually times out having consumed resources for nothing.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-20",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Schema registry",
+      "question": "What role does a schema registry play in an event-driven estate?",
+      "options": {
+        "A": "It stores the messages themselves",
+        "B": "It centrally holds versioned message schemas and enforces a compatibility mode at publish time, so a producer cannot release an incompatible schema",
+        "C": "It routes messages to consumers",
+        "D": "It monitors queue depth"
+      },
+      "correct_answer": "B",
+      "explanation": "The registry turns compatibility from a convention into an enforced gate, rejecting a producer change that would break existing consumers. Routing messages is the broker's responsibility, and confusing the two obscures that the registry's value is preventive rather than operational.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-21",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Testing authorisation at scale",
+      "question": "An API has 200 endpoints and 12 roles. How do you make authorisation testing tractable?",
+      "options": {
+        "A": "Test the most important endpoints manually",
+        "B": "Generate the endpoint-by-role matrix from the specification and the authorisation policy, execute it automatically on every build, and fail on any deviation from the declared expectation",
+        "C": "Trust the framework's annotations",
+        "D": "Test only the admin role, since it has the most access"
+      },
+      "correct_answer": "B",
+      "explanation": "With 2,400 combinations only generation and automated execution can give complete coverage, and deriving expectations from the declared policy keeps it maintainable as endpoints are added. Trusting framework annotations is the closest shortcut and cannot detect the endpoint where the annotation was simply forgotten.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-22",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Migration between APIs",
+      "question": "You are replacing a legacy API with a new one while both must run. What technique gives the highest confidence?",
+      "options": {
+        "A": "Compare the API documentation of both",
+        "B": "Switch a small percentage of traffic and monitor errors",
+        "C": "Rewrite the legacy tests against the new API",
+        "D": "Shadow traffic — send production requests to both, compare responses automatically, and investigate every difference before switching"
+      },
+      "correct_answer": "D",
+      "explanation": "Comparing real production requests against both implementations surfaces behavioural differences no test suite anticipated, including undocumented quirks consumers rely on. A percentage-based canary is a sound later step and exposes real users to the differences, whereas shadowing finds them with no user impact at all.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-23",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Pagination at scale",
+      "question": "An endpoint over a billion rows offers 'page=50000&size=100'. Why does this perform badly and what is the remedy?",
+      "options": {
+        "A": "The response is too large; reduce the page size",
+        "B": "Deep offset pagination forces the database to scan and discard five million rows before returning any — use keyset pagination anchored to an indexed sort key instead",
+        "C": "The client should cache the results",
+        "D": "The index needs rebuilding"
+      },
+      "correct_answer": "B",
+      "explanation": "Offset pagination costs grow linearly with the offset because the rows before it must still be traversed, whereas a keyset seek jumps directly to the position using the index. Reducing the page size is the intuitive fix and makes it worse overall, since the client then needs more requests each paying the same escalating scan cost.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-24",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Public API design",
+      "question": "What distinguishes designing a public external API from an internal one?",
+      "options": {
+        "A": "Public APIs need better documentation",
+        "B": "Public APIs require HTTPS",
+        "C": "You cannot coordinate upgrades with unknown consumers, so backward compatibility, deprecation policy, rate limiting, abuse protection and stable error contracts become hard constraints rather than good practice",
+        "D": "Public APIs must use REST rather than GraphQL"
+      },
+      "correct_answer": "C",
+      "explanation": "The defining difference is loss of control over consumers, which converts several practices from advisable into non-negotiable because you can never simply ask everyone to update. Better documentation is a genuine requirement and is a consequence of the same loss of control rather than the underlying constraint.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-25",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Observability of APIs",
+      "question": "Which metrics best describe an API's health for alerting?",
+      "options": {
+        "A": "Total request count and average response time",
+        "B": "CPU and memory of the hosting instances",
+        "C": "Number of endpoints deployed",
+        "D": "Rate, errors and duration per endpoint — with percentiles rather than averages — plus saturation, segmented by consumer where possible"
+      },
+      "correct_answer": "D",
+      "explanation": "The RED metrics with percentiles and per-endpoint segmentation reveal that one endpoint or one consumer is suffering while the overall average looks healthy. Total count with average response time is the pairing most dashboards start with and reliably conceals exactly those localised failures.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-26",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Chaos testing APIs",
+      "question": "You want to verify your API's resilience to downstream failure. What is the most informative experiment?",
+      "options": {
+        "A": "Shut down the downstream service entirely and observe",
+        "B": "Inject realistic degradation under representative load — added latency, intermittent errors, partial responses — and assert your timeouts, circuit breakers and fallbacks behave as designed and recover afterwards",
+        "C": "Disconnect the network from the API server",
+        "D": "Reduce the downstream service's memory"
+      },
+      "correct_answer": "B",
+      "explanation": "Partial degradation under load is both more common and more dangerous than a clean outage, because timeouts and retries interact in ways a total failure never exercises. Shutting the dependency down entirely is the closest experiment and tests only the simplest failure mode, which most systems already handle.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-27",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Payload evolution",
+      "question": "A consumer's strict JSON parser rejects responses containing fields it does not recognise. What principle does this violate and what is the consequence?",
+      "options": {
+        "A": "It violates the robustness principle — a consumer should ignore unknown fields — so the provider can never add anything additively without breaking that consumer",
+        "B": "It violates REST constraints, so the API must be redesigned",
+        "C": "It violates HTTP, so the response must be compressed",
+        "D": "There is no violation; providers should never add fields"
+      },
+      "correct_answer": "A",
+      "explanation": "Tolerant reading is what makes additive evolution possible, and a strict consumer converts every harmless addition into a breaking change for the whole estate. Concluding providers should never add fields is the alternative reading and would freeze the API permanently, which is not a workable contract for any evolving system.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-28",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "Testing across trust boundaries",
+      "question": "An internal service trusts a header set by the API gateway to identify the user. What must be verified?",
+      "options": {
+        "A": "That the header name is documented",
+        "B": "That the header is present on every request",
+        "C": "That the internal service cannot be reached directly, bypassing the gateway — otherwise anyone on the network can set that header and impersonate any user",
+        "D": "That the header value is encrypted"
+      },
+      "correct_answer": "C",
+      "explanation": "Trusting a gateway-injected header is only safe if the gateway is genuinely the only path in, which must be enforced by network policy or mutual TLS and then tested by attempting a direct call. Encrypting the header value is the closest technical mitigation and does not help if the service accepts whatever it is given without verifying who sent it.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-29",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "SLA and error budgets",
+      "question": "Your API publishes a 99.95% availability SLA to paying customers. What must the test and operations approach include?",
+      "options": {
+        "A": "A monthly manual availability check",
+        "B": "An agreed definition of what counts as unavailable, independent measurement of it, error budget tracking, and verification that degraded modes still count as success or failure consistently with that definition",
+        "C": "Doubling the infrastructure capacity",
+        "D": "Requiring customers to report outages"
+      },
+      "correct_answer": "B",
+      "explanation": "An SLA is only meaningful once availability is precisely defined and independently measured, since disputes almost always arise over whether a degraded state counted as an outage. Relying on customers to report outages is the closest passive approach and guarantees you learn about breaches from the people you owe credits to.",
+      "status": "approved"
+    },
+    {
+      "id": "api-exp-30",
+      "skillset": "api",
+      "difficulty": "expert",
+      "sub_topic": "API quality strategy",
+      "question": "You are asked to define the quality strategy for a platform of 60 APIs used internally and externally. What structure gives the most leverage?",
+      "options": {
+        "A": "A central team that manually reviews and tests every API before release",
+        "B": "Requiring every team to reach a fixed code coverage percentage",
+        "C": "Platform-enforced defaults — specification-first design with automated schema validation, contract tests in every pipeline, standard auth, error and pagination conventions, and shared observability — so quality is the path of least resistance rather than an individual discipline",
+        "D": "An annual external audit of all APIs"
+      },
+      "correct_answer": "C",
+      "explanation": "Encoding conventions and checks into the platform makes the correct approach the easiest one, which is what scales across 60 APIs and many teams. A central review team is the traditional structure and becomes a bottleneck whose depth of review falls as the number of APIs grows.",
+      "status": "approved"
+    }
+  ]
+}

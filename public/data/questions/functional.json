@@ -1,0 +1,1448 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "skillset": "functional",
+  "note": "Approved questions are served to users. The batch generator appends new ones with status pending_review; run npm run pool:index after editing.",
+  "questions": [
+    {
+      "id": "func-beg-01",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Equivalence partitioning",
+      "question": "An age field accepts whole numbers from 18 to 65 inclusive. Using equivalence partitioning alone, which set of test values gives the best coverage for the fewest tests?",
+      "options": {
+        "A": "17, 18, 65, 66",
+        "B": "10, 30, 80",
+        "C": "Every integer from 18 to 65",
+        "D": "18, 19, 20, 21"
+      },
+      "correct_answer": "B",
+      "explanation": "Equivalence partitioning splits the input into classes that should behave identically — below range, inside range, above range — and takes one representative from each. 10, 30 and 80 do exactly that. Option A (17, 18, 65, 66) is the most tempting answer, but those are boundary values: that is boundary value analysis, a different technique that complements partitioning rather than being it.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-02",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Defect severity and priority",
+      "question": "A company logo is misspelled on the public home page. It breaks nothing functionally, but marketing wants it gone before tomorrow's launch. How should the defect be classified?",
+      "options": {
+        "A": "High severity, high priority",
+        "B": "High severity, low priority",
+        "C": "Low severity, high priority",
+        "D": "Low severity, low priority"
+      },
+      "correct_answer": "C",
+      "explanation": "Severity measures technical impact on the system; priority measures how urgently the business needs it fixed. Nothing is broken, so severity is low, but the launch deadline makes it urgent, so priority is high. 'High severity, high priority' is the common wrong answer — it confuses business urgency with technical impact.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-03",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Test levels and types",
+      "question": "A new build has just been deployed to the QA environment. What is the purpose of running a smoke test first?",
+      "options": {
+        "A": "To confirm the build is stable enough to justify deeper testing",
+        "B": "To verify that previously working features have not broken",
+        "C": "To measure how the system behaves under peak user load",
+        "D": "To check that the code meets the team's style standards"
+      },
+      "correct_answer": "A",
+      "explanation": "A smoke test is a shallow, broad check of critical paths — can you log in, can you open the main screens — that decides whether the build is worth testing further. Regression testing (verifying previously working features) is the usual distractor: it is far deeper and comes after the smoke test passes, not instead of it.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-04",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Defect reporting",
+      "question": "Which element is most often missing from a poor bug report and most needed by the developer?",
+      "options": {
+        "A": "The reporter's job title",
+        "B": "Exact steps to reproduce, with expected versus actual result",
+        "C": "The total number of tests in the suite",
+        "D": "A guess at which line of code is wrong"
+      },
+      "correct_answer": "B",
+      "explanation": "A developer cannot fix what they cannot reproduce, so precise steps plus the expected-versus-actual contrast is the core of a usable report. Guessing at the faulty line looks helpful but is the weaker answer — it frequently misleads and can anchor the developer on the wrong file.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-05",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Verification versus validation",
+      "question": "A team builds exactly what the specification describes, but users find the finished feature does not solve their actual problem. What has happened?",
+      "options": {
+        "A": "Verification passed but validation failed",
+        "B": "Validation passed but verification failed",
+        "C": "Both verification and validation passed",
+        "D": "Neither applies; this is a performance issue"
+      },
+      "correct_answer": "A",
+      "explanation": "Verification asks 'did we build the product right?' — matching the spec — and that succeeded. Validation asks 'did we build the right product?' — meeting the real user need — and that failed. The reverse answer is the common trap; remember verification points at the document, validation points at the user.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-01",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Decision table testing",
+      "question": "A discount applies only when the customer is a member AND the basket exceeds £100 AND the promotion window is open. Which technique most reliably produces the minimum set of tests covering the rule combinations?",
+      "options": {
+        "A": "Boundary value analysis on the basket total",
+        "B": "A decision table of the condition combinations",
+        "C": "State transition testing",
+        "D": "Exploratory testing of the checkout"
+      },
+      "correct_answer": "B",
+      "explanation": "Decision tables are designed precisely for rules built from combinations of independent conditions; each column becomes a test and the table makes missing combinations visible. Boundary value analysis is the strongest distractor — it is essential for the £100 threshold, but it only tests one of the three conditions and says nothing about how they combine.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-02",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Risk-based testing",
+      "question": "You have two days of testing time and far more regression tests than will fit. What is the soundest basis for choosing what to run?",
+      "options": {
+        "A": "Run the tests that execute fastest so the count stays high",
+        "B": "Run the oldest tests, since they have had least recent attention",
+        "C": "Run tests ranked by likelihood of failure multiplied by business impact",
+        "D": "Run whatever the previous release ran, unchanged"
+      },
+      "correct_answer": "C",
+      "explanation": "Risk-based testing ranks by probability of a defect times the damage it would cause, so limited time buys the most protection. Reusing last release's selection is the seductive distractor: it feels safe and repeatable, but it ignores what actually changed in this build, which is where new risk lives.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-03",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Regression scope",
+      "question": "A developer refactors a shared currency-formatting utility used across the app. What is the most appropriate regression scope?",
+      "options": {
+        "A": "Only the screen where the bug was originally reported",
+        "B": "The full regression suite, every time, without analysis",
+        "C": "Areas identified by tracing which features consume that utility",
+        "D": "No regression testing, because refactoring does not change behaviour"
+      },
+      "correct_answer": "C",
+      "explanation": "Impact analysis — following the dependency from the changed component to its consumers — targets the regression where the risk actually is. Running the entire suite is not wrong in spirit but is the weaker answer here: it is often unaffordable, and treating it as the default removes the thinking that catches the non-obvious consumer.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-04",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Defect lifecycle",
+      "question": "A defect is closed, then reopened three times across successive builds. What does this pattern most strongly suggest?",
+      "options": {
+        "A": "The tester is being unreasonably strict",
+        "B": "The fix addresses symptoms rather than the root cause",
+        "C": "The defect should be downgraded to low priority",
+        "D": "The defect tracker is misconfigured"
+      },
+      "correct_answer": "B",
+      "explanation": "Repeated reopening is the classic signature of symptom-patching: each fix suppresses one visible path while the underlying fault survives. Blaming tester strictness is the tempting people-first reading, but the evidence is about the code — a genuinely fixed defect does not resurface three times.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-05",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Exploratory testing",
+      "question": "Your manager says exploratory testing is 'unmeasurable and unrepeatable'. Which practice most directly answers that objection?",
+      "options": {
+        "A": "Replace exploratory testing with scripted test cases",
+        "B": "Only let senior testers do exploratory testing",
+        "C": "Use time-boxed, chartered sessions with recorded notes and debriefs",
+        "D": "Record the screen for every session and archive the video"
+      },
+      "correct_answer": "C",
+      "explanation": "Session-based test management gives exploratory work a charter, a time box, session notes and a debrief — producing coverage evidence and repeatable structure without scripting the thinking away. Screen recording is the closest distractor: it captures what happened but produces no charter, no coverage story and nothing anyone will actually review.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-01",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Test strategy",
+      "question": "In a scaled agile programme with eight squads, what distinguishes a test strategy from a test plan?",
+      "options": {
+        "A": "Strategy is written by managers; plans are written by testers",
+        "B": "Strategy is organisation-wide and long-lived; a plan applies a strategy to one project or release",
+        "C": "They are interchangeable terms for the same artefact",
+        "D": "Strategy covers manual testing; plans cover automation"
+      },
+      "correct_answer": "B",
+      "explanation": "A strategy sets durable, cross-team principles — risk approach, automation levels, environments, entry and exit criteria — while a plan applies them to a specific scope with dates, people and deliverables. 'Interchangeable' is the answer that sounds pragmatic and is wrong: without the durable layer, every squad reinvents its own quality bar.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-02",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Shift-left and quality gates",
+      "question": "A team wants to shift testing left. Which change delivers the largest reduction in cost of defects?",
+      "options": {
+        "A": "Move the existing manual regression pass one week earlier",
+        "B": "Add testers to requirement refinement so ambiguous acceptance criteria are challenged before coding starts",
+        "C": "Increase the code coverage target from 70% to 90%",
+        "D": "Run the UI suite twice per night instead of once"
+      },
+      "correct_answer": "B",
+      "explanation": "The cheapest defect is the one never coded; challenging vague acceptance criteria during refinement removes whole classes of rework. Raising the coverage target is the plausible-sounding alternative, but coverage percentage measures lines executed, not requirements understood — it can rise while ambiguity-driven defects continue unchanged.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-03",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Quality metrics",
+      "question": "Your team reports Defect Removal Efficiency of 95%. What does that number actually tell you?",
+      "options": {
+        "A": "95% of test cases passed in the last run",
+        "B": "95% of defects found across all stages were found before release, rather than by users",
+        "C": "95% of the code is covered by automated tests",
+        "D": "95% of reported defects have been fixed"
+      },
+      "correct_answer": "B",
+      "explanation": "DRE is defects found pre-release divided by all defects eventually known, including those users report afterwards — it measures how much escaped. 'Defects fixed' is the frequent misreading: fix rate is a delivery metric about the backlog and says nothing about what testing failed to catch.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-04",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Combinatorial testing",
+      "question": "A configuration screen has 10 independent settings with 3 values each. You adopt pairwise testing. What is the key limitation you must state to stakeholders?",
+      "options": {
+        "A": "Pairwise cannot be automated",
+        "B": "Pairwise requires more tests than exhaustive testing",
+        "C": "Pairwise only guarantees coverage of two-way interactions, so faults needing three or more specific settings can slip through",
+        "D": "Pairwise only works when every parameter has the same number of values"
+      },
+      "correct_answer": "C",
+      "explanation": "Pairwise cuts 3^10 combinations to a few dozen by covering every pair of values at least once, but a defect that requires a specific three-way combination is not guaranteed to be exercised. The 'equal number of values' claim is the closest distractor — real pairwise tools handle mixed-cardinality parameters routinely.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-05",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Testing in production",
+      "question": "Your organisation adopts feature flags and canary releases. What is the most important corresponding change to the QA approach?",
+      "options": {
+        "A": "Pre-production testing can be dropped entirely",
+        "B": "Add production observability and automated rollback criteria as explicit test deliverables",
+        "C": "Test every possible combination of flag states before each release",
+        "D": "Freeze all flags during a release window"
+      },
+      "correct_answer": "B",
+      "explanation": "Canarying only reduces risk if someone defines the signals that mean 'this is going wrong' and the threshold that triggers rollback — those become QA deliverables alongside test cases. Testing every flag combination is the instinctive answer but is combinatorially hopeless: with dozens of flags the state space explodes, which is exactly why monitored rollout exists.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-06",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Boundary value analysis",
+      "question": "A discount field accepts values from 1 to 100 inclusive. Which set of values does boundary value analysis prioritise?",
+      "options": {
+        "A": "1, 50, 100",
+        "B": "0, 1, 100, 101",
+        "C": "25, 50, 75",
+        "D": "Every value from 1 to 100"
+      },
+      "correct_answer": "B",
+      "explanation": "Defects cluster at the edges of a range, so boundary value analysis tests the values immediately either side of each limit plus the limits themselves. Option A includes both boundaries and is the closest alternative, but it omits the just-outside values where off-by-one errors actually live.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-07",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Test scenario versus test case",
+      "question": "What is the difference between a test scenario and a test case?",
+      "options": {
+        "A": "A scenario describes what to verify at a high level; a test case gives the specific steps, data and expected result",
+        "B": "A scenario is automated; a test case is manual",
+        "C": "A scenario is written by the business; a test case is written by developers",
+        "D": "They are the same thing with different names"
+      },
+      "correct_answer": "A",
+      "explanation": "A scenario states the intent, such as 'verify checkout with an expired card', while a test case turns that into executable detail. The automated-versus-manual split is the common confusion and describes how a test runs, not what level of detail it holds.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-08",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Static testing",
+      "question": "Your team reviews the requirements document before any code is written and finds three contradictions. What kind of testing is this?",
+      "options": {
+        "A": "Dynamic testing",
+        "B": "Smoke testing",
+        "C": "Static testing",
+        "D": "Regression testing"
+      },
+      "correct_answer": "C",
+      "explanation": "Static testing examines artefacts without executing anything, which is why it can start before code exists and is the cheapest place to find defects. Dynamic testing is the natural opposite and requires running the software, so it cannot happen at requirements stage.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-09",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Retesting versus regression testing",
+      "question": "A developer fixes the bug you raised. You run the original failing steps again, then run tests around related features. What are those two activities called?",
+      "options": {
+        "A": "Regression testing, then retesting",
+        "B": "Smoke testing, then sanity testing",
+        "C": "Retesting, then regression testing",
+        "D": "Unit testing, then integration testing"
+      },
+      "correct_answer": "C",
+      "explanation": "Retesting confirms the specific defect is gone; regression testing checks the fix has not broken anything nearby. Reversing the order is the frequent slip, and the distinction matters because a passing retest alone says nothing about collateral damage.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-10",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Negative testing",
+      "question": "What is negative testing?",
+      "options": {
+        "A": "Testing performed by someone who did not write the code",
+        "B": "Testing that the system handles invalid input and misuse gracefully rather than crashing",
+        "C": "Testing that always produces failing results",
+        "D": "Testing carried out after the release has been rejected"
+      },
+      "correct_answer": "B",
+      "explanation": "Negative testing deliberately supplies bad data, wrong sequences and boundary violations to confirm the system fails safely with a clear message. Assuming it means tests that fail is the literal reading of the name and inverts the point, since a good negative test passes when the system rejects the input correctly.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-11",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Test data",
+      "question": "Why is preparing test data usually planned rather than improvised during execution?",
+      "options": {
+        "A": "Because test data must always be real customer data",
+        "B": "Because testers are not permitted to create records",
+        "C": "Because test data slows the application down",
+        "D": "Because many cases need specific preconditions that take time to set up, and missing data blocks execution"
+      },
+      "correct_answer": "D",
+      "explanation": "Cases such as an expired subscription or an account at its credit limit need deliberately constructed state, and discovering that mid-execution stalls the whole test run. Using real customer data is the opposite of good practice, since it creates a privacy exposure that masking exists to prevent.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-12",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Sanity testing",
+      "question": "A build arrives containing a fix to the search filter. You quickly check that search and its filters behave correctly before starting deeper work. What is this?",
+      "options": {
+        "A": "Sanity testing",
+        "B": "Load testing",
+        "C": "Full regression testing",
+        "D": "Unit testing"
+      },
+      "correct_answer": "A",
+      "explanation": "Sanity testing is a narrow, deep check on the area that changed, confirming the specific functionality is rational before wider effort is invested. Full regression is the closest alternative and goes the other way, covering breadth across the whole application rather than depth on one changed area.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-13",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Requirements traceability",
+      "question": "What does a requirements traceability matrix let you answer?",
+      "options": {
+        "A": "How long each test takes to run",
+        "B": "Which requirements have tests covering them, and which tests exist without a requirement",
+        "C": "Which developer wrote each function",
+        "D": "How many defects are open this sprint"
+      },
+      "correct_answer": "B",
+      "explanation": "Traceability links requirements to tests in both directions, exposing untested requirements and orphan tests. Counting open defects is genuinely useful reporting and answers a different question entirely, since a defect count says nothing about coverage gaps.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-14",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Test environments",
+      "question": "A defect reproduces in the test environment but not in production. What is the most sensible first step?",
+      "options": {
+        "A": "Close the defect, since production works",
+        "B": "Raise it as critical because environments should be identical",
+        "C": "Compare configuration, data and versions between the two environments to find what differs",
+        "D": "Re-run the test until it fails in production too"
+      },
+      "correct_answer": "C",
+      "explanation": "The difference itself is the clue: config, data volume, feature flags or build version usually explains it, and identifying which one tells you whether there is a real defect. Closing it because production looks fine is the tempting shortcut and risks dismissing a genuine bug that production simply has not hit yet.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-15",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Entry and exit criteria",
+      "question": "What is the purpose of exit criteria for a test phase?",
+      "options": {
+        "A": "To define, in advance, the conditions that must be met before testing is considered complete",
+        "B": "To decide which testers are assigned to the project",
+        "C": "To set the deadline for the release",
+        "D": "To record which tests failed"
+      },
+      "correct_answer": "A",
+      "explanation": "Agreeing conditions upfront, such as no open critical defects and an agreed coverage level, turns 'are we done?' into an objective check rather than a negotiation under deadline pressure. A release deadline is the closest distractor and is a date, whereas exit criteria are a quality bar the date does not change.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-16",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Black box versus white box",
+      "question": "You test a payment form using only the user interface and the requirements, without reading the source code. What is this called?",
+      "options": {
+        "A": "White box testing",
+        "B": "Grey box testing",
+        "C": "Unit testing",
+        "D": "Black box testing"
+      },
+      "correct_answer": "D",
+      "explanation": "Black box testing works from external behaviour and specifications with no visibility of internal implementation. Grey box is the closest alternative and applies when you have partial internal knowledge, such as the database schema, which this question explicitly rules out.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-17",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Alpha and beta testing",
+      "question": "What distinguishes beta testing from alpha testing?",
+      "options": {
+        "A": "Beta testing is done by real users in their own environment; alpha testing happens in-house before that",
+        "B": "Beta testing is automated; alpha testing is manual",
+        "C": "Beta testing covers performance; alpha testing covers functionality",
+        "D": "Beta testing happens after the product is retired"
+      },
+      "correct_answer": "A",
+      "explanation": "The difference is who tests and where: alpha is internal and controlled, beta puts a near-final build in front of real users on their own devices and networks. The automation split is the usual guess and describes technique rather than audience or setting.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-18",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "User acceptance testing",
+      "question": "What is the primary purpose of user acceptance testing?",
+      "options": {
+        "A": "To find as many defects as possible before release",
+        "B": "To measure how the system behaves under load",
+        "C": "To confirm the system meets business needs and users can complete their real tasks",
+        "D": "To verify the code follows the team's standards"
+      },
+      "correct_answer": "C",
+      "explanation": "UAT is a business validation activity answering 'can we actually run our work on this?', which is why business representatives rather than testers usually run it. Finding as many defects as possible is the reasonable-sounding aim and belongs to earlier phases; a UAT that surfaces many defects signals those phases fell short.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-19",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Ad hoc testing",
+      "question": "How does ad hoc testing differ from exploratory testing?",
+      "options": {
+        "A": "Ad hoc testing is unstructured and improvised with no charter or record; exploratory testing is deliberate, chartered and documented as it goes",
+        "B": "Ad hoc testing is always automated",
+        "C": "Ad hoc testing only applies to mobile applications",
+        "D": "They are identical"
+      },
+      "correct_answer": "A",
+      "explanation": "Both are unscripted, but exploratory testing applies structure through charters, time boxes and notes, which is what makes it accountable. Treating them as identical is extremely common and does the discipline a disservice, because it is exactly that structure that answers the 'unmeasurable' objection managers raise.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-20",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Error, defect and failure",
+      "question": "A developer mistypes a comparison operator, the built software therefore contains a fault, and a user later sees the wrong total. Which sequence of terms describes this?",
+      "options": {
+        "A": "Failure, then defect, then error",
+        "B": "Error, then defect, then failure",
+        "C": "Defect, then error, then failure",
+        "D": "All three are synonyms for a bug"
+      },
+      "correct_answer": "B",
+      "explanation": "A human error introduces a defect into the product, and the defect causes a failure when the code runs and behaves incorrectly. Treating them as synonyms is the everyday habit and blurs a distinction that matters in root cause analysis, where you want to know which human step let the defect in.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-21",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Defect workflow",
+      "question": "What does it mean when a defect is marked 'Deferred'?",
+      "options": {
+        "A": "The defect could not be reproduced",
+        "B": "The defect was a duplicate of another report",
+        "C": "The defect is accepted as genuine but will not be fixed in this release",
+        "D": "The defect has been fixed and awaits retesting"
+      },
+      "correct_answer": "C",
+      "explanation": "Deferred acknowledges the defect is real while consciously scheduling it for later, which keeps it visible rather than silently dropped. 'Fixed and awaiting retest' is the state that most often gets confused with it and is usually called Resolved or Ready for Test.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-22",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Cross-browser testing",
+      "question": "A checkout page works in Chrome but the submit button does nothing in Safari. What does this most likely indicate?",
+      "options": {
+        "A": "A browser-specific rendering or JavaScript compatibility issue",
+        "B": "A database corruption problem",
+        "C": "A network outage",
+        "D": "An expired user session"
+      },
+      "correct_answer": "A",
+      "explanation": "Behaviour that varies by browser points at the layer that differs between them, typically CSS support or a JavaScript API implemented differently. A database problem is the plausible backend guess and would fail identically in every browser, which is what makes the browser-specific symptom so informative.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-23",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Accessibility testing",
+      "question": "Which check is a basic and essential part of accessibility testing?",
+      "options": {
+        "A": "That the page loads within two seconds",
+        "B": "That every interactive element can be reached and operated by keyboard alone",
+        "C": "That the page looks identical in every browser",
+        "D": "That images are compressed to reduce page size"
+      },
+      "correct_answer": "B",
+      "explanation": "Keyboard operability underpins access for people who cannot use a mouse, including screen reader users, and it is quick to check by tabbing through a page. Page load time is a real quality concern and is a performance property, not an accessibility one, though the two are sometimes conflated.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-24",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Usability testing",
+      "question": "During usability testing, three of five participants cannot find the 'cancel order' option, though it is present and works correctly. How should this be recorded?",
+      "options": {
+        "A": "It should not be recorded, because the feature works as specified",
+        "B": "As a training issue for users",
+        "C": "As a performance defect",
+        "D": "As a usability finding — the feature is discoverable only with difficulty, which is a real product problem"
+      },
+      "correct_answer": "D",
+      "explanation": "Usability testing measures whether people can accomplish their goal, so consistent failure to find a working feature is a legitimate finding regardless of the specification. Dismissing it because the feature works is the most common reaction and treats the specification, rather than the user, as the definition of correct.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-25",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Localisation testing",
+      "question": "An application is translated into German. Which problem should you specifically look for?",
+      "options": {
+        "A": "Longer translated text overflowing or truncating in buttons and labels",
+        "B": "The database rejecting German characters as invalid SQL",
+        "C": "German users needing a different application entirely",
+        "D": "Slower page loads because German text is heavier"
+      },
+      "correct_answer": "A",
+      "explanation": "German strings are commonly much longer than their English equivalents, so fixed-width controls clip or wrap badly, alongside date, number and currency format differences. The database rejecting the characters is the plausible technical worry and is an encoding concern solved by UTF-8, not a localisation defect in itself.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-26",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Responsive testing",
+      "question": "What is the most reliable way to check that a page is genuinely responsive?",
+      "options": {
+        "A": "Zoom out in the browser until everything fits",
+        "B": "Test on the largest available monitor only",
+        "C": "Resize across the real breakpoints and verify on actual devices, checking layout, tap targets and that nothing scrolls sideways",
+        "D": "Confirm the page uses images"
+      },
+      "correct_answer": "C",
+      "explanation": "Responsiveness is about how the layout reflows at each breakpoint plus real touch behaviour, which only resizing and real devices reveal. Zooming out is the quick approximation and is misleading, since it shrinks everything uniformly rather than triggering the CSS breakpoints that actually change the layout.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-27",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Test estimation",
+      "question": "You are asked how long testing a new feature will take. What is the most professional response?",
+      "options": {
+        "A": "Give a single confident number so the plan is not delayed",
+        "B": "Base an estimate on the scope, similar past work and known risks, and state the assumptions it depends on",
+        "C": "Refuse to estimate, because testing cannot be predicted",
+        "D": "Quote whatever duration the project manager suggests"
+      },
+      "correct_answer": "B",
+      "explanation": "A defensible estimate comes from comparable work and stated assumptions, so that when an assumption breaks the estimate can be revisited openly. Refusing to estimate is the purist position and simply hands the decision to someone with less information about the testing.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-28",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Test summary reporting",
+      "question": "What belongs in a test summary report given to stakeholders at the end of a release?",
+      "options": {
+        "A": "Only the number of test cases executed",
+        "B": "What was tested, what was not, defects found and their status, and the residual risk of releasing",
+        "C": "The full step-by-step detail of every test case",
+        "D": "A list of the tools the team used"
+      },
+      "correct_answer": "B",
+      "explanation": "Stakeholders are making a release decision, so they need coverage, outstanding defects and an honest statement of what remains untested. Reporting executed test counts alone is the most common format and is close to meaningless, since it says nothing about what those tests covered or what they missed.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-29",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Test case review",
+      "question": "Why are test cases reviewed by another person before execution?",
+      "options": {
+        "A": "To ensure they are formatted consistently in the tool",
+        "B": "To confirm the author spent enough time on them",
+        "C": "Because reviews are required by the test management tool",
+        "D": "To catch missing scenarios, wrong expected results and misread requirements early, while changing them is still cheap"
+      },
+      "correct_answer": "D",
+      "explanation": "A second reader spots the requirement you misunderstood and the case you never thought of, which is far cheaper to fix before execution than after. Consistent formatting is a genuine minor benefit of review and is the least valuable reason to hold one.",
+      "status": "approved"
+    },
+    {
+      "id": "func-beg-30",
+      "skillset": "functional",
+      "difficulty": "beginner",
+      "sub_topic": "Regression suite maintenance",
+      "question": "Your regression suite has grown to 1,200 cases over four years and takes longer each release. What should happen periodically?",
+      "options": {
+        "A": "Review and prune cases that are obsolete, duplicated or cover removed features",
+        "B": "Add cases only, since removing any reduces coverage",
+        "C": "Delete the oldest 10% each release regardless of content",
+        "D": "Run only the newest 100 cases"
+      },
+      "correct_answer": "A",
+      "explanation": "A regression suite is an asset that decays, so periodic review keeps it aligned with the product that exists today rather than the one that existed four years ago. Never removing cases feels like the safe conservative choice and steadily produces a suite too slow to run and too noisy to trust, which is how coverage is really lost.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-06",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "State transition testing",
+      "question": "An order moves through Draft, Submitted, Approved, Shipped and Cancelled, with rules about which transitions are legal. Which technique is best suited to designing these tests?",
+      "options": {
+        "A": "Boundary value analysis",
+        "B": "State transition testing, covering valid transitions and attempts at invalid ones",
+        "C": "Equivalence partitioning on the order total",
+        "D": "Load testing the order service"
+      },
+      "correct_answer": "B",
+      "explanation": "A state transition diagram makes both the legal paths and the illegal ones explicit, and the invalid transitions are where the real defects hide — such as cancelling an order that has already shipped. Equivalence partitioning on the total is a reasonable complementary technique and says nothing about sequence, which is the entire risk here.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-07",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Root cause analysis",
+      "question": "The same category of defect has escaped to production three releases running. What is the most valuable response?",
+      "options": {
+        "A": "Add more test cases in that area",
+        "B": "Assign a more experienced tester to that module",
+        "C": "Run root cause analysis to find why the defects are introduced and why testing keeps missing them, then change the process",
+        "D": "Increase the severity rating of those defects"
+      },
+      "correct_answer": "C",
+      "explanation": "A repeating pattern is a process signal rather than bad luck, so the fix belongs upstream — perhaps ambiguous requirements, a missing design review, or a gap in the test approach. Adding more test cases is the instinctive response and treats the symptom, leaving the mechanism that creates the defects fully intact.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-08",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Defect clustering",
+      "question": "Analysis shows 70% of defects come from two of your twelve modules. How should this influence your test approach?",
+      "options": {
+        "A": "Spread effort evenly, since every module deserves equal attention",
+        "B": "Stop testing the other ten modules entirely",
+        "C": "Rewrite the two modules before testing further",
+        "D": "Concentrate more effort on those two modules, while keeping enough coverage elsewhere to detect the pattern shifting"
+      },
+      "correct_answer": "D",
+      "explanation": "Defect clustering means risk is unevenly distributed, so weighting effort towards the hot spots buys more protection per hour. Abandoning the other modules is the over-correction: the pesticide paradox means clusters move over time, and you need residual coverage to notice when they do.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-09",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Test estimation",
+      "question": "Which estimation approach is most defensible for a testing effort on a feature similar to work you have done before?",
+      "options": {
+        "A": "Analogy-based estimation using actuals from comparable past features, adjusted for known differences",
+        "B": "Doubling the developer's estimate",
+        "C": "Allocating exactly 20% of the project schedule to testing",
+        "D": "Estimating from the number of requirements alone"
+      },
+      "correct_answer": "A",
+      "explanation": "Historical actuals from similar work are the only inputs grounded in what your team really achieves, and stating the adjustments makes the estimate reviewable. A fixed percentage of the schedule is the traditional rule of thumb and ignores that testing effort tracks complexity and risk, not calendar length.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-10",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Requirements ambiguity",
+      "question": "A requirement says 'the system should notify the user promptly when their order status changes'. What is the most useful thing to do with it?",
+      "options": {
+        "A": "Write test cases based on your own reasonable interpretation",
+        "B": "Ask what 'promptly' means numerically, which statuses trigger a notification, and through which channel — then get the answer written down",
+        "C": "Mark the requirement as untestable and skip it",
+        "D": "Test only that some notification eventually appears"
+      },
+      "correct_answer": "B",
+      "explanation": "Vague words like promptly hide a decision nobody has made, and surfacing it before code exists is the cheapest possible moment to resolve it. Testing your own interpretation is the pragmatic-feeling option and quietly makes the tester the requirements author, which surfaces as a dispute after the build.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-11",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Acceptance criteria",
+      "question": "Which acceptance criterion is written well enough to test directly?",
+      "options": {
+        "A": "The login page should be user friendly",
+        "B": "Login should work correctly",
+        "C": "Given a valid email and password, when the user submits the login form, then they are taken to the dashboard within 3 seconds",
+        "D": "Login should handle all edge cases"
+      },
+      "correct_answer": "C",
+      "explanation": "A testable criterion states the precondition, the action and an observable, measurable outcome, so pass and fail are not matters of opinion. 'Handle all edge cases' sounds thorough and is the weakest of the four, because it defers every actual decision to whoever writes the test.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-12",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Non-functional requirements",
+      "question": "During functional testing of a report screen you notice it takes 40 seconds to load with realistic data volumes. There is no performance requirement. What should you do?",
+      "options": {
+        "A": "Ignore it, because performance is out of scope for functional testing",
+        "B": "Raise it with the evidence and let the business decide whether it is acceptable, and push for an explicit requirement",
+        "C": "Raise it as a critical defect that blocks release",
+        "D": "Fix the query yourself"
+      },
+      "correct_answer": "B",
+      "explanation": "The absence of a requirement is itself a finding, and your job is to make the risk visible with data so an informed decision gets made. Ignoring it because performance is formally out of scope is technically defensible and is exactly how a known problem reaches users unchallenged.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-13",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Test data management",
+      "question": "Your team wants production-like data in the test environment. What is the responsible approach?",
+      "options": {
+        "A": "Copy production directly, since it is the most realistic option",
+        "B": "Use only tiny hand-made datasets to avoid any privacy concern",
+        "C": "Copy production but restrict test environment access to the team",
+        "D": "Copy production and mask or synthesise personal data, keeping the shape and volume realistic"
+      },
+      "correct_answer": "D",
+      "explanation": "Masking preserves the data characteristics that make testing meaningful while removing the personal data that creates legal and breach exposure. Restricting access is a useful additional control and is not sufficient on its own, since the personal data still exists in a less protected environment.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-14",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Environment parity",
+      "question": "A release passes every test in staging and fails immediately in production. Which difference is the most common culprit?",
+      "options": {
+        "A": "Configuration, data volume, integrations pointing at mocks, or feature flags differing between the environments",
+        "B": "The production servers being physically newer",
+        "C": "Users behaving differently than expected",
+        "D": "The test cases being wrong"
+      },
+      "correct_answer": "A",
+      "explanation": "Staging usually differs in exactly the ways that matter — stubbed third parties, smaller datasets, different flags — and each of those can hide a real defect until production. Unexpected user behaviour is a genuine source of production issues and does not explain an immediate failure on deploy, before users have done anything unusual.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-15",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Integration testing strategy",
+      "question": "Six components must be integrated. What is the disadvantage of a big bang approach, where all six are assembled and tested at once?",
+      "options": {
+        "A": "It requires more test environments than incremental integration",
+        "B": "It cannot detect interface defects at all",
+        "C": "When something fails, the fault could be in any component or interface, making diagnosis slow",
+        "D": "It takes longer to execute than incremental integration"
+      },
+      "correct_answer": "C",
+      "explanation": "Assembling everything at once means a failure implicates the whole system, so isolating the cause is expensive; incremental integration keeps the newly added interface as the prime suspect. Being slower to execute is the intuitive guess and is usually false, since big bang has fewer test cycles overall — its cost is diagnosis, not runtime.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-16",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Regression selection",
+      "question": "A configuration change alters a tax calculation used by invoicing, reporting and refunds. Which regression selection is most appropriate?",
+      "options": {
+        "A": "Test invoicing only, since that is where the change was requested",
+        "B": "Test invoicing, reporting and refunds, plus any downstream data that stores calculated tax",
+        "C": "Run the entire regression suite regardless of the change",
+        "D": "Test nothing, because configuration is not code"
+      },
+      "correct_answer": "B",
+      "explanation": "Following the calculation to every consumer, including stored historical values, targets the regression where the risk genuinely is. Running the entire suite is not wrong in principle and is the weaker answer when time is finite, because undirected breadth often means less depth exactly where the change landed.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-17",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Defect leakage",
+      "question": "What does a rising defect leakage rate tell you?",
+      "options": {
+        "A": "Developers are writing more defects than before",
+        "B": "A growing share of defects is reaching later stages or production rather than being caught by your testing",
+        "C": "The team is testing too much",
+        "D": "The defect tracker is misconfigured"
+      },
+      "correct_answer": "B",
+      "explanation": "Leakage measures where defects are found relative to where they should have been found, so a rise points at a gap in the earlier stage's coverage or approach. Concluding developers are producing more defects is the natural reading and is a different metric entirely — leakage is about detection, not injection.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-18",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Coverage measures",
+      "question": "Your manager asks for 'test coverage' and means requirements coverage, while the developers report code coverage at 85%. Why does the distinction matter?",
+      "options": {
+        "A": "They are the same measure expressed differently",
+        "B": "Code coverage is always higher than requirements coverage",
+        "C": "Requirements coverage shows which specified behaviours are tested; code coverage shows which lines executed — code can be fully covered while a requirement is never verified",
+        "D": "Requirements coverage only applies to manual testing"
+      },
+      "correct_answer": "C",
+      "explanation": "The two measure different things, and high code coverage is entirely compatible with a missing requirement, because a requirement that was never implemented has no lines to cover. Assuming they are interchangeable is the common error and lets a team report a confident number about something nobody asked about.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-19",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "UAT coordination",
+      "question": "Business users running UAT keep raising items that are really change requests rather than defects. How should this be handled?",
+      "options": {
+        "A": "Log them all as defects so nothing is lost",
+        "B": "Reject them, since UAT is only for defects",
+        "C": "Triage each item against the agreed acceptance criteria, logging genuine mismatches as defects and routing the rest to the change process",
+        "D": "Ask the business to stop raising them"
+      },
+      "correct_answer": "C",
+      "explanation": "Measuring each item against the agreed criteria keeps the release scope honest while still capturing valuable feedback through the right channel. Logging everything as a defect is the path of least resistance and corrupts your defect metrics, making it impossible to tell whether the build actually met what was agreed.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-20",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Internationalisation edge cases",
+      "question": "An application is used across several countries. Which functional edge case is most often missed?",
+      "options": {
+        "A": "Dates near midnight crossing a day boundary because of time zone conversion, and daylight saving transitions",
+        "B": "Users preferring a different colour scheme",
+        "C": "Longer page load times in other countries",
+        "D": "Different keyboard layouts"
+      },
+      "correct_answer": "A",
+      "explanation": "Time zone and daylight saving handling silently shifts a record onto the wrong day, corrupting reports and deadlines in ways that surface long after release. Slower loads abroad are a real concern and are a performance characteristic that does not produce incorrect data.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-21",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Confirmation testing scope",
+      "question": "A defect in the discount calculation is fixed. What is the appropriate testing scope for that fix?",
+      "options": {
+        "A": "Only the exact steps from the original defect report",
+        "B": "The original steps, plus similar cases the same fix could affect, plus checks that adjacent behaviour still works",
+        "C": "The whole application, every time",
+        "D": "Nothing, if the developer has written a unit test"
+      },
+      "correct_answer": "B",
+      "explanation": "A fix typically alters a shared code path, so confirming the reported case and probing nearby variants catches both an incomplete fix and any collateral damage. Testing only the original steps is the standard minimum and routinely passes while a related input remains broken.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-22",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Test case maintenance",
+      "question": "Test cases in your suite frequently fail because the expected results are out of date rather than because the product is wrong. What is the underlying problem?",
+      "options": {
+        "A": "The testers are careless",
+        "B": "Test cases are not being updated as part of the change that alters the behaviour, so maintenance is deferred until execution",
+        "C": "The product changes too often to be tested",
+        "D": "The test management tool needs replacing"
+      },
+      "correct_answer": "B",
+      "explanation": "Tests are part of the deliverable, so updating them belongs inside the change that alters behaviour rather than being discovered later by a failing run. Concluding the product changes too fast to test is the defeatist reading and misidentifies a workflow gap as an inherent constraint.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-23",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Severity disputes",
+      "question": "You raise a defect as high severity. The developer downgrades it to low without discussion. What is the most effective response?",
+      "options": {
+        "A": "Escalate immediately to both managers",
+        "B": "Accept the change to avoid conflict",
+        "C": "Re-raise it at the same severity and note the disagreement in the ticket",
+        "D": "Discuss it with them using evidence of user impact and frequency, and take it to triage if you still disagree"
+      },
+      "correct_answer": "D",
+      "explanation": "Severity should be settled by evidence about impact, and triage exists precisely so the decision is made jointly rather than by whoever edits the ticket last. Immediate escalation to managers is the closest alternative and skips the step that usually resolves it, while costing goodwill you will need on the next disagreement.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-24",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Third-party integrations",
+      "question": "Your application depends on an external credit-check service you cannot control. How should you approach testing it?",
+      "options": {
+        "A": "Test against the live third-party service exclusively, for realism",
+        "B": "Stub the service to test your handling of every response including timeouts and errors, and run a small set against the real service to catch contract drift",
+        "C": "Assume the third party always works and test only the happy path",
+        "D": "Exclude the integration from testing since it is not your code"
+      },
+      "correct_answer": "B",
+      "explanation": "Stubs let you exercise the failure responses the live service will rarely produce on demand, while a thin real-service suite catches the day their contract changes. Testing exclusively against the live service is the realistic-sounding choice and makes it nearly impossible to test timeouts, rate limits and error codes deliberately.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-25",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Feature flags",
+      "question": "A feature is released behind a flag that is off in production. What must your testing still cover?",
+      "options": {
+        "A": "Only the flag-on state, since that is the new functionality",
+        "B": "Nothing, because the feature is not visible to users",
+        "C": "Both states — the feature working when on, and the existing behaviour being completely unaffected when off",
+        "D": "Only the flag-off state, since that is what production will run"
+      },
+      "correct_answer": "C",
+      "explanation": "A flag adds a branch to the code, so the off path is new code too and can break existing behaviour even though nothing appears to have changed. Testing only the on state is the natural focus and misses precisely the regression that will hit every user on release day.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-26",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Data migration testing",
+      "question": "Customer records are being migrated to a new system. Beyond checking that records arrive, what is essential to verify?",
+      "options": {
+        "A": "That the new system is faster than the old one",
+        "B": "Record counts reconcile, field values and formats are preserved, relationships stay intact, and edge cases such as nulls and special characters survive",
+        "C": "That the old system is deleted immediately afterwards",
+        "D": "That the migration script is written in the same language as the application"
+      },
+      "correct_answer": "B",
+      "explanation": "Migration defects usually appear as quiet corruption rather than missing rows — truncated fields, broken parent-child links, mangled accented characters — so reconciliation and field-level comparison are the core checks. Deleting the old system straight away is the opposite of good practice, since it removes your only source of truth for comparison.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-27",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Concurrent actions",
+      "question": "A user double-clicks the 'Place order' button and two identical orders are created. How should this be classified and tested?",
+      "options": {
+        "A": "User error requiring a training note",
+        "B": "A cosmetic defect, since the user can cancel one order",
+        "C": "A performance problem caused by a slow server",
+        "D": "A functional defect — the action is not protected against repeat submission; test rapid repeat clicks and concurrent requests"
+      },
+      "correct_answer": "D",
+      "explanation": "Duplicate submission is a real defect requiring server-side protection such as an idempotency guard, and disabling the button alone only hides it from the browser. Calling it user error is the tempting dismissal and blames the user for an interaction the system should be built to survive.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-28",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Session handling",
+      "question": "What is the most important thing to verify about session timeout behaviour?",
+      "options": {
+        "A": "That the session lasts at least an hour",
+        "B": "That the timeout duration is displayed on screen",
+        "C": "That the user is warned before expiry and, on expiry, is not left able to submit a form that silently fails or loses their work",
+        "D": "That the session never expires while the browser is open"
+      },
+      "correct_answer": "C",
+      "explanation": "The damaging behaviour is a user filling in a long form after expiry and losing it, or a submission appearing to succeed while the server rejects it. A session that never expires while the browser is open is the convenient-sounding option and directly undermines the security reason timeouts exist.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-29",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Error handling",
+      "question": "The payment service is unavailable. Which application behaviour indicates good error handling?",
+      "options": {
+        "A": "A clear message explaining what happened and what to do next, with the user's entered data preserved and no partial order created",
+        "B": "A generic 'An error occurred' dialog with a stack trace",
+        "C": "A blank white page",
+        "D": "Silently retrying forever with a spinner"
+      },
+      "correct_answer": "A",
+      "explanation": "Good handling tells the user what happened, protects their work and leaves the system in a consistent state with no half-created order. Showing a stack trace is the developer-friendly option and both confuses users and leaks internal detail an attacker can use.",
+      "status": "approved"
+    },
+    {
+      "id": "func-int-30",
+      "skillset": "functional",
+      "difficulty": "intermediate",
+      "sub_topic": "Defect triage",
+      "question": "Forty defects are open and the release is in a week. What is the most useful contribution QA makes to triage?",
+      "options": {
+        "A": "Insisting every defect is fixed before release",
+        "B": "Sorting the list by the date each defect was raised",
+        "C": "Providing impact, frequency and workaround information for each defect so the group can rank by risk rather than by opinion",
+        "D": "Fixing the simplest defects yourself"
+      },
+      "correct_answer": "C",
+      "explanation": "Triage is a business decision that needs evidence, and QA is the only party that knows how often each defect occurs, who it affects and whether a workaround exists. Insisting everything is fixed is the principled-sounding stance and removes QA from the conversation, because the decision then gets made without you.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-06",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Quality gates",
+      "question": "You are designing automated quality gates for a CI/CD pipeline. Which principle keeps them effective over time?",
+      "options": {
+        "A": "Gate on a small number of signals the team genuinely trusts, and make every failure actionable and rarely overridden",
+        "B": "Gate on as many metrics as possible so nothing escapes",
+        "C": "Allow any gate to be bypassed with a manager's approval",
+        "D": "Set every threshold at 100% so standards never slip"
+      },
+      "correct_answer": "A",
+      "explanation": "A gate only works while people believe it, so a few trustworthy, actionable checks outperform many noisy ones that teams learn to bypass. Setting every threshold at 100% is the most rigorous-looking option and reliably destroys the gate, because a bar that blocks routine work gets routed around within weeks.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-07",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Shift-right testing",
+      "question": "Your organisation adds shift-right practices alongside pre-release testing. What does this mean in practice?",
+      "options": {
+        "A": "Moving all testing to after the release to save time",
+        "B": "Letting customers report defects instead of testing",
+        "C": "Delaying regression testing until the following sprint",
+        "D": "Using production signals — monitoring, synthetic journeys, canaries and real user telemetry — to detect problems that pre-release testing cannot"
+      },
+      "correct_answer": "D",
+      "explanation": "Shift-right complements pre-release work by observing real traffic, real data and real scale, which no test environment reproduces. Interpreting it as moving testing after release is the common misreading of the name and abandons exactly the pre-release layer shift-right is meant to supplement.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-08",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Risk registers",
+      "question": "How should a product risk register drive the test approach?",
+      "options": {
+        "A": "Each risk is scored for likelihood and impact, and the score determines the depth and type of testing applied to it, with residual risk reported at release",
+        "B": "It is a compliance document reviewed once at project start",
+        "C": "Every risk receives the same amount of testing",
+        "D": "It replaces the need for a test plan"
+      },
+      "correct_answer": "A",
+      "explanation": "A living register turns risk into testing decisions and, at the end, into an honest statement of what remains unmitigated for the release decision. Treating it as a start-of-project compliance artefact is what usually happens and wastes it, since risks change as the product and schedule change.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-09",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Historical defect data",
+      "question": "You have four years of defect data. What is the most valuable way to use it?",
+      "options": {
+        "A": "Report the total number of defects found per year to demonstrate QA's value",
+        "B": "Identify which components, change types and requirement sources produce the most escaped defects, and reweight review and test effort accordingly",
+        "C": "Rank individual developers by defect count",
+        "D": "Estimate the number of defects the next release will contain"
+      },
+      "correct_answer": "B",
+      "explanation": "Escaped-defect patterns point at where your process leaks, which is directly actionable in where you review, test and invest. Ranking developers by defect count is the most damaging use: it measures who touches risky code and reliably drives people to stop reporting defects.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-10",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Misleading metrics",
+      "question": "A programme reports 98% test case pass rate every sprint while escaped defects rise. What is the most likely explanation?",
+      "options": {
+        "A": "The pass rate is being falsified",
+        "B": "The suite is exercising well-understood paths that no longer find defects, so a high pass rate measures the tests' age rather than the product's quality",
+        "C": "The team should raise the target to 99%",
+        "D": "Escaped defects are unrelated to testing"
+      },
+      "correct_answer": "B",
+      "explanation": "This is the pesticide paradox: tests that once found defects stop finding them as the code they cover stabilises, so pass rate climbs while risk moves elsewhere. Raising the target is the instinctive management response and pushes the team further towards tests that are guaranteed to pass.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-11",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Defect hotspot analysis",
+      "question": "You want to predict where the next release's defects will concentrate. Which combination of signals is most predictive?",
+      "options": {
+        "A": "The number of lines of code in each file",
+        "B": "The age of each component",
+        "C": "Code churn combined with historical defect density and complexity, weighted by how many consumers depend on the component",
+        "D": "Which team owns each component"
+      },
+      "correct_answer": "C",
+      "explanation": "Recently and heavily changed code that has been defect-prone before, and that many things depend on, is the reliable predictor across the research and in practice. Raw file size is the simplest proxy and is weak on its own, since a large but stable and untouched file carries little new risk.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-12",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Regulated validation",
+      "question": "You are testing software in a regulated environment where evidence may be audited. What changes about your approach?",
+      "options": {
+        "A": "Nothing; good testing is the same everywhere",
+        "B": "Only the volume of testing increases",
+        "C": "Testing must be performed by an external company",
+        "D": "Traceability, approvals, controlled test data and retained execution evidence become deliverables in their own right, and the process must be demonstrable, not just effective"
+      },
+      "correct_answer": "D",
+      "explanation": "In regulated work an untraceable, unevidenced test effectively did not happen, so the record becomes part of the product. Believing nothing changes is a common engineering view and underestimates that auditability, not just quality, is now a requirement you must design for.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-13",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Test data privacy",
+      "question": "Under privacy regulation such as GDPR, what is the key constraint on using production data for testing?",
+      "options": {
+        "A": "It may be used freely as long as it stays inside the company",
+        "B": "Personal data may only be processed for the purpose it was collected, so testing generally requires anonymisation, pseudonymisation or a lawful basis — and a test environment is rarely protected to the same standard",
+        "C": "It may be used if the test environment is password protected",
+        "D": "It may be used if it is deleted within 30 days"
+      },
+      "correct_answer": "B",
+      "explanation": "Purpose limitation means data gathered to deliver a service is not automatically available for testing, and test environments typically have weaker access controls and wider access lists. Password protection is the control teams point to and addresses only one part of the obligation, leaving the purpose and minimisation questions untouched.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-14",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Model-based testing",
+      "question": "When does model-based testing repay the cost of building the model?",
+      "options": {
+        "A": "For simple screens with a handful of fields",
+        "B": "When the team wants fewer tests overall",
+        "C": "For systems with complex, well-defined state and rules, where generated cases explore combinations and sequences humans would not enumerate by hand",
+        "D": "Whenever the team has no requirements documentation"
+      },
+      "correct_answer": "C",
+      "explanation": "The model pays back when the state space is large and precisely specifiable, because generation then covers sequences no one would think to write. Reaching for it when documentation is absent is the opposite of its prerequisite: without a clear specification there is nothing to build an accurate model from.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-15",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Mutation testing",
+      "question": "What does mutation testing measure that code coverage does not?",
+      "options": {
+        "A": "How fast the test suite runs",
+        "B": "How much of the code is reachable from the user interface",
+        "C": "How many requirements are covered",
+        "D": "Whether the tests actually detect changes — deliberate faults are injected and the suite is scored on how many it catches"
+      },
+      "correct_answer": "D",
+      "explanation": "Mutation testing evaluates the tests themselves, exposing suites that execute code without asserting anything meaningful about it. Requirements coverage is a valuable but unrelated measure, and mutation testing is deliberately blind to it — it only asks whether a broken behaviour would be noticed.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-16",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Release readiness",
+      "question": "As QA lead you are asked to sign off a release. What is the most professional framing of your answer?",
+      "options": {
+        "A": "State what was tested, what was not, the open defects and their impact, and the residual risk — so the accountable owner can make an informed go or no-go decision",
+        "B": "Approve it, since testing found nothing critical in the last two days",
+        "C": "Refuse to sign off while any defect remains open",
+        "D": "Sign off only if the developers guarantee there are no remaining defects"
+      },
+      "correct_answer": "A",
+      "explanation": "QA supplies evidence and an honest risk assessment; the release decision belongs to whoever owns the business consequences. Refusing while any defect is open is the absolutist position and is unworkable, since every non-trivial system ships with known low-impact defects.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-17",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Test debt",
+      "question": "How should accumulated test debt — stale cases, unreliable automation, missing coverage in changed areas — be handled?",
+      "options": {
+        "A": "Addressed in an annual clean-up project",
+        "B": "Tracked visibly like technical debt, with a budgeted share of each iteration spent reducing the highest-risk items",
+        "C": "Ignored until it causes a production incident",
+        "D": "Removed by deleting all failing tests"
+      },
+      "correct_answer": "B",
+      "explanation": "Debt that is visible and continuously serviced stays bounded, whereas invisible debt grows until the suite is abandoned. An annual clean-up project is the well-intentioned alternative and consistently loses to feature work, so the debt is never actually repaid.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-18",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Multi-team coordination",
+      "question": "Eight squads deploy independently to a shared platform. How should end-to-end regression be organised?",
+      "options": {
+        "A": "Each squad owns tests for its own services plus contracts at its boundaries, with a small shared suite covering cross-squad journeys owned by a named team",
+        "B": "One central QA team owns and runs all end-to-end tests for every squad",
+        "C": "Each squad runs the entire end-to-end suite before every deployment",
+        "D": "End-to-end testing is dropped in favour of unit tests"
+      },
+      "correct_answer": "A",
+      "explanation": "Distributed ownership with explicit boundary contracts scales, and a small, explicitly owned cross-journey suite prevents the shared tests becoming nobody's responsibility. A central team owning everything is the traditional structure and becomes the bottleneck every squad waits on, while diffusing accountability for failures.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-19",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Legacy modernisation",
+      "question": "A legacy system is being replaced incrementally using the strangler pattern. What is the most valuable testing technique during the transition?",
+      "options": {
+        "A": "Testing only the new components, since the legacy ones are unchanged",
+        "B": "Freezing the legacy system so it cannot change during migration",
+        "C": "Parallel running — sending the same inputs to both old and new paths and comparing outputs to prove behavioural equivalence before switching traffic",
+        "D": "Rewriting all legacy test cases before starting"
+      },
+      "correct_answer": "C",
+      "explanation": "Equivalence is the actual requirement during a strangler migration, and comparing real outputs from both paths proves it far better than reasoning from a specification nobody fully trusts. Freezing the legacy system is the tidy-sounding option and is rarely possible, since the business continues to need changes throughout a migration that can take years.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-20",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Experiment validation",
+      "question": "The product team runs an A/B test on a new checkout flow. What is QA's distinctive contribution?",
+      "options": {
+        "A": "Verifying the statistical significance of the result",
+        "B": "Testing only the new variant, since the control is already live",
+        "C": "Choosing which variant wins",
+        "D": "Verifying the experiment mechanics — correct and stable assignment, no leakage between variants, accurate event tracking, and both variants functionally correct"
+      },
+      "correct_answer": "D",
+      "explanation": "An experiment's conclusion is worthless if users flip between variants, events double-fire or one variant is quietly broken, and those are testable properties. Checking statistical significance is a reasonable-sounding role and belongs to the analyst; QA's edge is proving the data feeding that analysis is trustworthy.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-21",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Progressive delivery",
+      "question": "A release rolls out to 1%, then 10%, then 100% of users. What should QA define before the rollout starts?",
+      "options": {
+        "A": "The exact times each stage will occur",
+        "B": "The metrics that constitute success and failure at each stage, the thresholds that trigger rollback, and who is authorised to call it",
+        "C": "The number of testers monitoring the dashboards",
+        "D": "Nothing; the rollout is an operations concern"
+      },
+      "correct_answer": "B",
+      "explanation": "A staged rollout only reduces risk if the abort criteria are agreed in advance, because judging them live under pressure produces hesitation and inconsistency. Treating it as purely an operations concern is the common divide and wastes QA's understanding of what failure actually looks like in the product.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-22",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Residual risk",
+      "question": "How should residual risk be communicated at release?",
+      "options": {
+        "A": "As a single red, amber or green status",
+        "B": "As the percentage of test cases passed",
+        "C": "As specific statements of what was not covered, what could go wrong as a result, how likely and how damaging that is, and any detection or mitigation in place",
+        "D": "As a confirmation that all planned testing completed"
+      },
+      "correct_answer": "C",
+      "explanation": "Decision-makers need to know what is genuinely exposed and what would happen if it failed, which a named and quantified list provides. A single RAG status is the format executives usually ask for and compresses away exactly the detail needed to make the trade-off.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-23",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Incident-driven improvement",
+      "question": "A severe production incident is traced to an untested edge case. Beyond fixing the defect, what closes the loop properly?",
+      "options": {
+        "A": "Adding a regression test for that exact case",
+        "B": "Adding a regression test, and asking what class of cases this belongs to and why the process never generated it — then changing the process, not just the suite",
+        "C": "Adding a manual check to the release checklist",
+        "D": "Increasing the size of the QA team"
+      },
+      "correct_answer": "B",
+      "explanation": "One test prevents the identical recurrence; asking why the case was never conceived addresses the whole family of similar gaps. Adding just the specific regression test is the standard action item and leaves the process that failed to imagine it completely unchanged.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-24",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Temporal edge cases",
+      "question": "Which class of date and time defect is most often missed and most damaging in financial systems?",
+      "options": {
+        "A": "Leap seconds affecting the user interface",
+        "B": "Dates displayed in the wrong font",
+        "C": "Transactions near a period boundary being assigned to the wrong day, month or financial year because of time zone or daylight saving conversion",
+        "D": "Users in different countries preferring different date formats"
+      },
+      "correct_answer": "C",
+      "explanation": "A transaction landing in the wrong reporting period corrupts financial statements silently and can persist for months before anyone reconciles it. Date format preferences are a genuine localisation concern and are cosmetic by comparison, since the underlying stored value remains correct.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-25",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Eventual consistency",
+      "question": "In an event-driven architecture, an order confirmation appears in the UI before the inventory service has processed the stock decrement. What is the correct QA position?",
+      "options": {
+        "A": "This is a defect that must be fixed by making everything synchronous",
+        "B": "This is expected in an eventually consistent system, so the requirement is to define the acceptable convergence window and test that the system converges and behaves sensibly during the gap",
+        "C": "This cannot be tested reliably and should be excluded",
+        "D": "This only matters if a customer complains"
+      },
+      "correct_answer": "B",
+      "explanation": "Eventual consistency is an architectural choice, so testing must establish how long the window may be and that user-visible behaviour during it is acceptable and self-correcting. Demanding synchronous processing is the intuitive fix and discards the availability and scalability the architecture was chosen for.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-26",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Accessibility at scale",
+      "question": "An organisation must meet WCAG 2.2 AA across a large product suite. What is the realistic strategy?",
+      "options": {
+        "A": "Run an automated accessibility scanner in CI and treat a clean report as compliance",
+        "B": "Commission an annual external audit and fix what it finds",
+        "C": "Combine automated checks in CI for the rules tools can detect, with manual keyboard and screen reader testing and accessible-by-default components, since automation catches only a minority of issues",
+        "D": "Add an accessibility statement to the website"
+      },
+      "correct_answer": "C",
+      "explanation": "Automated tooling reliably detects only a modest share of WCAG failures, so keyboard and assistive technology testing plus accessible shared components carry the rest. Treating a clean scanner report as compliance is the most common organisational shortcut and produces confident claims that an actual user of a screen reader will immediately disprove.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-27",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Vendor software testing",
+      "question": "Your company is deploying a configured commercial off-the-shelf platform. Where should testing effort concentrate?",
+      "options": {
+        "A": "Re-testing the vendor's core product functionality thoroughly",
+        "B": "Your configuration, customisations, integrations and data migration — the parts unique to you that the vendor has never tested",
+        "C": "Nothing, since the vendor warrants the product",
+        "D": "Only the user interface, since that is what users see"
+      },
+      "correct_answer": "B",
+      "explanation": "The vendor has tested their base product across many customers; nobody has tested your specific configuration, integrations and migrated data. Re-testing the vendor's core functionality is the thorough-sounding approach and spends your limited effort on the lowest-risk part of the deployment.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-28",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Whole-team quality",
+      "question": "Leadership asks you to make quality 'everyone's responsibility'. What change actually achieves this rather than just relabelling it?",
+      "options": {
+        "A": "Removing the QA role so developers must test",
+        "B": "Requiring developers to write all test cases",
+        "C": "Renaming QA to Quality Coaches",
+        "D": "Moving quality activities earlier and into the team's shared workflow — joint refinement, agreed done criteria, developers owning test automation with QA guidance — while QA focuses on risk, strategy and exploratory depth"
+      },
+      "correct_answer": "D",
+      "explanation": "Shared responsibility comes from changing where quality work happens in the workflow and who participates, not from redistributing job titles. Removing the QA role is the interpretation organisations most often reach for and typically loses the risk analysis and exploratory skill that nothing else in the team replaces.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-29",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Environment strategy",
+      "question": "Teams are constantly blocked waiting for a shared test environment. What is the most effective structural fix?",
+      "options": {
+        "A": "Introduce a booking calendar for the shared environment",
+        "B": "Make environments disposable and on-demand — provisioned per branch or per team from infrastructure as code, with seeded data — so contention disappears rather than being scheduled",
+        "C": "Extend working hours so more teams can use it",
+        "D": "Reduce the amount of testing that requires an environment"
+      },
+      "correct_answer": "B",
+      "explanation": "Ephemeral, code-provisioned environments remove the scarcity that causes the queue, and they also eliminate the cross-team interference that shared environments produce. A booking calendar is the immediate practical response and manages the queue rather than removing it, so the wait persists at the same total cost.",
+      "status": "approved"
+    },
+    {
+      "id": "func-exp-30",
+      "skillset": "functional",
+      "difficulty": "expert",
+      "sub_topic": "Requirements to risk mapping",
+      "question": "You must design a test approach for a system with 400 requirements and time to test perhaps half thoroughly. What is the soundest method?",
+      "options": {
+        "A": "Test the first 200 requirements in the document order",
+        "B": "Test each requirement to an equal, shallow depth so all 400 are touched",
+        "C": "Score each requirement for business impact and technical risk, test high-scoring ones deeply, cover the rest shallowly, and state explicitly which received which treatment",
+        "D": "Test the requirements the developers found hardest to build"
+      },
+      "correct_answer": "C",
+      "explanation": "Varying depth by risk concentrates effort where failure hurts most, and declaring the treatment makes the resulting exposure visible to decision-makers. Equal shallow coverage of all 400 is the fair-seeming approach and guarantees that the most dangerous requirements receive exactly the same cursory attention as the trivial ones.",
+      "status": "approved"
+    }
+  ]
+}

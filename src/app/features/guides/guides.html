@@ -1,0 +1,98 @@
+<div class="mb-4">
+  <h1 class="h3 mb-1">Study guides</h1>
+  <p class="text-body-secondary mb-0">
+    What to learn, in what order, for each QA skillset — reviewed for 2026 hiring.
+  </p>
+</div>
+
+@if (loadError(); as message) {
+  <div class="alert alert-danger" role="alert">{{ message }}</div>
+}
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+  @for (skillset of skillsets; track skillset.id) {
+    <button
+      cButton
+      size="sm"
+      [color]="selected() === skillset.id ? 'primary' : 'secondary'"
+      [variant]="selected() === skillset.id ? undefined : 'outline'"
+      (click)="selected.set(skillset.id)"
+    >
+      {{ skillset.label }}
+    </button>
+  }
+</div>
+
+@if (!guides()) {
+  <div class="d-flex align-items-center gap-2 text-body-secondary py-5">
+    <c-spinner size="sm" />
+    Loading study guides…
+  </div>
+} @else if (guide(); as plan) {
+  <c-card>
+    <c-card-header class="fw-semibold">{{ skillsetLabel(plan.skillset) }}</c-card-header>
+    <c-card-body class="readable">
+      <p>{{ plan.market_summary }}</p>
+
+      <c-row class="g-4">
+        <c-col [md]="6">
+          <h2 class="h6">Must-know tools</h2>
+          <ul class="mb-0">
+            @for (tool of plan.must_know_tools; track tool) {
+              <li>{{ tool }}</li>
+            }
+          </ul>
+        </c-col>
+        <c-col [md]="6">
+          <h2 class="h6">Core concepts</h2>
+          <ul class="mb-0">
+            @for (concept of plan.core_concepts; track concept) {
+              <li>{{ concept }}</li>
+            }
+          </ul>
+        </c-col>
+      </c-row>
+
+      <h2 class="h6 mt-4">Study roadmap</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr><th scope="col">Phase</th><th scope="col">Focus</th><th scope="col">Where to study</th></tr>
+          </thead>
+          <tbody>
+            @for (step of plan.study_roadmap; track step.phase) {
+              <tr>
+                <td class="fw-semibold text-nowrap">{{ step.phase }}</td>
+                <td>{{ step.focus }}</td>
+                <td class="text-body-secondary">{{ step.resources_type }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <c-row class="g-4 mt-1">
+        <c-col [md]="6">
+          <h2 class="h6">Common interview topics</h2>
+          <ul class="mb-0">
+            @for (topic of plan.common_interview_topics; track topic) {
+              <li>{{ topic }}</li>
+            }
+          </ul>
+        </c-col>
+        <c-col [md]="6">
+          <h2 class="h6">Red flags to avoid</h2>
+          <ul class="mb-0">
+            @for (flag of plan.red_flags_to_avoid; track flag) {
+              <li>{{ flag }}</li>
+            }
+          </ul>
+        </c-col>
+      </c-row>
+    </c-card-body>
+  </c-card>
+} @else {
+  <div class="alert alert-info" role="alert">
+    No guide has been written for that skillset yet.
+  </div>
+}

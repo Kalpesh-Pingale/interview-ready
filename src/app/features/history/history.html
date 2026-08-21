@@ -1,0 +1,111 @@
+<div class="mb-4">
+  <h1 class="h3 mb-1">My history</h1>
+  <p class="text-body-secondary mb-0">
+    Everything here is stored in this browser only — no account, nothing sent anywhere.
+    Clearing your browser data clears this page.
+  </p>
+</div>
+
+@if (!isPersistent) {
+  <div class="alert alert-warning" role="alert">
+    This browser is blocking local storage (private mode, or storage disabled), so results
+    cannot be saved between visits. Quizzes still work.
+  </div>
+}
+
+@if (rows().length) {
+  <c-row class="g-3 mb-4">
+    <c-col [md]="4">
+      <c-card><c-card-body>
+        <div class="text-body-secondary small text-uppercase">Quizzes taken</div>
+        <div class="fs-3 fw-bold">{{ rows().length }}</div>
+      </c-card-body></c-card>
+    </c-col>
+    <c-col [md]="4">
+      <c-card><c-card-body>
+        <div class="text-body-secondary small text-uppercase">Average score</div>
+        <div class="fs-3 fw-bold">{{ averagePercent() }}%</div>
+      </c-card-body></c-card>
+    </c-col>
+    <c-col [md]="4">
+      <c-card><c-card-body>
+        <div class="text-body-secondary small text-uppercase">Best score</div>
+        <div class="fs-3 fw-bold">{{ bestPercent() }}%</div>
+      </c-card-body></c-card>
+    </c-col>
+  </c-row>
+
+  <c-card class="mb-4">
+    <c-card-header class="fw-semibold">Past attempts</c-card-header>
+    <c-card-body class="p-0">
+      <div class="table-responsive">
+        <table cTable [hover]="true" class="mb-0 align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Skillset</th>
+              <th scope="col">Difficulty</th>
+              <th scope="col">Score</th>
+              <th scope="col">Time used</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row.attempt.id) {
+              <tr>
+                <td class="text-nowrap">{{ row.attempt.finishedAt | date: 'short' }}</td>
+                <td>{{ skillsetLabel(row.attempt.skillset) }}</td>
+                <td>{{ difficultyLabel(row.attempt.difficulty) }}</td>
+                <td class="text-nowrap">
+                  <c-badge [color]="badgeColor(row.percent)">{{ row.percent }}%</c-badge>
+                  <span class="text-body-secondary small ms-2">
+                    {{ row.correct }}/{{ row.total }}
+                  </span>
+                </td>
+                <td class="text-nowrap">{{ row.timeUsed }}</td>
+                <td class="text-end">
+                  <a
+                    cButton
+                    color="primary"
+                    variant="outline"
+                    size="sm"
+                    [routerLink]="['/results', row.attempt.id]"
+                  >
+                    Review
+                  </a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </c-card-body>
+  </c-card>
+
+  <c-card>
+    <c-card-body class="d-flex flex-wrap align-items-center gap-3">
+      <div class="flex-grow-1 small text-body-secondary">
+        You have been served <strong>{{ seenCount() }}</strong> distinct questions so far.
+        Resetting clears your history and lets already-seen questions come round again.
+      </div>
+      @if (confirmingReset()) {
+        <button cButton color="danger" (click)="resetEverything()">Yes, erase everything</button>
+        <button cButton color="secondary" variant="outline" (click)="confirmingReset.set(false)">
+          Cancel
+        </button>
+      } @else {
+        <button cButton color="danger" variant="outline" (click)="confirmingReset.set(true)">
+          Reset my progress
+        </button>
+      }
+    </c-card-body>
+  </c-card>
+} @else {
+  <c-card>
+    <c-card-body class="text-center py-5">
+      <h2 class="h5">No quizzes yet</h2>
+      <p class="text-body-secondary">Take your first quiz and your results will show up here.</p>
+      <a cButton color="primary" routerLink="/">Start a quiz</a>
+    </c-card-body>
+  </c-card>
+}

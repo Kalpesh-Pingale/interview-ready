@@ -1,0 +1,127 @@
+@if (resumable(); as pending) {
+  <div class="alert alert-warning d-flex flex-wrap align-items-center gap-3" role="alert">
+    <div class="flex-grow-1">
+      <strong>You have a quiz in progress.</strong>
+      {{ skillsetLabel(pending.skillset) }} · {{ difficultyLabel(pending.difficulty) }} —
+      about {{ remainingLabelFor(pending) }} left on the clock.
+    </div>
+    <button cButton color="warning" (click)="resume()">Resume quiz</button>
+    <button cButton color="secondary" variant="outline" (click)="discardResumable()">
+      Discard
+    </button>
+  </div>
+}
+
+<div class="mb-4">
+  <h1 class="h3 mb-1">Practice for your next QA interview</h1>
+  <p class="text-body-secondary mb-0">
+    Pick a skillset and a difficulty. You get {{ quizSize }} multiple-choice questions and
+    30 minutes, then a full breakdown with explanations and a study guide.
+  </p>
+</div>
+
+@if (poolError(); as message) {
+  <div class="alert alert-danger" role="alert">{{ message }}</div>
+}
+
+@if (!poolLoaded()) {
+  <div class="d-flex align-items-center gap-2 text-body-secondary py-5">
+    <c-spinner size="sm" />
+    Loading the question pool…
+  </div>
+} @else {
+  <!-- Step 1: skillset -->
+  <h2 class="h6 text-uppercase text-body-secondary mb-3">Step 1 · Choose a skillset</h2>
+  <c-row class="g-3 mb-4">
+    @for (skillset of skillsets; track skillset.id) {
+      <c-col [md]="6" [xl]="4">
+        <c-card
+          class="skillset-card"
+          [class.is-selected]="selectedSkillset() === skillset.id"
+          role="button"
+          tabindex="0"
+          [attr.aria-pressed]="selectedSkillset() === skillset.id"
+          (click)="selectSkillset(skillset.id)"
+          (keydown.enter)="selectSkillset(skillset.id)"
+          (keydown.space)="selectSkillset(skillset.id)"
+        >
+          <c-card-body>
+            <div class="d-flex align-items-start gap-3">
+              <span class="initials-badge" [class]="'bg-' + skillset.color">
+                {{ skillset.initials }}
+              </span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold">{{ skillset.label }}</div>
+                <div class="small text-body-secondary readable">{{ skillset.blurb }}</div>
+              </div>
+            </div>
+          </c-card-body>
+        </c-card>
+      </c-col>
+    }
+  </c-row>
+
+  <!-- Step 2: difficulty -->
+  <h2 class="h6 text-uppercase text-body-secondary mb-3">Step 2 · Choose a difficulty</h2>
+  <c-row class="g-3 mb-4">
+    @for (level of difficulties; track level.id) {
+      <c-col [md]="4">
+        <c-card
+          class="skillset-card"
+          [class.is-selected]="selectedDifficulty() === level.id"
+          role="button"
+          tabindex="0"
+          [attr.aria-pressed]="selectedDifficulty() === level.id"
+          (click)="selectDifficulty(level.id)"
+          (keydown.enter)="selectDifficulty(level.id)"
+          (keydown.space)="selectDifficulty(level.id)"
+        >
+          <c-card-body>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-semibold">{{ level.label }}</span>
+              <c-badge [color]="level.color">{{ level.experience }}</c-badge>
+            </div>
+            <div class="small text-body-secondary readable">{{ level.blurb }}</div>
+          </c-card-body>
+        </c-card>
+      </c-col>
+    }
+  </c-row>
+
+  <!-- Step 3: start -->
+  <c-card>
+    <c-card-header class="fw-semibold">Step 3 · Start</c-card-header>
+    <c-card-body>
+      @if (!selectedSkillset()) {
+        <p class="text-body-secondary mb-0">Choose a skillset above to continue.</p>
+      } @else {
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div class="flex-grow-1">
+            <div class="fw-semibold mb-1">
+              {{ skillsetLabel(selectedSkillset()) }} ·
+              {{ difficultyLabel(selectedDifficulty()) }}
+            </div>
+            <div class="small text-body-secondary">
+              {{ plannedQuestionCount() }} questions · 30 minutes
+              @if (plannedQuestionCount() < quizSize) {
+                <span class="text-warning-emphasis">
+                  (fewer than usual for this combination right now)
+                </span>
+              }
+            </div>
+          </div>
+          <button cButton color="primary" size="lg" [disabled]="!canStart()" (click)="start()">
+            @if (starting()) {
+              <c-spinner size="sm" class="me-2" />
+            }
+            Start {{ plannedQuestionCount() }}-question quiz
+          </button>
+        </div>
+
+        @if (startError(); as message) {
+          <div class="alert alert-danger mt-3 mb-0" role="alert">{{ message }}</div>
+        }
+      }
+    </c-card-body>
+  </c-card>
+}

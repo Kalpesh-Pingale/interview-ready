@@ -1,0 +1,119 @@
+<!-- Left navigation. `d-print-none` keeps it out of the printed/PDF results. -->
+<c-sidebar
+  class="sidebar-fixed border-end d-print-none"
+  colorScheme="light"
+  [id]="sidebarId"
+  placement="start"
+  position="fixed"
+  visible
+>
+  <c-sidebar-header class="border-bottom">
+    <c-sidebar-brand routerLink="/">
+      <span class="brand-mark">QA</span>
+      <span class="brand-text">Interview Prep</span>
+    </c-sidebar-brand>
+  </c-sidebar-header>
+
+  <ul class="sidebar-nav">
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4" />
+        </svg>
+        Start a quiz
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/mock-interview" routerLinkActive="active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        Mock interview
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/scenarios" routerLinkActive="active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 2 7l10 5 10-5-10-5z" />
+          <path d="m2 17 10 5 10-5" />
+          <path d="m2 12 10 5 10-5" />
+        </svg>
+        Scenario practice
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/history" routerLinkActive="active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 16 14" />
+        </svg>
+        My history
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/guides" routerLinkActive="active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        Study guides
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-note small text-body-secondary">
+    <div class="built-by text-body">
+      Built by <strong>Kalpesh Pingale</strong><br />
+      Solution Architect
+    </div>
+    Free for the QA community. Your progress stays in this browser — no account, no tracking.
+  </div>
+</c-sidebar>
+
+<div class="wrapper d-flex flex-column min-vh-100">
+  <c-header class="header-sticky mb-4 d-print-none" position="sticky">
+    <c-container class="px-4" [fluid]="true">
+      <button
+        aria-label="Toggle navigation"
+        cHeaderToggler
+        [cSidebarToggle]="sidebarId"
+        toggle="visible"
+        class="btn"
+        type="button"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <span class="fw-semibold ms-2">Interview Ready</span>
+      <span class="ms-auto d-flex align-items-center gap-2">
+        <span class="badge text-bg-light border d-none d-md-inline">
+          Free · no sign-up needed
+        </span>
+        @if (auth.isConfigured()) {
+          @if (auth.isSignedIn()) {
+            <a class="btn btn-sm btn-outline-secondary" routerLink="/account">
+              {{ auth.displayName() }}
+            </a>
+          } @else {
+            <a class="btn btn-sm btn-primary" routerLink="/account">Sign in</a>
+          }
+        }
+      </span>
+    </c-container>
+  </c-header>
+
+  <div class="body flex-grow-1">
+    <c-container class="px-4" [fluid]="true">
+      <router-outlet />
+    </c-container>
+  </div>
+
+  <footer class="footer d-print-none">
+    <div class="text-body-secondary small">
+      Interview Ready · a free, non-commercial project for the QA community · {{ year }}
+    </div>
+  </footer>
+</div>

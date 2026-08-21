@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "counts": {
+    "api": {
+      "beginner": 30,
+      "intermediate": 30,
+      "expert": 30
+    },
+    "automation": {
+      "beginner": 30,
+      "intermediate": 30,
+      "expert": 30
+    },
+    "functional": {
+      "beginner": 30,
+      "intermediate": 30,
+      "expert": 30
+    },
+    "genai": {
+      "beginner": 30,
+      "intermediate": 30,
+      "expert": 30
+    },
+    "performance": {
+      "beginner": 30,
+      "intermediate": 30,
+      "expert": 30
+    },
+    "sdet": {
+      "beginner": 30,
+      "intermediate": 30,
+      "expert": 30
+    },
+    "security": {
+      "beginner": 30,
+      "intermediate": 30,
+      "expert": 30
+    }
+  }
+}

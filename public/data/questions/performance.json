@@ -1,0 +1,1448 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "skillset": "performance",
+  "note": "Approved questions are served to users. The batch generator appends new ones with status pending_review; run npm run pool:index after editing.",
+  "questions": [
+    {
+      "id": "perf-beg-01",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Types of performance test",
+      "question": "You run the system at its expected peak load continuously for 12 hours to see whether it degrades. What kind of test is this?",
+      "options": {
+        "A": "Spike test",
+        "B": "Stress test",
+        "C": "Soak (endurance) test",
+        "D": "Smoke test"
+      },
+      "correct_answer": "C",
+      "explanation": "A soak test holds a realistic load for an extended period to expose slow-building problems such as memory leaks, connection leaks and log-disk exhaustion. A stress test is the usual confusion: it deliberately pushes past capacity to find the breaking point, whereas here the load stays at expected peak and only the duration is extreme.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-02",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Core metrics",
+      "question": "A report states the system handled 500 requests per second. Which metric is that?",
+      "options": {
+        "A": "Throughput",
+        "B": "Latency",
+        "C": "Concurrency",
+        "D": "Error rate"
+      },
+      "correct_answer": "A",
+      "explanation": "Throughput is work completed per unit of time, which is exactly what requests per second expresses. Concurrency is the tempting neighbour — it counts how many requests are in flight simultaneously, and a system can have high concurrency with poor throughput if each request is slow.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-03",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Percentiles",
+      "question": "Average response time is 200 ms and stakeholders are satisfied, yet users complain the site is slow. What should you look at?",
+      "options": {
+        "A": "The total number of requests",
+        "B": "High percentiles such as p95 and p99, which reveal the slow tail the average hides",
+        "C": "The minimum response time",
+        "D": "The size of the test script"
+      },
+      "correct_answer": "B",
+      "explanation": "An average is dragged down by the many fast responses, so a small share of very slow requests — which real users notice and remember — disappears into it; percentiles expose that tail. The minimum response time is the closest wrong answer: it describes the best case, which is precisely the part of the distribution nobody complains about.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-04",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Workload modelling",
+      "question": "Why do performance scripts include think time between steps?",
+      "options": {
+        "A": "To give the load generator time to recover",
+        "B": "To model the pauses real users take, so the load profile is realistic",
+        "C": "To slow the test down so it takes longer to run",
+        "D": "To avoid triggering the application's logging"
+      },
+      "correct_answer": "B",
+      "explanation": "Real users read, type and hesitate; removing think time turns a hundred simulated users into a load no hundred humans would ever generate, distorting the result. 'To let the load generator recover' is the plausible-sounding mechanical explanation, but generator capacity is managed by sizing the injector, not by faking user behaviour.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-05",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Ramp-up",
+      "question": "What is the purpose of a ramp-up period at the start of a load test?",
+      "options": {
+        "A": "To add users gradually so you can observe where behaviour starts to degrade",
+        "B": "To warm up the load generator's own network card",
+        "C": "To ensure all users log in with the same credentials",
+        "D": "To make the test finish sooner"
+      },
+      "correct_answer": "A",
+      "explanation": "Gradual ramp-up both lets caches, pools and JIT compilation reach a steady state and shows you the load level at which response times begin to bend upward. Warming the load generator's hardware is the distractor that sounds technical — the concern is the system under test reaching steady state, not the injector's NIC.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-01",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Percentile interpretation",
+      "question": "An API shows p50 of 80 ms, p95 of 120 ms and p99 of 4,200 ms. What is the most probable explanation?",
+      "options": {
+        "A": "The whole service is uniformly slow",
+        "B": "A small subset of requests hits something expensive — cold cache, lock contention, a garbage-collection pause or an unindexed query path",
+        "C": "The load generator was under-provisioned",
+        "D": "The p99 figure is always meaningless noise"
+      },
+      "correct_answer": "B",
+      "explanation": "A tight p50 and p95 with an extreme p99 is the signature of a rare, expensive path rather than general slowness — cache misses, lock waits, GC pauses and unindexed queries all produce exactly this shape. Dismissing p99 as noise is the dangerous distractor: at 500 requests per second that 1% is five slow responses every second, and they concentrate on your heaviest users.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-02",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Script correlation",
+      "question": "A recorded JMeter script replays fine for one user but fails for all others with authorisation errors. What is the most likely cause?",
+      "options": {
+        "A": "Think time is too short",
+        "B": "A dynamic value such as a session token or CSRF token was recorded as a hard-coded literal and needs correlation",
+        "C": "The listener is consuming too much memory",
+        "D": "The ramp-up period is too long"
+      },
+      "correct_answer": "B",
+      "explanation": "Correlation means extracting server-generated values from each response and feeding them into the next request; a token frozen at record time is valid only for the session it came from. Listener memory usage is a genuine JMeter pitfall but the wrong one here — it degrades the load generator, it does not produce per-user authorisation failures.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-03",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Bottleneck analysis",
+      "question": "Under load, application server CPU sits at 25%, memory is stable, but response times climb steadily while database active sessions grow. Where should you investigate first?",
+      "options": {
+        "A": "Add more application server instances",
+        "B": "Increase the application server's heap size",
+        "C": "Database-side contention — slow queries, missing indexes, lock waits or connection pool limits",
+        "D": "The load generator's script logic"
+      },
+      "correct_answer": "C",
+      "explanation": "Idle CPU on the app tier with queueing at the database says the bottleneck is downstream; requests are waiting, not computing. Adding application instances is the reflex that makes things worse — more instances means more concurrent connections into the same contended database, deepening the queue.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-04",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Little's Law",
+      "question": "A service sustains 200 requests per second with an average response time of 0.5 seconds. Roughly how many requests are in the system at any moment?",
+      "options": {
+        "A": "400",
+        "B": "100",
+        "C": "200",
+        "D": "0.5"
+      },
+      "correct_answer": "B",
+      "explanation": "Little's Law gives concurrency = throughput × response time, so 200 × 0.5 = 100 requests in flight. 200 is the trap answer — it is the throughput figure repeated, which only equals concurrency in the special case where average response time is exactly one second.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-05",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Test environments",
+      "question": "Your performance environment is one quarter the size of production. What is the correct way to use its results?",
+      "options": {
+        "A": "Multiply all measured throughput by four to predict production capacity",
+        "B": "Treat results as directional — good for finding regressions and bottlenecks, not for absolute capacity claims",
+        "C": "Declare the results invalid and skip performance testing",
+        "D": "Report the scaled-down numbers to stakeholders as production figures"
+      },
+      "correct_answer": "B",
+      "explanation": "A scaled environment reliably surfaces relative changes and architectural bottlenecks, but systems do not scale linearly — caches, network topology, data volume and shared services all behave differently at full size. Multiplying by four is the intuitive arithmetic and the most dangerous answer, because it produces a confident capacity number with no basis in measurement.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-01",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Coordinated omission",
+      "question": "A load tool sends the next request only after the previous response arrives. During a two-second stall it therefore records far fewer slow samples than a real user population would experience. What is this measurement error called?",
+      "options": {
+        "A": "Coordinated omission",
+        "B": "Sampling bias in the percentile calculation",
+        "C": "Throughput throttling",
+        "D": "Warm-up distortion"
+      },
+      "correct_answer": "A",
+      "explanation": "Coordinated omission is the specific flaw where a closed-loop generator backs off exactly when the system is slow, so the stall is under-represented and reported percentiles look far better than reality. 'Sampling bias' is the right general family and the strongest distractor, but it names the symptom rather than the mechanism — the fix is an open-loop or rate-corrected generator, which only follows from naming the cause.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-02",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Resource pool saturation",
+      "question": "At 300 concurrent users, response time jumps from 150 ms to 9 seconds almost vertically, while database CPU stays moderate. What should you check first?",
+      "options": {
+        "A": "Client-side rendering performance",
+        "B": "Connection pool size — requests are queueing for a free connection rather than for the database itself",
+        "C": "DNS resolution time",
+        "D": "The size of the HTTP response payload"
+      },
+      "correct_answer": "B",
+      "explanation": "A near-vertical cliff at a specific concurrency with unstressed downstream resources is the classic shape of a bounded pool: once every connection is checked out, additional requests wait in a queue and latency rises discontinuously. Payload size is the plausible alternative but produces a gradual, load-proportional increase, not a cliff at one concurrency level.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-03",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Capacity planning",
+      "question": "You must size infrastructure for a retail peak day. Which input gives the most trustworthy workload model?",
+      "options": {
+        "A": "The development team's estimate of expected traffic",
+        "B": "Production telemetry from previous peaks — request mix, arrival rate distribution and data volumes — scaled by forecast growth",
+        "C": "The maximum throughput the current hardware can produce",
+        "D": "Industry benchmark figures for similar retailers"
+      },
+      "correct_answer": "B",
+      "explanation": "Your own production traffic is the only source that captures your real request mix, burstiness and data sizes, which is what determines where the system actually breaks. Industry benchmarks are the respectable-sounding substitute and mislead badly, because two retailers with similar traffic volumes can have completely different endpoint mixes and cache hit rates.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-04",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "JVM and latency tails",
+      "question": "A Java service shows periodic 800 ms latency spikes every few minutes, correlating with heap usage sawtoothing. What is the most likely cause and appropriate response?",
+      "options": {
+        "A": "Network packet loss; move to a different availability zone",
+        "B": "Stop-the-world garbage collection pauses; tune allocation rate, heap sizing or move to a low-pause collector",
+        "C": "Disk I/O saturation; add SSDs",
+        "D": "Thread starvation; increase the thread pool size"
+      },
+      "correct_answer": "B",
+      "explanation": "Periodic spikes locked in step with a heap sawtooth are the fingerprint of collection pauses, and the fix is to reduce allocation pressure or adopt a collector with bounded pause targets. Increasing the thread pool is the most plausible wrong move: more threads means more allocation and more live objects, which usually lengthens the pauses you are trying to remove.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-05",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Performance testing in CI",
+      "question": "You want automated performance guardrails on every merge without a two-hour test. What is the most workable design?",
+      "options": {
+        "A": "Run the full peak-load test on every merge and fail on any regression",
+        "B": "Run a short, fixed-workload benchmark on stable hardware and fail the build when key percentiles regress beyond an agreed threshold against a rolling baseline",
+        "C": "Compare raw response times against a fixed millisecond target on whatever runner is free",
+        "D": "Measure only CPU usage during the existing unit test run"
+      },
+      "correct_answer": "B",
+      "explanation": "A short, repeatable benchmark on consistent hardware, judged against a rolling baseline with a tolerance band, detects genuine regressions while absorbing normal run-to-run variance. Comparing against a fixed millisecond target on any available runner is the tempting simplification and produces constant false alarms, because shared CI hardware varies more between runs than most real regressions do.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-06",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Baseline tests",
+      "question": "Why is a baseline performance test run before any tuning work begins?",
+      "options": {
+        "A": "To warm the application's caches",
+        "B": "To establish a reference measurement, so later results can be compared and improvement or regression proved",
+        "C": "To find functional defects",
+        "D": "To satisfy the release checklist"
+      },
+      "correct_answer": "B",
+      "explanation": "Without a baseline there is nothing to compare against, so any claim that a change helped is unverifiable. Warming caches is a real activity and belongs to the warm-up phase inside a test run, not to the purpose of taking a baseline.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-07",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Virtual users",
+      "question": "Your test runs 500 virtual users. What does this actually mean?",
+      "options": {
+        "A": "500 people are testing the application",
+        "B": "500 browsers are open on the load generator",
+        "C": "500 concurrent execution threads each following the scripted journey, which may or may not correspond to 500 real users",
+        "D": "The application supports a maximum of 500 users"
+      },
+      "correct_answer": "C",
+      "explanation": "A virtual user is a thread executing a script, and how many real users it represents depends entirely on the think time and pacing you configured. Assuming 500 virtual users equals 500 real users is the most common misreading and can overstate or understate real capacity by a large factor.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-08",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Response time components",
+      "question": "A user says the page takes 6 seconds. Your server logs show the request completed in 200 ms. What explains the difference?",
+      "options": {
+        "A": "The server logs are wrong",
+        "B": "The user's computer is faulty",
+        "C": "The user is exaggerating",
+        "D": "The remaining time is elsewhere — DNS, network latency, other resource requests, JavaScript execution and browser rendering"
+      },
+      "correct_answer": "D",
+      "explanation": "Server processing is only one segment of what the user experiences, and page weight, round trips and client-side rendering often dominate. Concluding the logs are wrong is the natural suspicion and misses that both measurements are correct — they are simply measuring different spans.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-09",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Error rate",
+      "question": "During a load test, response times look excellent but the error rate is 22%. How should you interpret the results?",
+      "options": {
+        "A": "The results are good, since response times are fast",
+        "B": "The response times are misleading — failed requests often return quickly, so the fast times may largely be errors rather than successful work",
+        "C": "The error rate is irrelevant to performance testing",
+        "D": "The load generator needs more memory"
+      },
+      "correct_answer": "B",
+      "explanation": "Errors typically short-circuit processing and return fast, which drags average response time down and makes a failing system look quick. Treating a 22% error rate as irrelevant is the most damaging reading and would let you report success on a test where more than one request in five failed.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-10",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Steady state",
+      "question": "What is the steady state portion of a load test, and why does it matter for reporting?",
+      "options": {
+        "A": "The period after ramp-up when load is constant — results should be measured from this window rather than from ramp-up or ramp-down",
+        "B": "The period when no users are active",
+        "C": "The moment the maximum user count is first reached",
+        "D": "The time taken for the test to be configured"
+      },
+      "correct_answer": "A",
+      "explanation": "Ramp-up and ramp-down contain changing load, so including them distorts averages and percentiles; the steady state is the comparable measurement window. Taking the instant peak load is first reached is the closest alternative and is a single moment, giving you no sustained data to characterise behaviour.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-11",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Pacing",
+      "question": "What does pacing control in a performance script?",
+      "options": {
+        "A": "How fast the application responds",
+        "B": "How quickly virtual users are added at the start",
+        "C": "The interval between the start of one iteration and the next for a virtual user, which sets the transaction rate",
+        "D": "The order in which requests are sent"
+      },
+      "correct_answer": "C",
+      "explanation": "Pacing governs how often each virtual user repeats its journey, which is how you translate a business rate such as 600 orders per hour into a test. Ramp-up speed is the closest concept and describes only how users are introduced at the beginning, not the ongoing rate once they are all running.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-12",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Scalability",
+      "question": "A system handles 100 users at 1 second response time and 200 users at 1.1 seconds. What does this suggest?",
+      "options": {
+        "A": "The system scales well across that range, since doubling load barely changed response time",
+        "B": "The system has failed the test",
+        "C": "The measurement must be wrong",
+        "D": "The system is CPU bound"
+      },
+      "correct_answer": "A",
+      "explanation": "Near-flat response time as load doubles indicates headroom remains and no resource has become a constraint in that range. Concluding the measurement must be wrong is the sceptical reaction and is unwarranted — this is exactly the shape a well-provisioned system produces below its saturation point.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-13",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Scaling approaches",
+      "question": "What is the difference between vertical and horizontal scaling?",
+      "options": {
+        "A": "Vertical scaling adds more machines; horizontal scaling adds more memory",
+        "B": "Vertical scaling adds resources to one machine; horizontal scaling adds more machines behind a load balancer",
+        "C": "Vertical scaling applies to databases; horizontal scaling applies to web servers",
+        "D": "They describe the same thing"
+      },
+      "correct_answer": "B",
+      "explanation": "Vertical means a bigger box and horizontal means more boxes, and the distinction matters because horizontal scaling requires the application to be stateless or to share state deliberately. The reversed definition is the frequent mix-up, and getting it backwards leads to recommending a change the architecture may not support.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-14",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Caching effects",
+      "question": "A test repeatedly requests the same product page and reports outstanding response times. Why might this be misleading?",
+      "options": {
+        "A": "Because the page is too simple to be representative",
+        "B": "Because caches at every layer serve the identical request, so the test measures cache performance rather than the system's real work",
+        "C": "Because product pages are never slow",
+        "D": "Because the load generator caches the response"
+      },
+      "correct_answer": "B",
+      "explanation": "Realistic tests vary the data so cache hit rates resemble production; a single hot item produces an optimistic result that collapses under real traffic. Blaming the load generator's own caching is the closest technical guess and is usually configured off by default, whereas application and CDN caches are on by design.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-15",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Warm-up",
+      "question": "The first two minutes of every test run show much worse response times than the rest. What is the usual cause?",
+      "options": {
+        "A": "The load generator starts slowly",
+        "B": "Caches are cold, connection pools are still filling and runtime optimisations have not yet occurred — this is normal warm-up",
+        "C": "The application is broken and recovers on its own",
+        "D": "The network is congested at the start of a test"
+      },
+      "correct_answer": "B",
+      "explanation": "Cold caches, unestablished connections and just-in-time compilation make early requests genuinely slower, which is why warm-up is excluded from reported results. Concluding the application is broken and self-heals is the alarming reading and misses that production systems show exactly the same pattern after a restart.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-16",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Server-side monitoring",
+      "question": "Why must server-side metrics be collected during a load test rather than only client-side response times?",
+      "options": {
+        "A": "Because response times are unreliable",
+        "B": "Because clients cannot measure time accurately",
+        "C": "Because response times tell you that something is slow but not why — CPU, memory, disk, database and queue metrics identify the constraint",
+        "D": "Because auditors require server logs"
+      },
+      "correct_answer": "C",
+      "explanation": "Client-side numbers describe the symptom while server metrics locate the cause, and without them tuning becomes guesswork. Saying response times are unreliable is the closest wrong answer — they are perfectly reliable measures of user experience, they simply carry no diagnostic information.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-17",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Data volume",
+      "question": "A search feature is tested against a database with 500 rows and performs superbly. Production has 5 million rows. What is the risk?",
+      "options": {
+        "A": "None, since the code is identical",
+        "B": "Queries that scan without an appropriate index are fast on 500 rows and can become catastrophically slow at 5 million",
+        "C": "The test will use too much memory",
+        "D": "The production database will need more disk space"
+      },
+      "correct_answer": "B",
+      "explanation": "Missing indexes and full scans are invisible at small data volumes and dominate at production scale, so data volume is as important as user count. Assuming identical code means identical performance is the intuitive leap and ignores that query cost depends on the data the code operates over.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-18",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Concurrent versus total users",
+      "question": "A stakeholder says the system has 50,000 users and asks you to test that. What must you clarify first?",
+      "options": {
+        "A": "How many of those are concurrently active, and what they are each doing per hour",
+        "B": "Which countries the users are in",
+        "C": "How many are on mobile devices",
+        "D": "Whether the users are paying customers"
+      },
+      "correct_answer": "A",
+      "explanation": "Registered users and concurrently active users differ by orders of magnitude, and the load model depends on concurrency and transaction rate rather than headcount. Device split is a genuinely useful input for a workload model and cannot substitute for knowing how many people are actually using the system at once.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-19",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Service level objectives",
+      "question": "Which is a properly formed performance requirement?",
+      "options": {
+        "A": "The checkout page should be fast",
+        "B": "The checkout page should load quickly for most users",
+        "C": "The checkout page should never take more than 1 second",
+        "D": "95% of checkout page requests complete within 2 seconds at a sustained load of 300 concurrent users"
+      },
+      "correct_answer": "D",
+      "explanation": "A usable requirement names the percentile, the threshold and the load conditions, so it can be objectively passed or failed. 'Never more than 1 second' is the closest specific-sounding alternative and is unachievable as an absolute, since a single network hiccup makes it false.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-20",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Client-side performance",
+      "question": "Server response times are excellent but users on older phones report a sluggish interface. Where should you investigate?",
+      "options": {
+        "A": "Client-side cost — JavaScript bundle size, execution time, rendering and main-thread blocking on lower-powered devices",
+        "B": "Database indexing",
+        "C": "The load balancer configuration",
+        "D": "Server memory usage"
+      },
+      "correct_answer": "A",
+      "explanation": "When the server is fast and the experience is slow, the remaining time is being spent in the browser, and low-powered devices expose JavaScript execution cost dramatically. Database indexing is the standard performance suspect and cannot explain a problem that only appears on certain client devices.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-21",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Core Web Vitals",
+      "question": "What does Largest Contentful Paint measure?",
+      "options": {
+        "A": "The total size of the page in kilobytes",
+        "B": "The time until the largest visible content element has rendered, approximating when the page looks loaded to the user",
+        "C": "The number of images on the page",
+        "D": "The time for all JavaScript to finish executing"
+      },
+      "correct_answer": "B",
+      "explanation": "LCP approximates perceived load completion by timing the main visible element, which correlates far better with user judgement than raw load events. Time for all JavaScript to finish is the closest technical alternative and is a different concern, since a page can appear fully loaded while background scripts continue.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-22",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Network conditions",
+      "question": "Why do performance tests sometimes simulate slower networks and higher latency?",
+      "options": {
+        "A": "To reduce load on the test environment",
+        "B": "To make tests run faster",
+        "C": "Because load generators are usually on fast networks close to the servers, which hides the round-trip cost real mobile users experience",
+        "D": "Because slow networks cause server errors"
+      },
+      "correct_answer": "C",
+      "explanation": "A generator in the same data centre eliminates the latency that dominates real-world experience, especially for chatty pages with many round trips. Reducing load on the environment is the plausible practical motive and is unrelated — throttling changes what the client experiences, not what the server must process.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-23",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Load generator limits",
+      "question": "During a high-load test, the load generator's own CPU reaches 98%. Why does this invalidate the results?",
+      "options": {
+        "A": "It does not; only the server under test matters",
+        "B": "The generator cannot issue requests on schedule, so measured response times include its own delay and the applied load is lower than configured",
+        "C": "It causes the application to crash",
+        "D": "It corrupts the test script"
+      },
+      "correct_answer": "B",
+      "explanation": "A saturated injector becomes the bottleneck, understating the load actually delivered and inflating measured times with its own queuing. Believing only the server matters is the common oversight and is why monitoring the generator is a standard part of a valid test.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-24",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Result repeatability",
+      "question": "Two identical test runs an hour apart give noticeably different results. What should you check first?",
+      "options": {
+        "A": "Whether anything else was running on the shared environment, and whether the data state and caches differed between runs",
+        "B": "Whether the load generator's clock is correct",
+        "C": "Whether the test script was saved properly",
+        "D": "Whether the application version number changed"
+      },
+      "correct_answer": "A",
+      "explanation": "Shared environments and differing data or cache state are the usual causes of run-to-run variance, which is why isolation and a reset procedure matter. Checking the application version is a reasonable control and would be an obvious, deliberate change rather than an unexplained difference between two runs of the same test.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-25",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Reporting results",
+      "question": "What must a performance test report include to be actionable?",
+      "options": {
+        "A": "The maximum number of users reached",
+        "B": "The average response time only",
+        "C": "A screenshot of the tool's dashboard",
+        "D": "The workload applied, the environment and data used, percentile response times, throughput, error rate and the constraint identified"
+      },
+      "correct_answer": "D",
+      "explanation": "Results are meaningless without the conditions that produced them, and readers need percentiles, errors and a stated bottleneck to act. Reporting the peak user count is the headline most reports lead with and says nothing about whether the system behaved acceptably at that point.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-26",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Test types selection",
+      "question": "Marketing will send an email campaign to 200,000 customers at 9am tomorrow. Which test type most directly addresses the risk?",
+      "options": {
+        "A": "A soak test over 12 hours",
+        "B": "A spike test that applies a sudden sharp increase in load",
+        "C": "A baseline test at normal load",
+        "D": "A stress test to find the breaking point"
+      },
+      "correct_answer": "B",
+      "explanation": "The defining characteristic is a sudden surge from normal to very high load, which is exactly what a spike test reproduces, including whether auto-scaling reacts quickly enough. A stress test is the closest alternative and increases load gradually to find the limit, which does not exercise the system's response to abruptness.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-27",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Transactions and timers",
+      "question": "Why are named transactions or timers placed around specific steps in a performance script?",
+      "options": {
+        "A": "To slow the script down realistically",
+        "B": "So results are reported per business step — login, search, checkout — rather than as one undifferentiated number",
+        "C": "To count the number of virtual users",
+        "D": "To handle errors in the script"
+      },
+      "correct_answer": "B",
+      "explanation": "Per-step timing tells you which business operation is slow, which is what makes the result actionable for developers. Slowing the script realistically is the role of think time, and confusing the two leads to scripts that measure everything as a single blur.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-28",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Resource utilisation",
+      "question": "During a load test, application server CPU sits at 95% while response times remain acceptable. How should this be reported?",
+      "options": {
+        "A": "As a pass, with a clear warning that there is almost no headroom for growth or traffic spikes",
+        "B": "As a failure, since 95% CPU is always unacceptable",
+        "C": "As a pass with no further comment",
+        "D": "As an inconclusive result"
+      },
+      "correct_answer": "A",
+      "explanation": "The requirement is met today, but near-saturated CPU means any additional load pushes the system into queuing, so the risk must be stated. Reporting a clean pass with no comment is the technically correct but incomplete answer and leaves stakeholders unaware they have no capacity margin.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-29",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "Scripting realism",
+      "question": "A script logs in as the same single user for all 1,000 virtual users. What problem does this create?",
+      "options": {
+        "A": "The test will not run at all",
+        "B": "Session contention and unrealistic caching for that one account, so results do not reflect 1,000 distinct users",
+        "C": "The load generator will run out of memory",
+        "D": "The password will expire during the test"
+      },
+      "correct_answer": "B",
+      "explanation": "One account means one set of cached data and possible session locking, which either flatters the results or creates artificial contention that production would never see. Assuming the test simply will not run is the plausible guess and is usually false — it runs happily and produces confidently wrong numbers.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-beg-30",
+      "skillset": "performance",
+      "difficulty": "beginner",
+      "sub_topic": "When to test",
+      "question": "When should performance testing ideally begin in a project?",
+      "options": {
+        "A": "Early — with performance requirements defined up front and component-level measurement as soon as there is something to measure",
+        "B": "In the final week before release",
+        "C": "Only after users complain",
+        "D": "After the system has been in production for a month"
+      },
+      "correct_answer": "A",
+      "explanation": "Performance problems are often architectural, and architecture is expensive to change late, so early measurement is what keeps the fix affordable. Testing in the final week is the traditional schedule and reliably discovers problems at the point where the only remaining options are delay or release with known risk.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-06",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Saturation point",
+      "question": "As load increases, throughput rises then plateaus while response times climb steeply. What does this pattern indicate?",
+      "options": {
+        "A": "The system has reached saturation — a resource is fully utilised, so extra load only queues rather than producing more work",
+        "B": "The load generator has stopped adding users",
+        "C": "The application has crashed",
+        "D": "The network has failed"
+      },
+      "correct_answer": "A",
+      "explanation": "Flat throughput with rising latency is the textbook knee of the curve: the system is doing all the work it can and additional requests simply wait. Assuming the generator stopped adding users is the plausible tooling explanation and would show as flat throughput with flat response times, not rising ones.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-07",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Memory leak detection",
+      "question": "Over an eight-hour soak test, response times gradually degrade and heap usage trends steadily upward without recovering after collections. What does this suggest?",
+      "options": {
+        "A": "Normal warm-up behaviour",
+        "B": "A memory leak — objects are being retained and never released, so available memory shrinks and collection cost rises",
+        "C": "The load is too low",
+        "D": "The test duration is too long to be meaningful"
+      },
+      "correct_answer": "B",
+      "explanation": "A baseline that climbs across collections rather than returning to a stable floor is the defining signature of retention, and it is exactly what soak tests exist to expose. Calling it warm-up is the closest alternative and describes a short initial period that stabilises, not an eight-hour monotonic trend.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-08",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Database bottlenecks",
+      "question": "Under load, one API endpoint slows dramatically while others stay fast. Database CPU is moderate but that endpoint's query time grows with the number of results. What is the most likely cause?",
+      "options": {
+        "A": "Insufficient application server memory",
+        "B": "Network saturation between tiers",
+        "C": "An N+1 query pattern or a missing index, so the work grows with result set size rather than staying constant",
+        "D": "The load generator is overloaded"
+      },
+      "correct_answer": "C",
+      "explanation": "Cost that scales with result count points at per-row queries or an unindexed scan, and it explains why only this endpoint suffers. Network saturation is a reasonable cross-tier suspicion and would degrade all endpoints together rather than isolating one.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-09",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Think time impact",
+      "question": "You remove think time from a script to 'test harder'. What actually happens to the meaning of your results?",
+      "options": {
+        "A": "Nothing changes except the test finishes sooner",
+        "B": "The same virtual user count now generates a far higher transaction rate, so 100 users may represent thousands of real users and the reported capacity becomes meaningless",
+        "C": "Response times become more accurate",
+        "D": "The server processes requests in a different order"
+      },
+      "correct_answer": "B",
+      "explanation": "Think time is what converts virtual users into a realistic request rate, so removing it silently multiplies the applied load while the user count on the report stays the same. Believing only the duration changes is the intuitive assumption and leads teams to report capacity figures that are wrong by an order of magnitude.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-10",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Thread pool tuning",
+      "question": "An application server's thread pool is raised from 50 to 500 to fix slow responses under load. Response times get worse. Why?",
+      "options": {
+        "A": "More threads always improve throughput, so something else changed",
+        "B": "The thread pool setting has no effect on performance",
+        "C": "The bottleneck is downstream, so more threads simply push more concurrent work at the contended resource while adding context-switching and memory overhead",
+        "D": "The server needs restarting for the change to apply"
+      },
+      "correct_answer": "C",
+      "explanation": "Widening the intake when the constraint is elsewhere increases queueing at the real bottleneck and adds scheduling overhead, so latency rises. Believing more threads always help is the widespread assumption and is why this misconfiguration is so common in production incidents.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-11",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Percentile aggregation",
+      "question": "Three load generators each report a p95 of 400 ms. What is the combined p95 across all traffic?",
+      "options": {
+        "A": "400 ms, since they all agree",
+        "B": "1,200 ms, the sum of the three",
+        "C": "133 ms, the average divided by three",
+        "D": "It cannot be derived from the three p95 values — percentiles are not averageable, so you must recompute from the merged raw data"
+      },
+      "correct_answer": "D",
+      "explanation": "Percentiles are order statistics, so combining them requires the underlying distributions rather than arithmetic on the summary values. Assuming they agree so the answer is 400 ms is the intuitive shortcut and is only coincidentally close when the generators carry identical load and identical distributions.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-12",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Connection reuse",
+      "question": "A test script opens a new TCP connection for every request while real browsers reuse connections. What is the effect on results?",
+      "options": {
+        "A": "None, since the same requests are sent",
+        "B": "Results are pessimistic — the extra handshakes add latency and consume server resources that real traffic would not",
+        "C": "Results become optimistic",
+        "D": "The server will reject the requests"
+      },
+      "correct_answer": "B",
+      "explanation": "Connection setup, and TLS negotiation in particular, is expensive, so disabling keep-alive inflates both measured latency and server load compared with real clients. Expecting the server to reject the requests is the plausible worry and is unlikely — it will serve them, just less efficiently than reality.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-13",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Asynchronous processing",
+      "question": "An order API returns in 90 ms, but orders take four minutes to appear in the warehouse system under load. How should this be tested and reported?",
+      "options": {
+        "A": "Report the 90 ms API response time, since that is what was measured",
+        "B": "Measure end-to-end completion including the asynchronous processing, and report queue depth and drain rate alongside the API response time",
+        "C": "Ignore the warehouse system as out of scope",
+        "D": "Increase the API timeout"
+      },
+      "correct_answer": "B",
+      "explanation": "The user-meaningful outcome is the order being processed, so queue depth and drain rate reveal whether the backend keeps up or falls progressively behind. Reporting only the API response time is technically accurate and dangerously incomplete, since a fast accept with an ever-growing backlog is a system heading for failure.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-14",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Auto-scaling behaviour",
+      "question": "What must be verified specifically when the system under test uses auto-scaling?",
+      "options": {
+        "A": "That the maximum instance count is unlimited",
+        "B": "That scaling is disabled during performance tests for consistency",
+        "C": "How quickly new instances become ready and serve traffic, whether requests fail during the lag, and that scale-down does not drop in-flight work",
+        "D": "That every instance has identical uptime"
+      },
+      "correct_answer": "C",
+      "explanation": "The risk with auto-scaling lives in the reaction window — the minutes before capacity arrives — and in whether scale-down terminates instances still serving requests. Disabling scaling for consistency is the tempting simplification and removes from the test the exact mechanism production depends on.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-15",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Baseline comparison",
+      "question": "A release shows p95 latency up 12% against the previous baseline. Response times still meet the SLA. What is the appropriate action?",
+      "options": {
+        "A": "Ignore it, since the SLA is met",
+        "B": "Fail the release outright",
+        "C": "Report the regression with its likely cause, since repeated unexamined regressions consume headroom until an SLA breach becomes inevitable",
+        "D": "Adjust the baseline to the new value and move on"
+      },
+      "correct_answer": "C",
+      "explanation": "Meeting the SLA today while quietly consuming margin is how systems arrive at a breach with no single change to blame, so the trend deserves attention now. Silently updating the baseline is the most damaging option, because it erases the very history that would let anyone notice the drift.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-16",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Caching strategy validation",
+      "question": "How should you verify that a newly added cache actually helps under realistic conditions?",
+      "options": {
+        "A": "Confirm the cache is enabled in configuration",
+        "B": "Run the test with a realistic distribution of hot and cold data and compare hit rate, response times and backend load against the pre-cache baseline",
+        "C": "Request the same item repeatedly and confirm it is fast",
+        "D": "Check that the cache never expires entries"
+      },
+      "correct_answer": "B",
+      "explanation": "A cache's value depends entirely on the access pattern, so a realistic mix plus hit-rate measurement is what proves the benefit and reveals the cost of misses. Requesting one item repeatedly is the quick demonstration and guarantees a near-100% hit rate that no production workload will reproduce.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-17",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Third-party dependencies",
+      "question": "Your checkout depends on an external payment gateway. How should it be handled in a load test?",
+      "options": {
+        "A": "Send full production load to the gateway for realism",
+        "B": "Remove the payment step from the script",
+        "C": "Use the provider's sandbox or a virtualised stand-in with representative latency, and separately verify your timeout, retry and degradation behaviour when it is slow",
+        "D": "Assume the gateway is always fast"
+      },
+      "correct_answer": "C",
+      "explanation": "You must not load-test someone else's production system, so a stand-in with realistic latency lets you measure your own behaviour, including how you cope when the dependency degrades. Removing the payment step entirely is the simplest option and deletes a call whose latency and connection usage materially affect your results.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-18",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Profiling",
+      "question": "You have identified that one endpoint is slow. What does profiling add beyond load test metrics?",
+      "options": {
+        "A": "It confirms the response time measurement is accurate",
+        "B": "It increases the load applied to that endpoint",
+        "C": "It replaces the need for server monitoring",
+        "D": "It shows where time is spent inside the process — which methods, queries and I/O calls consume it — turning 'this endpoint is slow' into a specific line to fix"
+      },
+      "correct_answer": "D",
+      "explanation": "Load tests locate the slow operation while profiling explains its internal cost breakdown, which is what makes a fix targeted. Treating profiling as a replacement for server monitoring is the closest overreach — monitoring shows system-wide resource behaviour that in-process profiling does not cover.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-19",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Workload mix",
+      "question": "Production traffic is 80% browsing, 15% search and 5% checkout. Your test runs an equal split across the three. What is the consequence?",
+      "options": {
+        "A": "The results are more rigorous because checkout is tested harder",
+        "B": "The test applies a workload the system will never see, over-stressing checkout and under-testing browsing, so the capacity conclusion does not transfer",
+        "C": "There is no consequence as long as total throughput matches",
+        "D": "Only the response times are affected, not throughput"
+      },
+      "correct_answer": "B",
+      "explanation": "Different operations consume resources very differently, so the mix determines where the system saturates and an unrealistic mix moves the bottleneck somewhere production never goes. Believing matching total throughput is sufficient is the common shortcut and ignores that 1,000 checkouts per second and 1,000 page views per second are entirely different loads.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-20",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Locking and contention",
+      "question": "Response times degrade sharply as concurrency rises, yet CPU, memory, disk and network all remain modest. What should you suspect?",
+      "options": {
+        "A": "The load generator is misconfigured",
+        "B": "The application needs more memory",
+        "C": "Lock contention or serialisation — threads waiting on a mutex, a database row lock or a synchronised section rather than consuming resources",
+        "D": "The network switch is faulty"
+      },
+      "correct_answer": "C",
+      "explanation": "Waiting consumes no resources, so a system that is slow while apparently idle is almost always blocking on something serialised. Suspecting the load generator is the reasonable instrumentation check and would typically show as lower applied load rather than degradation that scales with concurrency.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-21",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Front-end performance budgets",
+      "question": "What is a front-end performance budget?",
+      "options": {
+        "A": "The money allocated to performance tooling",
+        "B": "Agreed limits — such as maximum JavaScript bundle size or a Largest Contentful Paint threshold — that are enforced automatically and fail the build when exceeded",
+        "C": "The time allocated to performance testing in the schedule",
+        "D": "The number of requests a page is allowed to make in production"
+      },
+      "correct_answer": "B",
+      "explanation": "A budget turns page weight and load metrics into enforceable limits checked on every change, which is what stops gradual bloat. Confusing it with schedule or money is the natural reading of the word and misses that it is a technical threshold with a build gate attached.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-22",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Failure behaviour under load",
+      "question": "Beyond capacity, what is the most important thing to establish about a system's behaviour when overloaded?",
+      "options": {
+        "A": "The exact user count at which it fails",
+        "B": "Whether it degrades gracefully — shedding load, queueing predictably, returning clear errors — or collapses and fails to recover once load falls",
+        "C": "How much CPU it uses at failure",
+        "D": "How long it takes to restart"
+      },
+      "correct_answer": "B",
+      "explanation": "Overload is inevitable eventually, so what matters commercially is whether the system sheds load and recovers or enters a state requiring manual intervention. The exact breaking user count is the number stakeholders usually ask for and is far less useful, since it shifts with workload mix and infrastructure.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-23",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Distributed tracing",
+      "question": "A request passes through six microservices and takes 3 seconds. How do you find where the time goes?",
+      "options": {
+        "A": "Add logging to each service and compare timestamps manually",
+        "B": "Load test each service individually",
+        "C": "Use distributed tracing to follow one request across all services, showing the duration of each span",
+        "D": "Ask each service team to check their own dashboards"
+      },
+      "correct_answer": "C",
+      "explanation": "Tracing attributes time to each hop for an individual request, which is the only way to see serial dependencies and unexpected repeat calls across services. Comparing log timestamps manually is the pre-tracing approach and struggles with clock skew and with correlating one request among thousands.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-24",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Test data staleness",
+      "question": "A monthly load test uses a database restored from six months ago. What risk does this create?",
+      "options": {
+        "A": "None, as long as the schema matches",
+        "B": "The test runs faster than it should",
+        "C": "The queries will fail",
+        "D": "Data volume and distribution no longer match production, so index effectiveness and query plans differ and results overstate real capacity"
+      },
+      "correct_answer": "D",
+      "explanation": "Query optimisers choose plans based on data volume and statistics, so an outdated dataset can produce a fundamentally different execution path from production. Assuming a matching schema is sufficient is the common view and overlooks that performance depends on the data inside the schema, not just its shape.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-25",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Sizing from requirements",
+      "question": "The business states 40,000 orders must be processed between 9am and 11am. What sustained throughput must the system support, assuming even distribution?",
+      "options": {
+        "A": "About 5.6 orders per second",
+        "B": "About 333 orders per second",
+        "C": "About 20,000 orders per second",
+        "D": "About 40,000 orders per second"
+      },
+      "correct_answer": "A",
+      "explanation": "40,000 orders over 7,200 seconds is roughly 5.6 per second, and you would then apply a peak factor because real traffic is never evenly distributed. Reading 40,000 as a per-second figure is the classic misreading of a volume requirement as a rate and leads to wildly over-specified infrastructure.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-26",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "CDN and static assets",
+      "question": "A page makes 80 requests for images, scripts and styles. What is the most effective improvement for users far from the origin server?",
+      "options": {
+        "A": "Increase the origin server's CPU",
+        "B": "Serve static assets from a CDN close to users, and reduce request count through bundling and appropriate caching headers",
+        "C": "Add more application server instances",
+        "D": "Increase the database connection pool"
+      },
+      "correct_answer": "B",
+      "explanation": "For distant users the dominant cost is round-trip latency multiplied by request count, which edge caching and fewer requests directly attack. Adding application instances is the standard scaling reflex and does nothing here, since static asset delivery is not constrained by application compute.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-27",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Batch job performance",
+      "question": "An overnight batch job must finish before 6am and currently takes five hours as data grows. What should the performance test establish?",
+      "options": {
+        "A": "Only whether it completes successfully",
+        "B": "How runtime scales with data volume, so you can project when it will breach the window and whether the growth is linear or worse",
+        "C": "The CPU model of the batch server",
+        "D": "How many users are online during the batch"
+      },
+      "correct_answer": "B",
+      "explanation": "The real question is when the job will outgrow its window, which requires measuring runtime against increasing volumes to reveal the growth curve. Confirming successful completion is the minimum check and tells you nothing about how much headroom remains before the deadline is missed.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-28",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Retry storms",
+      "question": "A brief slowdown causes clients to retry, which increases load and worsens the slowdown until the system collapses. What is this called and how is it mitigated?",
+      "options": {
+        "A": "A memory leak; mitigated by restarting services",
+        "B": "A retry storm or metastable failure; mitigated with exponential backoff, jitter, retry budgets and circuit breakers",
+        "C": "A cache stampede; mitigated by disabling caching",
+        "D": "A denial of service attack; mitigated by blocking IP addresses"
+      },
+      "correct_answer": "B",
+      "explanation": "Synchronised retries amplify a transient problem into a self-sustaining overload, so backoff with jitter and circuit breakers are the standard controls. Reading it as an external attack is the plausible interpretation of the traffic pattern and points the response at the wrong party, since the load is generated by your own clients.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-29",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Real user monitoring",
+      "question": "How does real user monitoring complement synthetic load testing?",
+      "options": {
+        "A": "It replaces the need for load testing",
+        "B": "It measures actual experience across real devices, networks and geographies, revealing the distribution load tests cannot reproduce — while load tests remain the only way to test capacity before release",
+        "C": "It measures server CPU more accurately",
+        "D": "It only works for mobile applications"
+      },
+      "correct_answer": "B",
+      "explanation": "RUM captures the diversity of real conditions but only for traffic that has already happened, whereas load testing lets you ask what would happen at volumes you have not yet experienced. Treating RUM as a replacement is the common conclusion and gives up the ability to answer capacity questions before a launch.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-int-30",
+      "skillset": "performance",
+      "difficulty": "intermediate",
+      "sub_topic": "Communicating results",
+      "question": "Your test shows the system supports 800 concurrent users against a requirement of 1,000. What is the most effective way to present this?",
+      "options": {
+        "A": "State that the system failed the performance test",
+        "B": "Present the peak user number achieved",
+        "C": "State the shortfall, name the constraining resource and the evidence, quantify what the gap means in business terms, and give options with their trade-offs",
+        "D": "Recommend buying more servers"
+      },
+      "correct_answer": "C",
+      "explanation": "Naming the constraint with evidence and framing the gap in business impact lets stakeholders choose between tuning, scaling and accepting risk. Simply declaring failure is accurate and unactionable, and it invites a challenge to the test rather than a discussion of the fix.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-06",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Queueing theory",
+      "question": "A service at 80% utilisation has acceptable latency. Utilisation rises to 90%. What does queueing theory predict for waiting time?",
+      "options": {
+        "A": "It increases by roughly 12%, in proportion to the utilisation change",
+        "B": "It increases non-linearly and roughly doubles, because waiting time scales with utilisation over one minus utilisation",
+        "C": "It stays constant until 100% utilisation",
+        "D": "It decreases, since the resource is used more efficiently"
+      },
+      "correct_answer": "B",
+      "explanation": "Queue waiting grows with the factor rho over one minus rho, so moving from 0.8 to 0.9 roughly doubles the queueing term — which is why capacity planning targets utilisation well below saturation. Expecting a proportional 12% rise is the linear intuition and is exactly why teams are repeatedly surprised by latency cliffs near full utilisation.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-07",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Open versus closed workload models",
+      "question": "What is the practical difference between an open and a closed workload model, and why does it matter?",
+      "options": {
+        "A": "Open models use more virtual users than closed models",
+        "B": "Closed models are only for APIs; open models are only for web pages",
+        "C": "Open models cannot measure response time",
+        "D": "In a closed model a fixed population waits for responses, so a slow system receives less load; an open model injects at a fixed arrival rate regardless, which is how real internet traffic behaves"
+      },
+      "correct_answer": "D",
+      "explanation": "A closed model self-throttles when the system slows, masking overload, whereas an open model keeps arriving at the specified rate and exposes queue growth as real traffic would. Believing the difference is merely user count is the common simplification and hides that the two models can produce completely different conclusions from the same system.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-08",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Tail latency amplification",
+      "question": "A page requires 20 parallel backend calls and renders only when all complete. Each service has a p99 of 500 ms. What is the likely user-perceived tail?",
+      "options": {
+        "A": "Around 500 ms, the same as each service",
+        "B": "Around 25 ms, since the calls are parallel",
+        "C": "Substantially worse than 500 ms — with 20 calls, the chance that at least one hits its slow tail is high, so the p99 of the slowest call dominates the page",
+        "D": "Exactly 10 seconds, the sum of all calls"
+      },
+      "correct_answer": "C",
+      "explanation": "Fan-out means the page inherits the maximum of many samples, so roughly one in five requests will include at least one call in its 99th percentile, and the slowest response gates the render. Assuming parallelism makes the page as fast as one call is the natural reading and ignores that waiting for all of them samples the tail repeatedly.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-09",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Hedged requests",
+      "question": "To reduce tail latency in a fan-out architecture, a team sends a duplicate request to a second replica if the first has not responded within the p95 time. What is the trade-off?",
+      "options": {
+        "A": "It reduces tail latency at the cost of extra load — bounded to roughly 5% here — and requires the operation to be safe to duplicate",
+        "B": "It has no downside and should always be enabled",
+        "C": "It reduces both latency and total system load",
+        "D": "It only works for write operations"
+      },
+      "correct_answer": "A",
+      "explanation": "Hedging trades a small, bounded increase in load for a large improvement in the tail, and it is only safe for idempotent reads where a duplicate causes no side effect. Believing it reduces total load is the appealing misconception — it strictly increases work done, and the value lies in trading that work for predictability.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-10",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Cache stampede",
+      "question": "A popular cache entry expires and thousands of simultaneous requests all miss and hit the database at once. What is this called and how is it prevented?",
+      "options": {
+        "A": "A retry storm; prevented by exponential backoff",
+        "B": "A cache stampede or thundering herd; prevented by request coalescing, staggered expiry with jitter, or serving stale content while a single caller refreshes",
+        "C": "A memory leak; prevented by tuning garbage collection",
+        "D": "Coordinated omission; prevented by an open workload model"
+      },
+      "correct_answer": "B",
+      "explanation": "Synchronised expiry converts a cache into an amplifier, so the fixes ensure only one caller recomputes while others wait or receive stale data. A retry storm is the closest-sounding failure mode and is driven by clients retrying failures rather than by many callers legitimately missing the same key at once.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-11",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Database connection architecture",
+      "question": "Forty application instances each hold a pool of 50 database connections against a database limited to 500. What happens and what is the fix?",
+      "options": {
+        "A": "The database will scale automatically to accept them",
+        "B": "Nothing, since pools only open connections when needed",
+        "C": "Potentially 2,000 connections are demanded against a 500 limit, causing refusals under load — fix with a shared connection proxy or right-sized per-instance pools",
+        "D": "Each instance will share the same connections"
+      },
+      "correct_answer": "C",
+      "explanation": "Pool sizing must be reasoned about in aggregate across all instances, and a proxy such as a connection pooler decouples instance count from database connection count. Assuming pools only open connections when needed is partially true and misses that under load they will all try to reach their maximum simultaneously.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-12",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Performance modelling",
+      "question": "You must advise on infrastructure for a launch with no comparable history. What is the most defensible approach?",
+      "options": {
+        "A": "Provision the largest instances the budget allows",
+        "B": "Build a model from measured per-transaction resource cost, combine it with the forecast workload mix and peak factor, validate the model against a scaled test, and state the confidence interval and assumptions",
+        "C": "Copy the infrastructure of a competitor of similar size",
+        "D": "Provision for the average load and scale reactively"
+      },
+      "correct_answer": "B",
+      "explanation": "Measuring unit cost per transaction and projecting it against a forecast gives a defensible number, and validating the model against a real test exposes where it is wrong. Provisioning for average load and scaling reactively is the closest practical alternative and fails at launch, when the surge arrives faster than instances can be brought into service.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-13",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Chaos and resilience",
+      "question": "How should performance testing and resilience testing be combined for a distributed system?",
+      "options": {
+        "A": "Run them separately, since combining them confuses the results",
+        "B": "Apply representative load while deliberately degrading a dependency — added latency, an instance failure, a partition — and measure whether the system sheds load, fails over and recovers within its objectives",
+        "C": "Run chaos experiments only in an idle environment",
+        "D": "Test resilience only in production"
+      },
+      "correct_answer": "B",
+      "explanation": "Failure behaviour is load-dependent, and a failover that is trivial when idle can trigger cascading overload when the surviving instances inherit full traffic. Running chaos experiments against an idle environment is the safe-feeling option and proves only that failover mechanically works, not that the system survives it under real demand.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-14",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Multi-tenant noisy neighbours",
+      "question": "In a shared multi-tenant platform, one customer's heavy usage degrades everyone else. What testing and design response is appropriate?",
+      "options": {
+        "A": "Ask the customer to reduce their usage",
+        "B": "Add capacity until the problem disappears",
+        "C": "Move every tenant to dedicated infrastructure",
+        "D": "Test with a deliberately abusive tenant profile alongside normal tenants, and verify per-tenant rate limits, quotas and resource isolation contain the impact"
+      },
+      "correct_answer": "D",
+      "explanation": "Noisy neighbour is a containment problem, so the test must include an aggressive tenant and prove the isolation mechanisms actually bound their impact. Adding capacity is the immediate mitigation and only raises the threshold at which the same failure recurs, since nothing prevents one tenant consuming the new headroom.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-15",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Serverless performance",
+      "question": "Which performance characteristic is distinctive to serverless functions and must be tested explicitly?",
+      "options": {
+        "A": "Cold start latency, and how concurrency limits and scaling behaviour affect the tail during traffic ramps",
+        "B": "Garbage collection pauses",
+        "C": "Disk I/O throughput",
+        "D": "Connection pool exhaustion"
+      },
+      "correct_answer": "A",
+      "explanation": "Idle or newly scaled instances must initialise before serving, so a bursty workload can see a large share of requests paying cold start cost. Connection pool exhaustion is genuinely a serverless hazard too, as each instance opens its own connections, but cold start is the characteristic unique to the model and most visible in the latency distribution.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-16",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Statistical rigour",
+      "question": "Two configurations are compared over one run each: 412 ms versus 398 ms mean response time. What is the correct conclusion?",
+      "options": {
+        "A": "Configuration B is 3.4% faster and should be adopted",
+        "B": "A single run of each cannot distinguish a real difference from normal variance — repeat runs, compare distributions, and test whether the difference is statistically meaningful",
+        "C": "The difference is too small to matter under any circumstances",
+        "D": "Mean response time is the wrong metric, so the comparison is void"
+      },
+      "correct_answer": "B",
+      "explanation": "Run-to-run variance in shared environments routinely exceeds 3%, so a single pair of runs cannot support a causal claim without repetition. Declaring B faster is the conclusion teams usually reach and is how configuration folklore accumulates, with changes adopted on differences that were pure noise.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-17",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Continuous performance testing",
+      "question": "How should performance regression detection be built into a delivery pipeline for a large system?",
+      "options": {
+        "A": "Run the full peak-load test on every merge and fail on any difference",
+        "B": "Run a short, fixed micro-benchmark and component-level load test on dedicated stable hardware against a rolling baseline, alerting on statistically significant regressions, with full-scale tests on a schedule and before major releases",
+        "C": "Rely on production monitoring only",
+        "D": "Test performance manually each quarter"
+      },
+      "correct_answer": "B",
+      "explanation": "Small repeatable benchmarks on consistent hardware detect regressions early without the cost of full-scale runs, and scheduled large tests still validate real capacity. Relying on production monitoring alone is the modern-sounding alternative and detects regressions only after users have already experienced them.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-18",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Database query plan regression",
+      "question": "An endpoint that was fast for months suddenly becomes slow with no code or infrastructure change. What is a likely database-side explanation?",
+      "options": {
+        "A": "The database software silently downgraded itself",
+        "B": "The table's indexes were deleted",
+        "C": "The optimiser chose a different execution plan as data volume and statistics changed, or statistics became stale — so a previously indexed path became a scan",
+        "D": "The connection pool shrank automatically"
+      },
+      "correct_answer": "C",
+      "explanation": "Plan changes driven by evolving data distribution are a classic cause of sudden regression without any deployment, which is why plan capture and statistics maintenance matter. Assuming indexes were deleted is the more dramatic explanation and would normally be an auditable deliberate action rather than something that happens quietly over time.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-19",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Observability-driven capacity",
+      "question": "Which production signal best indicates a service is approaching its capacity limit before latency degrades noticeably?",
+      "options": {
+        "A": "Average CPU utilisation",
+        "B": "Total request count",
+        "C": "Queue depth or saturation metrics — requests waiting for a resource — since queues grow before latency visibly rises",
+        "D": "Error rate"
+      },
+      "correct_answer": "C",
+      "explanation": "Saturation is the leading indicator in the USE and RED framings because work begins accumulating before the delay becomes obvious to users. Average CPU is the metric most dashboards lead with and is a lagging and often misleading signal, since a service can queue heavily while CPU appears comfortable.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-20",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Backpressure",
+      "question": "What does backpressure mean in a high-throughput system, and why is it tested?",
+      "options": {
+        "A": "Deliberately slowing the load generator to protect the system",
+        "B": "The mechanism by which a saturated component signals upstream to slow down or shed load, so pressure is bounded rather than accumulating into unbounded queues and memory exhaustion",
+        "C": "The delay between a request and its response",
+        "D": "Reversing traffic to a secondary data centre"
+      },
+      "correct_answer": "B",
+      "explanation": "Without backpressure an overloaded component silently buffers until memory is exhausted, turning a slowdown into a crash, so tests must verify the signal propagates and load is shed. Confusing it with response latency is the closest misreading and misses that backpressure is a control mechanism rather than a measurement.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-21",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Cost-performance trade-offs",
+      "question": "Optimising a service would reduce p95 latency from 900 ms to 700 ms at a cost of four engineer-weeks, while doubling instance count would achieve the same for a modest monthly spend. How should the recommendation be framed?",
+      "options": {
+        "A": "Always choose the engineering optimisation, since it is a permanent fix",
+        "B": "Always choose the infrastructure, since engineering time is more expensive",
+        "C": "Present both with their cost profiles — a one-off engineering cost versus a recurring bill that also grows with traffic — plus which addresses the underlying constraint, and let the business decide",
+        "D": "Recommend neither until users complain"
+      },
+      "correct_answer": "C",
+      "explanation": "The decision depends on growth trajectory and cash preference, so the useful contribution is quantifying both paths and noting that scaling an inefficiency compounds as traffic grows. Always favouring engineering effort is the purist position and can be wrong when time to market matters more than the recurring cost.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-22",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Load balancing algorithms",
+      "question": "Under load, one instance behind a round-robin load balancer shows far higher latency than its peers. What is the most likely mechanism?",
+      "options": {
+        "A": "Round-robin ignores instance health and current load, so a degraded instance keeps receiving an equal share of requests and queues them",
+        "B": "Round-robin sends all traffic to one instance by design",
+        "C": "The load balancer is faulty and must be replaced",
+        "D": "The instance has more CPU than the others"
+      },
+      "correct_answer": "A",
+      "explanation": "Round-robin distributes evenly regardless of each instance's condition, so a slow instance accumulates a queue while healthy peers stay comfortable — least-connections or latency-aware balancing plus health-based ejection addresses it. Concluding the load balancer is faulty is the natural reaction and misses that it is behaving exactly as configured.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-23",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Performance requirements negotiation",
+      "question": "A stakeholder demands sub-100 ms response times globally, but your architecture is single-region. What is the most useful response?",
+      "options": {
+        "A": "Accept the requirement and attempt to meet it",
+        "B": "Reject the requirement as impossible",
+        "C": "Explain that the speed of light alone imposes over 100 ms round trip for distant users, quantify the achievable figure per region, and present the cost of multi-region deployment or edge caching as the options",
+        "D": "Redefine the metric so the requirement is met"
+      },
+      "correct_answer": "C",
+      "explanation": "Physical latency floors are a hard constraint, so the value you add is quantifying what is achievable and pricing the architectural changes that would move it. Redefining the metric to pass is the politically easy route and is a form of dishonesty that surfaces as soon as real users measure it.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-24",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Warm pools and pre-scaling",
+      "question": "A flash sale begins at a fixed time and auto-scaling reacts too slowly, causing errors for the first three minutes. What is the appropriate mitigation to test?",
+      "options": {
+        "A": "Lower the auto-scaling CPU threshold",
+        "B": "Pre-scale to the anticipated peak ahead of the event, or maintain a warm pool, and test that the pre-scaled capacity genuinely serves traffic from the first second",
+        "C": "Increase request timeouts so slow requests eventually succeed",
+        "D": "Add a queue in front of the application and process orders later"
+      },
+      "correct_answer": "B",
+      "explanation": "A known, time-bound surge is best met by having capacity already warm, since reactive scaling cannot outpace an instantaneous step change. Lowering the scaling threshold is the closest reactive tuning and still cannot beat instance provisioning and warm-up time, which is the actual constraint.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-25",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Benchmark validity",
+      "question": "A micro-benchmark shows a new serialisation library is five times faster, but end-to-end throughput improves by 2%. What explains this?",
+      "options": {
+        "A": "The benchmark was measured incorrectly",
+        "B": "Serialisation was a small fraction of total request time, so Amdahl's law bounds the achievable overall gain regardless of how much that component improved",
+        "C": "The new library is slower in production conditions",
+        "D": "The end-to-end test was run at insufficient load"
+      },
+      "correct_answer": "B",
+      "explanation": "Overall improvement is limited by the proportion of time the optimised component actually consumed, so a large speedup on a small share yields a small total gain. Assuming the benchmark was wrong is the natural suspicion and both measurements can be entirely correct — they simply answer different questions.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-26",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Data partitioning",
+      "question": "A sharded database performs poorly despite adding shards, and one shard shows far higher utilisation than the rest. What is the diagnosis?",
+      "options": {
+        "A": "Too many shards were added",
+        "B": "The shards need more memory",
+        "C": "A hot partition — the shard key distributes unevenly, so one shard carries a disproportionate share and becomes the bottleneck regardless of total capacity",
+        "D": "The application is not using connection pooling"
+      },
+      "correct_answer": "C",
+      "explanation": "Sharding only helps when the key spreads load evenly, and a skewed key such as customer country or a sequential timestamp concentrates traffic on one shard. Concluding too many shards were added is the counter-intuitive guess and misses that the total capacity is adequate; it is the distribution that is broken.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-27",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "SLI, SLO and error budgets",
+      "question": "A team sets an SLO of 99.9% of requests under 300 ms and adopts an error budget. How should this influence release behaviour?",
+      "options": {
+        "A": "The error budget is a reporting metric with no operational consequence",
+        "B": "Releases continue at normal pace as long as the service is available",
+        "C": "The budget should be set to zero to maximise quality",
+        "D": "While budget remains, the team can ship at pace; once it is consumed, feature work yields to reliability work until the service recovers within objective"
+      },
+      "correct_answer": "D",
+      "explanation": "An error budget converts reliability into an explicit spending decision, giving an objective trigger for prioritising stability over features. Setting the budget to zero is the maximal-quality instinct and is self-defeating, since it forbids any change and demands perfection no real system delivers.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-28",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Mobile and edge performance",
+      "question": "A global consumer application performs well in your data centre tests but poorly for users on mobile networks in distant regions. What testing strategy addresses this properly?",
+      "options": {
+        "A": "Increase server capacity in the primary region",
+        "B": "Test from geographically distributed locations with realistic mobile network profiles, and supplement with real user monitoring segmented by region, network type and device class",
+        "C": "Test only the API layer, since the client is out of scope",
+        "D": "Ask users to switch to broadband"
+      },
+      "correct_answer": "B",
+      "explanation": "The dominant costs are round-trip latency, packet loss and device capability, none of which a nearby data centre test reproduces — and segmented RUM shows the real distribution. Adding capacity in the primary region is the standard scaling response and cannot help, since the server was never the constraint.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-29",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Result interpretation traps",
+      "question": "Which combination of results should make you distrust a load test before reporting it?",
+      "options": {
+        "A": "Response times increasing as load increases",
+        "B": "Error rate rising slightly at peak load",
+        "C": "Throughput plateauing at high load",
+        "D": "Very low error rate, suspiciously flat response times, and applied throughput below the configured target"
+      },
+      "correct_answer": "D",
+      "explanation": "Throughput below target with unnaturally stable latency usually means the generator, a firewall or a rate limiter is throttling before the system is reached, so you measured the harness rather than the system. Rising response times with load is the expected shape of a valid test, not a warning sign.",
+      "status": "approved"
+    },
+    {
+      "id": "perf-exp-30",
+      "skillset": "performance",
+      "difficulty": "expert",
+      "sub_topic": "Performance culture",
+      "question": "Performance work is repeatedly deprioritised until an incident forces it. What structural change most reliably breaks that cycle?",
+      "options": {
+        "A": "Deliver a more compelling presentation about the risk after each incident",
+        "B": "Make performance a measured, owned part of delivery — budgets enforced in CI, SLOs with error budgets, and capacity headroom reported alongside feature progress",
+        "C": "Hire a dedicated performance team to own it separately",
+        "D": "Schedule an annual performance testing phase"
+      },
+      "correct_answer": "B",
+      "explanation": "Embedding performance as a continuously visible, enforced constraint stops it being an optional activity that competes with features for attention. Hiring a separate team is the common organisational answer and often makes it worse, because delivery teams then treat performance as somebody else's responsibility.",
+      "status": "approved"
+    }
+  ]
+}

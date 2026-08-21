@@ -1,0 +1,1448 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "skillset": "security",
+  "note": "Approved questions are served to users. The batch generator appends new ones with status pending_review; run npm run pool:index after editing.",
+  "questions": [
+    {
+      "id": "sec-beg-01",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Injection",
+      "question": "Which measure most reliably prevents SQL injection?",
+      "options": {
+        "A": "Hiding the database error messages from users",
+        "B": "Using parameterised queries or prepared statements so input is never concatenated into SQL",
+        "C": "Limiting the length of input fields in the browser",
+        "D": "Requiring users to log in before submitting data"
+      },
+      "correct_answer": "B",
+      "explanation": "Parameterisation separates code from data at the driver level, so user input can never be interpreted as SQL regardless of its content. Hiding error messages is the classic false comfort — it removes a helpful hint for the attacker but leaves the vulnerability fully exploitable via blind and time-based techniques.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-02",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Authentication and authorisation",
+      "question": "A logged-in standard user can open the admin dashboard by typing its URL directly. Which control has failed?",
+      "options": {
+        "A": "Authentication",
+        "B": "Authorisation",
+        "C": "Encryption in transit",
+        "D": "Input validation"
+      },
+      "correct_answer": "B",
+      "explanation": "The user proved who they are, so authentication worked; the system failed to check whether that identity is permitted to access the resource, which is authorisation. Choosing authentication is the standard mix-up — remember authentication is 'who are you', authorisation is 'what may you do'.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-03",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Transport security",
+      "question": "What does HTTPS protect against?",
+      "options": {
+        "A": "Interception and tampering of data while it travels between browser and server",
+        "B": "SQL injection in the application's database queries",
+        "C": "Weak passwords chosen by users",
+        "D": "Malware already running on the user's device"
+      },
+      "correct_answer": "A",
+      "explanation": "TLS gives confidentiality, integrity and server identity for data in transit — it stops eavesdropping and modification on the network path. Assuming it also blocks injection is a frequent beginner error: HTTPS delivers the attacker's payload perfectly securely to a vulnerable application.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-04",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Cross-site scripting",
+      "question": "A comment field renders whatever a user types directly into the page HTML. What is the primary risk?",
+      "options": {
+        "A": "Cross-site scripting, allowing attacker script to run in other users' browsers",
+        "B": "The database will run out of space",
+        "C": "Search engines will index the comments",
+        "D": "The page will load more slowly"
+      },
+      "correct_answer": "A",
+      "explanation": "Unescaped user content in HTML lets an attacker inject script that runs with the victim's session, enabling session theft and actions on their behalf. The performance answer is a genuine but trivial consequence — the security impact is what makes this a defect worth blocking a release for.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-05",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Credential storage",
+      "question": "How should an application store user passwords?",
+      "options": {
+        "A": "Encrypted with a key held in the application config",
+        "B": "Hashed with MD5 for speed",
+        "C": "Hashed with a slow, salted algorithm such as bcrypt, scrypt or Argon2",
+        "D": "In plain text, protected by database access controls"
+      },
+      "correct_answer": "C",
+      "explanation": "A deliberately slow, per-user-salted hash makes offline cracking of a stolen database economically impractical, and hashing means the original password is never recoverable. Reversible encryption is the most defensible-sounding wrong answer: whoever obtains the database usually obtains the key alongside it, and the design permits recovering plaintext passwords at all — which it should not.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-01",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Broken access control",
+      "question": "Changing /api/invoices/1043 to /api/invoices/1044 returns another customer's invoice. What is this vulnerability?",
+      "options": {
+        "A": "Cross-site request forgery",
+        "B": "Insecure Direct Object Reference — broken object-level authorisation",
+        "C": "Server-side request forgery",
+        "D": "Security misconfiguration"
+      },
+      "correct_answer": "B",
+      "explanation": "The endpoint authenticates the caller but never checks that the requested object belongs to them, which is IDOR — consistently among the most damaging findings in real assessments. 'Security misconfiguration' is the tempting catch-all, but this is a missing authorisation check in application logic, not a wrong setting.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-02",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "CSRF",
+      "question": "Which combination best defends a cookie-authenticated web application against cross-site request forgery?",
+      "options": {
+        "A": "HTTPS everywhere plus a strong password policy",
+        "B": "Anti-CSRF tokens on state-changing requests plus SameSite cookie attributes",
+        "C": "Rate limiting on the login endpoint",
+        "D": "Obscuring the endpoint URLs"
+      },
+      "correct_answer": "B",
+      "explanation": "An unpredictable per-session token proves the request came from your own page, and SameSite stops the browser attaching the session cookie to cross-site requests in the first place — defence in depth. HTTPS plus strong passwords is the answer that sounds comprehensively secure: neither affects CSRF at all, because the victim is already authenticated and the request is genuinely encrypted.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-03",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Security testing tooling",
+      "question": "Your pipeline runs SAST, DAST and SCA. Which finding would only SCA realistically produce?",
+      "options": {
+        "A": "A reflected XSS reachable on the running login page",
+        "B": "A hard-coded secret in the source code",
+        "C": "A known CVE in a transitive third-party dependency",
+        "D": "A missing security header on HTTP responses"
+      },
+      "correct_answer": "C",
+      "explanation": "Software Composition Analysis inventories your dependency tree and matches it against vulnerability databases, which is the only one of the three that sees a flaw in code you did not write. Hard-coded secrets are the closest distractor — those are found by SAST or dedicated secret scanning, since they live in your own source.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-04",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Token security",
+      "question": "During API testing you change a JWT's header to \"alg\": \"none\", strip the signature, and the server accepts the token. What has gone wrong?",
+      "options": {
+        "A": "The token expired and was refreshed automatically",
+        "B": "The server trusts the token's self-declared algorithm instead of enforcing its own expected algorithm and verifying the signature",
+        "C": "The token was not base64-encoded correctly",
+        "D": "The clock skew between client and server is too large"
+      },
+      "correct_answer": "B",
+      "explanation": "A server must pin the algorithm it expects and verify the signature with its own key; letting the token dictate the algorithm allows an attacker to forge any claims, including administrator roles. Clock skew is the realistic-sounding JWT issue but concerns expiry validation, which is a completely separate check from signature verification.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-05",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Content Security Policy",
+      "question": "What is the correct role of a Content Security Policy in defending against XSS?",
+      "options": {
+        "A": "It replaces the need for output encoding",
+        "B": "It encrypts the page so scripts cannot be injected",
+        "C": "It is a second line of defence that restricts which script sources may execute, limiting the impact of an injection that gets through",
+        "D": "It validates all user input on the server"
+      },
+      "correct_answer": "C",
+      "explanation": "CSP is mitigation, not prevention: contextual output encoding stops the injection, and CSP reduces what an attacker can do if encoding is missed somewhere. Treating CSP as a replacement for encoding is the dangerous misreading, because a permissive or bypassable policy then leaves nothing between the attacker and the user.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-01",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "SSRF",
+      "question": "An endpoint fetches a user-supplied URL to generate a link preview. Why is this especially dangerous in a cloud environment?",
+      "options": {
+        "A": "It may exhaust the outbound bandwidth quota",
+        "B": "Server-side request forgery can reach internal services and the instance metadata endpoint, potentially yielding cloud credentials",
+        "C": "It will slow down page rendering for users",
+        "D": "It breaks the Content Security Policy"
+      },
+      "correct_answer": "B",
+      "explanation": "The server makes the request from inside the trust boundary, so an attacker can pivot to internal-only services and to link-local metadata endpoints that hand out temporary role credentials — turning one feature into full account compromise. Bandwidth exhaustion is a real but minor consequence; blocklisting IP ranges alone is also insufficient, which is why allowlisting plus metadata protections is the standard control.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-02",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "CI/CD and supply chain",
+      "question": "Which practice most reduces supply-chain risk in a build pipeline?",
+      "options": {
+        "A": "Pinning dependencies to exact versions with integrity hashes and using a reviewed internal registry mirror",
+        "B": "Always upgrading every dependency to the latest version on each build",
+        "C": "Running the build on a self-hosted runner",
+        "D": "Storing build secrets in the repository so builds are reproducible"
+      },
+      "correct_answer": "A",
+      "explanation": "Exact pins plus integrity hashes mean a tampered or newly published malicious version cannot silently enter the build, and a reviewed mirror controls what is fetchable at all. Auto-upgrading everything is the plausible 'stay patched' answer and is precisely the behaviour that malicious releases and typosquats exploit — patching should be deliberate and reviewed, not automatic and unpinned.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-03",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Business logic abuse",
+      "question": "A promotional voucher is meant to be single-use. An attacker sends many redemption requests concurrently and each succeeds. What class of flaw is this, and what test proves it?",
+      "options": {
+        "A": "A caching issue; test by clearing the cache between requests",
+        "B": "A race condition in the redemption check; test by firing parallel requests with the same voucher and asserting exactly one succeeds",
+        "C": "An input validation issue; test with malformed voucher codes",
+        "D": "A rate limiting issue; test by sending requests slowly"
+      },
+      "correct_answer": "B",
+      "explanation": "Check-then-act without a transactional guard or lock lets multiple requests all pass validation before any of them writes, so the proof is a concurrency test asserting a single success. Rate limiting is the closest distractor and would reduce the attack's throughput, but the underlying flaw remains exploitable with just two simultaneous requests.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-04",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "OAuth 2.0 and PKCE",
+      "question": "Why is PKCE required for the authorisation code flow in public clients such as mobile and single-page apps?",
+      "options": {
+        "A": "It encrypts the access token so it cannot be read in transit",
+        "B": "It removes the need for the authorisation server to authenticate the user",
+        "C": "It binds the authorisation code to the client that requested it, so an intercepted code cannot be exchanged by an attacker",
+        "D": "It allows the client to store a client secret securely"
+      },
+      "correct_answer": "C",
+      "explanation": "A public client cannot keep a secret, so PKCE substitutes a per-request code verifier and challenge — an intercepted code is worthless without the verifier that only the original client holds. 'Lets the client store a secret securely' is the tempting inversion: PKCE exists precisely because secure secret storage is impossible in these clients.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-05",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Threat modelling",
+      "question": "You join a design review for a new payments service. Applying STRIDE, which activity best represents threat modelling done well?",
+      "options": {
+        "A": "Running an automated scanner against the design document",
+        "B": "Waiting until the service is built, then commissioning a penetration test",
+        "C": "Walking the data flow diagram and asking, per trust boundary, how spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege could occur",
+        "D": "Listing every CVE affecting the chosen framework"
+      },
+      "correct_answer": "C",
+      "explanation": "STRIDE is a structured elicitation technique applied to data flows and trust boundaries during design, so mitigations get built in rather than retrofitted. Commissioning a penetration test later is the respectable alternative and complements threat modelling, but it finds problems after the architecture is fixed — the most expensive moment to change it.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-06",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Least privilege",
+      "question": "What does the principle of least privilege mean in practice?",
+      "options": {
+        "A": "Every account is given the minimum access needed to do its job, and nothing more",
+        "B": "Only administrators are allowed to use the system",
+        "C": "Users must request permission before every action",
+        "D": "Privileges are granted only during working hours"
+      },
+      "correct_answer": "A",
+      "explanation": "Least privilege limits the blast radius when an account is compromised, because the attacker inherits only what that account could already do. Requiring permission before every action is the closest-sounding alternative and describes an approval workflow, which is about process control rather than what an account is capable of.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-07",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Security misconfiguration",
+      "question": "During testing you find the admin console reachable with the vendor's documented default username and password. How should this be classified?",
+      "options": {
+        "A": "A usability issue",
+        "B": "A critical security misconfiguration, since default credentials are publicly documented and among the first things attackers try",
+        "C": "A low-priority documentation problem",
+        "D": "Expected behaviour until the system goes live"
+      },
+      "correct_answer": "B",
+      "explanation": "Default credentials are published in vendor manuals and scanned for automatically, so this is effectively an open door to administrative access. Treating it as acceptable until go-live is the tempting rationalisation and ignores that pre-production systems are frequently internet-reachable and hold real data.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-08",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Sensitive data in logs",
+      "question": "You notice full card numbers and passwords appearing in the application log file. Why does this matter?",
+      "options": {
+        "A": "It makes the log files too large",
+        "B": "It slows the application down",
+        "C": "Logs are widely readable, backed up and shipped to third-party tools, so sensitive data there spreads far beyond its intended boundary",
+        "D": "It only matters if the logs are stored in the cloud"
+      },
+      "correct_answer": "C",
+      "explanation": "Logs are typically accessible to many staff, retained for long periods and forwarded to monitoring services, so anything logged has effectively been broadcast. Log file size is a genuine operational concern and is trivial next to the exposure created by storing credentials and card data in plain text.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-09",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Verbose error messages",
+      "question": "An application error page displays the database name, table structure and full file paths. What is the risk?",
+      "options": {
+        "A": "None, since the information is technical and users will not understand it",
+        "B": "It reveals internal structure that helps an attacker craft targeted attacks, and it should show a generic message while logging detail server-side",
+        "C": "It makes the page load more slowly",
+        "D": "It breaks the page layout"
+      },
+      "correct_answer": "B",
+      "explanation": "Detailed errors give an attacker a free map of your technology, schema and directory layout, which shortens the reconnaissance phase considerably. Assuming users will not understand it is the common dismissal and misses that the audience you care about is precisely the one who does understand it.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-10",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Session management",
+      "question": "After a user clicks 'Log out', you resend their previous session cookie and the application accepts it. What is the defect?",
+      "options": {
+        "A": "The logout button is in the wrong place",
+        "B": "The session was not invalidated on the server, so the token remains usable after logout",
+        "C": "The browser cached the page",
+        "D": "The user logged out too quickly"
+      },
+      "correct_answer": "B",
+      "explanation": "Logout must destroy the session server-side; deleting the cookie in the browser alone leaves a valid token that anyone who captured it can reuse. Blaming browser caching is the plausible technical guess and describes a display problem rather than a still-authenticated session.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-11",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Brute force protection",
+      "question": "A login form accepts unlimited password attempts with no delay or lockout. What attack does this enable?",
+      "options": {
+        "A": "Cross-site scripting",
+        "B": "SQL injection",
+        "C": "Brute force and credential stuffing, where automated tools try many passwords or leaked credential pairs",
+        "D": "Clickjacking"
+      },
+      "correct_answer": "C",
+      "explanation": "Without rate limiting, an attacker can test thousands of passwords per minute or replay credentials leaked from other breaches. Cross-site scripting is a genuine login-page concern and requires an injection flaw, which unlimited attempts neither creates nor implies.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-12",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Password reset",
+      "question": "Which password reset behaviour is a security weakness?",
+      "options": {
+        "A": "The reset link expires after 15 minutes",
+        "B": "The same generic message is shown whether or not the email address exists",
+        "C": "The reset link can only be used once",
+        "D": "The reset page reveals whether the email address is registered"
+      },
+      "correct_answer": "D",
+      "explanation": "Confirming which addresses are registered lets an attacker enumerate valid accounts to target with phishing or credential stuffing. Showing the same generic message regardless is the correct behaviour and appears in the list precisely because it is often mistaken for unhelpful design.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-13",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Security headers",
+      "question": "What does the HTTP header 'X-Content-Type-Options: nosniff' do?",
+      "options": {
+        "A": "It encrypts the response body",
+        "B": "It blocks all JavaScript on the page",
+        "C": "It stops the browser guessing a resource's type, preventing an uploaded file from being executed as script when it was served as something else",
+        "D": "It hides the server's version number"
+      },
+      "correct_answer": "C",
+      "explanation": "MIME sniffing can cause a browser to treat a file as executable script despite its declared type, and nosniff forces the browser to respect the declared Content-Type. Hiding the server version is a different header entirely and is a much weaker control, since it only removes a hint rather than a behaviour.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-14",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Validation and encoding",
+      "question": "What is the difference between input validation and output encoding?",
+      "options": {
+        "A": "Validation rejects input that does not match expectations on arrival; encoding makes data safe for the context it is written into, such as HTML or SQL",
+        "B": "They are two names for the same control",
+        "C": "Validation happens in the browser; encoding happens on the server",
+        "D": "Validation applies to text; encoding applies to numbers"
+      },
+      "correct_answer": "A",
+      "explanation": "Validation constrains what enters the system while encoding neutralises data at the point of use, and both are needed because validation alone cannot anticipate every output context. Treating them as the same control is the common conflation and leads teams to believe a validated input is automatically safe to render.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-15",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "File upload",
+      "question": "A profile picture upload accepts any file type and stores it in a publicly served folder under its original name. What is the primary risk?",
+      "options": {
+        "A": "The disk will fill up",
+        "B": "Users may upload unflattering photographs",
+        "C": "An attacker can upload a script file and then request it, potentially achieving code execution on the server",
+        "D": "Images may display at the wrong size"
+      },
+      "correct_answer": "C",
+      "explanation": "An executable file placed in a web-served directory can often be invoked directly, which is one of the most direct routes to server compromise. Disk exhaustion is a real availability concern and is recoverable, whereas code execution hands the attacker the server itself.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-16",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Clickjacking",
+      "question": "What is clickjacking?",
+      "options": {
+        "A": "Stealing a user's mouse movements to identify them",
+        "B": "Loading your site invisibly inside an attacker's page so users click your buttons while believing they are clicking something else",
+        "C": "Redirecting a user to a malicious website after login",
+        "D": "Injecting JavaScript into a comment field"
+      },
+      "correct_answer": "B",
+      "explanation": "The attacker frames your application transparently over their own content, so a user's genuine click performs an action on your site without their knowledge — mitigated by frame-ancestors or X-Frame-Options. Redirecting after login is a real and separate flaw known as open redirect, which involves no framing at all.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-17",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Open redirect",
+      "question": "A login page accepts a 'returnUrl' parameter and redirects there after sign-in, with no restriction on the destination. Why is this a problem?",
+      "options": {
+        "A": "It slows down the login process",
+        "B": "An attacker can send a link that appears to point at your trusted domain but lands the user on a convincing phishing page after login",
+        "C": "It prevents the session cookie from being set",
+        "D": "It only affects users on mobile devices"
+      },
+      "correct_answer": "B",
+      "explanation": "The link genuinely starts at your domain, which is exactly what makes it persuasive, and the redirect delivers the user to attacker-controlled content — the fix is an allowlist of permitted destinations. Assuming it blocks the session cookie is the plausible technical guess and is unrelated, since authentication completes normally before the redirect.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-18",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Information disclosure",
+      "question": "You view the page source and find an HTML comment containing internal API endpoints and a test account's credentials. How serious is this?",
+      "options": {
+        "A": "Not serious, since comments are not displayed to users",
+        "B": "Serious — page source is trivially viewable by anyone, so the credentials must be rotated and the comment removed",
+        "C": "Only serious if the page is indexed by search engines",
+        "D": "Not serious, since the account is only for testing"
+      },
+      "correct_answer": "B",
+      "explanation": "Anyone can read page source with two clicks, so anything in a comment is public and any exposed credential must be treated as compromised. Dismissing it because the account is only for testing is the frequent rationalisation and overlooks that test accounts often carry real privileges into real environments.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-19",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Certificate validation",
+      "question": "A mobile application is configured to accept any TLS certificate, including self-signed ones, so testing is easier. What is the consequence if this reaches production?",
+      "options": {
+        "A": "Nothing, since the traffic is still encrypted",
+        "B": "The application becomes slower",
+        "C": "Anyone able to intercept the network can present their own certificate and read or modify all traffic, defeating the point of TLS",
+        "D": "The application will not connect to the server"
+      },
+      "correct_answer": "C",
+      "explanation": "Encryption without identity verification protects nothing, because an interceptor simply presents their own certificate and the client accepts it. Believing the traffic is still safe because it is encrypted is the exact misconception this setting creates, and it makes a man-in-the-middle attack trivial.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-20",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Encryption at rest and in transit",
+      "question": "A system encrypts data in transit with TLS. What does this not protect against?",
+      "options": {
+        "A": "Someone reading the traffic on a shared wireless network",
+        "B": "An attacker who obtains a copy of the database files or a backup, since that data is at rest rather than in transit",
+        "C": "Traffic being modified between client and server",
+        "D": "An attacker impersonating the server"
+      },
+      "correct_answer": "B",
+      "explanation": "TLS protects data while it moves and does nothing once the data is written to disk, which is why encryption at rest is a separate control. Traffic modification and server impersonation are both covered by TLS through integrity checking and certificate validation, which is why they are the wrong answers here.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-21",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Multi-factor authentication",
+      "question": "Why does multi-factor authentication substantially reduce account takeover risk?",
+      "options": {
+        "A": "It makes passwords longer",
+        "B": "It encrypts the login request",
+        "C": "It prevents phishing entirely",
+        "D": "A stolen or guessed password alone is no longer sufficient, since the attacker must also possess the second factor"
+      },
+      "correct_answer": "D",
+      "explanation": "MFA breaks the direct link between a leaked password and account access, which is why it defeats the overwhelming majority of credential stuffing. Claiming it prevents phishing entirely is the overstatement — real-time proxy phishing kits can relay a one-time code, which is why phishing-resistant factors such as passkeys exist.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-22",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Defence in depth",
+      "question": "What does defence in depth mean?",
+      "options": {
+        "A": "Choosing the single strongest security control available",
+        "B": "Layering multiple independent controls, so that one failing does not result in compromise",
+        "C": "Encrypting data multiple times",
+        "D": "Hiring more security staff"
+      },
+      "correct_answer": "B",
+      "explanation": "Layered independent controls mean a bypassed or misconfigured control is caught by another, which is essential because every individual control eventually fails. Choosing the single strongest control is the intuitive optimisation and creates exactly the single point of failure the principle exists to avoid.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-23",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Security terminology",
+      "question": "Which statement correctly distinguishes a vulnerability, a threat and a risk?",
+      "options": {
+        "A": "They are interchangeable terms for a security problem",
+        "B": "A vulnerability is a weakness, a threat is an actor or event that could exploit it, and risk is the likelihood and impact of that happening",
+        "C": "A vulnerability is an attack, a threat is a weakness, and risk is the fix",
+        "D": "A vulnerability applies to software, a threat to hardware, and risk to people"
+      },
+      "correct_answer": "B",
+      "explanation": "Keeping the three separate is what lets you say a weakness exists but carries low risk because nothing plausible would exploit it. Treating them as interchangeable is very common in reporting and makes it impossible to prioritise, since every finding then sounds equally urgent.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-24",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Authorisation to test",
+      "question": "Before performing any security testing against a system, what must you have?",
+      "options": {
+        "A": "Explicit written authorisation defining what you may test, when, and by what methods",
+        "B": "A security certification",
+        "C": "The latest version of a scanning tool",
+        "D": "Permission from your line manager only"
+      },
+      "correct_answer": "A",
+      "explanation": "Security testing without documented authorisation from the system owner can constitute unauthorised access regardless of intent, so scope and permission must be agreed in writing first. Manager approval alone is the closest answer and is insufficient when the system is owned by another team, a customer or a third party.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-25",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Patch management",
+      "question": "A dependency scanner reports a critical vulnerability in a library your application uses. What is the appropriate first response?",
+      "options": {
+        "A": "Ignore it unless the vulnerable function is called",
+        "B": "Wait for the next scheduled quarterly release",
+        "C": "Assess whether your application actually uses the affected code path, then plan an upgrade with urgency proportionate to real exploitability and exposure",
+        "D": "Remove the scanner, since it produces too many alerts"
+      },
+      "correct_answer": "C",
+      "explanation": "Reachability determines real risk, so triage first and then upgrade with appropriate urgency rather than treating every advisory as identical. Ignoring it outright unless the function is called is the closest reasoning and skips the assessment, so an exploitable path can be dismissed without anyone actually checking.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-26",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Secure defaults",
+      "question": "What does 'secure by default' mean for a new feature?",
+      "options": {
+        "A": "Security is configurable so each customer can choose their level",
+        "B": "The out-of-the-box configuration is the safe one, and a user must take deliberate action to weaken it",
+        "C": "The feature is disabled until security testing is complete",
+        "D": "Only administrators can use the feature initially"
+      },
+      "correct_answer": "B",
+      "explanation": "Most users never change defaults, so shipping the safe configuration is what actually protects the majority. Making security fully configurable is the flexible-sounding alternative and reliably results in insecure deployments, because the default is what almost everyone runs.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-27",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Security in the SDLC",
+      "question": "At which point is a security defect cheapest to fix?",
+      "options": {
+        "A": "During design, before any code is written",
+        "B": "During a penetration test before release",
+        "C": "In production, once real usage reveals it",
+        "D": "During the final regression cycle"
+      },
+      "correct_answer": "A",
+      "explanation": "A design-stage change is a conversation, whereas the same flaw in production may require rearchitecting, data migration and incident disclosure. A penetration test before release is the closest alternative and is still late, since the architecture is fixed and the release date is usually imminent.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-28",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Cookie attributes",
+      "question": "Which cookie attribute prevents JavaScript from reading a session cookie?",
+      "options": {
+        "A": "Secure",
+        "B": "SameSite",
+        "C": "HttpOnly",
+        "D": "Path"
+      },
+      "correct_answer": "C",
+      "explanation": "HttpOnly hides the cookie from client-side script, which limits the damage an XSS flaw can do by preventing straightforward session theft. Secure is the closest attribute in importance and does something different, ensuring the cookie is only sent over HTTPS rather than restricting script access.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-29",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Testing scope",
+      "question": "A tester runs an automated vulnerability scanner against a production system during business hours without telling anyone. What is wrong with this?",
+      "options": {
+        "A": "Nothing, as long as no vulnerabilities are exploited",
+        "B": "Scanners can degrade performance, create junk data or trigger security alerts, so scanning production requires agreement, scheduling and notification to the operations and security teams",
+        "C": "Scanners only work on test environments",
+        "D": "It takes too long to complete"
+      },
+      "correct_answer": "B",
+      "explanation": "Active scanning generates substantial traffic and submits data to real forms, so it can disrupt live service and consume the incident response team's time investigating what looks like an attack. Believing it is fine as long as nothing is exploited is the common assumption and overlooks that the scan itself is the disruption.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-beg-30",
+      "skillset": "security",
+      "difficulty": "beginner",
+      "sub_topic": "Reporting security findings",
+      "question": "What makes a security finding actionable for a development team?",
+      "options": {
+        "A": "A CVSS score and a scanner reference number",
+        "B": "A statement that the application is insecure",
+        "C": "Clear reproduction steps, the realistic impact, evidence, and a specific remediation recommendation",
+        "D": "A list of every affected URL"
+      },
+      "correct_answer": "C",
+      "explanation": "Developers need to reproduce the issue, understand why it matters and know what to change, which is what turns a finding into a fix. A CVSS score with a reference number is what scanners produce by default and typically leaves the team unable to reproduce or prioritise the issue in their own context.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-06",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Privilege escalation",
+      "question": "A standard user edits a hidden form field from 'role=user' to 'role=admin' and the server accepts it. What class of flaw is this?",
+      "options": {
+        "A": "Mass assignment leading to vertical privilege escalation, because the server binds client-supplied fields it should never accept",
+        "B": "Cross-site scripting",
+        "C": "A session fixation flaw",
+        "D": "A cryptographic weakness"
+      },
+      "correct_answer": "A",
+      "explanation": "The server is trusting client input to set a security-relevant property, so the fix is an explicit allowlist of bindable fields with the role decided server-side. Session fixation is the closest authentication-related distractor and concerns an attacker fixing a session identifier before login, which is a different mechanism entirely.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-07",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Second-order injection",
+      "question": "A username containing SQL syntax is safely stored, then later used unsafely by a reporting job that concatenates it into a query. What is this called?",
+      "options": {
+        "A": "Reflected injection",
+        "B": "Second-order (stored) injection, where the payload is stored harmlessly and executes at a later use point",
+        "C": "Blind injection",
+        "D": "Command injection"
+      },
+      "correct_answer": "B",
+      "explanation": "The dangerous moment is the later concatenation, which is why input validation at entry is not sufficient and every query construction site must be parameterised. Blind injection is the closest term and describes inferring results without visible output, not the delayed execution that defines this case.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-08",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Session fixation",
+      "question": "An application keeps the same session identifier before and after login. Why is this dangerous?",
+      "options": {
+        "A": "It makes sessions expire too quickly",
+        "B": "It prevents the user from staying logged in",
+        "C": "An attacker who plants a known session identifier in the victim's browser before login then holds a valid authenticated session afterwards",
+        "D": "It causes the session cookie to be sent over HTTP"
+      },
+      "correct_answer": "C",
+      "explanation": "Because the identifier survives authentication, an attacker who set it beforehand is authenticated alongside the victim — the fix is to regenerate the session identifier on privilege change. Assuming it causes the cookie to travel over HTTP is a plausible-sounding transport concern and is governed by the Secure attribute, not by identifier reuse.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-09",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "CORS misconfiguration",
+      "question": "An API responds with 'Access-Control-Allow-Origin' reflecting whatever origin sent the request, together with 'Access-Control-Allow-Credentials: true'. What is the risk?",
+      "options": {
+        "A": "None, since CORS is a browser feature",
+        "B": "Any website can make authenticated cross-origin requests on a logged-in user's behalf and read the responses, effectively bypassing the same-origin policy",
+        "C": "The API will reject legitimate requests",
+        "D": "It only affects requests from mobile applications"
+      },
+      "correct_answer": "B",
+      "explanation": "Reflecting arbitrary origins while allowing credentials tells the browser it is safe to expose authenticated responses to any site the victim visits. Dismissing it because CORS is a browser feature is the common reasoning and inverts the point — the browser is enforcing exactly what your header told it to permit.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-10",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Mass assignment testing",
+      "question": "How would you test an API for mass assignment vulnerabilities?",
+      "options": {
+        "A": "Send requests with no body and check for errors",
+        "B": "Send extremely large payloads to test limits",
+        "C": "Send valid requests with extra fields the API did not document — such as isAdmin, accountBalance or verified — and check whether they are persisted",
+        "D": "Send the same request repeatedly to test rate limiting"
+      },
+      "correct_answer": "C",
+      "explanation": "Mass assignment appears when the server binds unexpected fields from the request body, so adding privileged-sounding properties and checking persistence is the direct test. Sending oversized payloads is a legitimate robustness test and probes resource limits rather than which fields the server will accept.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-11",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Path traversal",
+      "question": "A file download endpoint takes a filename parameter. What input would test for path traversal?",
+      "options": {
+        "A": "A very long filename",
+        "B": "Sequences such as ../../etc/passwd, along with encoded variants like %2e%2e%2f, to see whether the application escapes its intended directory",
+        "C": "A filename containing SQL keywords",
+        "D": "An empty filename"
+      },
+      "correct_answer": "B",
+      "explanation": "Traversal sequences and their encoded forms test whether the application resolves paths safely or lets input escape the intended directory, so encoded variants matter because naive filters only strip the literal form. SQL keywords are the right instinct about malicious input and target a different sink entirely, since no query is involved in reading a file.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-12",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Cryptographic choices",
+      "question": "A developer encrypts session tokens using a symmetric key hard-coded in the application source. What is the main problem?",
+      "options": {
+        "A": "Symmetric encryption is always insecure",
+        "B": "The key is available to anyone with the source, a decompiled binary or repository access, so the encryption provides no real protection and rotation is impractical",
+        "C": "Encryption makes tokens too long",
+        "D": "Tokens should never be encrypted"
+      },
+      "correct_answer": "B",
+      "explanation": "A key embedded in code is not secret, and because it is baked into every build, rotating it requires redeploying everywhere. Claiming symmetric encryption is inherently insecure is the closest wrong answer and is untrue — the algorithm is fine, the key management is what fails here.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-13",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "API authorisation testing",
+      "question": "What is the most efficient systematic way to test an API for broken function-level authorisation?",
+      "options": {
+        "A": "Run a vulnerability scanner against the base URL",
+        "B": "Check that every endpoint requires a valid token",
+        "C": "Review the API documentation for missing permissions",
+        "D": "Build a matrix of every endpoint against every role, then call each endpoint with each role's token and assert the expected allow or deny outcome"
+      },
+      "correct_answer": "D",
+      "explanation": "Authorisation defects are combinatorial, so an endpoint-by-role matrix is the only approach that systematically exposes the one endpoint that forgot its check. Verifying every endpoint requires a token is the usual first pass and only proves authentication, leaving the question of what each authenticated role may actually do untested.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-14",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Dependency confusion",
+      "question": "Your build installs an internal package name from a public registry, where an attacker has published a package with the same name and a higher version. What is this attack called?",
+      "options": {
+        "A": "Typosquatting",
+        "B": "Dependency confusion, where the resolver prefers the public package over your internal one",
+        "C": "Cross-site request forgery",
+        "D": "A supply chain denial of service"
+      },
+      "correct_answer": "B",
+      "explanation": "The resolver picks the higher version from the public registry, silently pulling attacker code into your build — mitigated by scoped names and registry pinning. Typosquatting is the closest relative and relies on a developer mistyping a name, whereas here the name is spelled exactly right.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-15",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Security regression testing",
+      "question": "A serious authorisation flaw is found and fixed. What should happen so it cannot silently return?",
+      "options": {
+        "A": "Record the fix in the release notes",
+        "B": "Add an automated test that attempts the exploit and asserts it is blocked, and run it in the regression suite",
+        "C": "Schedule another penetration test next year",
+        "D": "Add a code comment warning future developers"
+      },
+      "correct_answer": "B",
+      "explanation": "An executable test is the only mechanism that keeps checking, since refactors and merges routinely reintroduce authorisation gaps. Scheduling another penetration test is the closest verification-based answer and leaves a window of many months in which the regression could ship undetected.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-16",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Rate limiting design",
+      "question": "A login endpoint is rate limited by IP address only. What weakness remains?",
+      "options": {
+        "A": "Legitimate users behind a shared corporate IP may be blocked, while a distributed attacker rotating IPs is barely slowed — limits should also key on the account being targeted",
+        "B": "Rate limiting cannot be applied to login endpoints",
+        "C": "It prevents multi-factor authentication from working",
+        "D": "It only affects mobile users"
+      },
+      "correct_answer": "A",
+      "explanation": "IP-based limiting punishes shared networks while barely inconveniencing botnets, so effective protection also counts failures per account. Claiming rate limiting cannot apply to login endpoints is the closest absolute-sounding answer and is simply false, as login is the most common place it is used.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-17",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Secrets in version control",
+      "question": "A developer commits an AWS access key, notices, and removes it in the next commit. What must still be done?",
+      "options": {
+        "A": "Nothing, since the key is no longer in the current code",
+        "B": "Add the file to .gitignore",
+        "C": "Revoke and rotate the key immediately, because it remains in the repository history and may already have been scraped",
+        "D": "Force-push to overwrite the commit and consider it resolved"
+      },
+      "correct_answer": "C",
+      "explanation": "Git history preserves the key, public repositories are scanned continuously by automated tools, and it may already have been cloned — so rotation is the only reliable response. Force-pushing to rewrite history is the closest technical remediation and does not undo any copy already taken, which is why revocation must come first.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-18",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "XXE",
+      "question": "An endpoint parses uploaded XML. What vulnerability class should you test for specifically?",
+      "options": {
+        "A": "Cross-site scripting in the XML content",
+        "B": "XML External Entity processing, where a declared external entity causes the parser to read local files or make outbound requests",
+        "C": "SQL injection through XML tags",
+        "D": "Clickjacking of the upload form"
+      },
+      "correct_answer": "B",
+      "explanation": "XXE arises when the parser resolves external entities, allowing file disclosure and server-side request forgery, and the fix is to disable external entity and DTD processing. SQL injection through the content is a reasonable secondary concern and depends on how the parsed values are later used, whereas XXE is a property of the parsing itself.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-19",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Threat modelling in practice",
+      "question": "When reviewing a new feature's design, which question most reliably surfaces security issues early?",
+      "options": {
+        "A": "Which framework will be used to build it?",
+        "B": "How many users will it serve?",
+        "C": "Where does untrusted data enter, what trust boundaries does it cross, and what would an attacker gain by abusing each one?",
+        "D": "How long will it take to build?"
+      },
+      "correct_answer": "C",
+      "explanation": "Tracing untrusted input across trust boundaries is what reveals missing authorisation, injection sinks and over-privileged components while the design is still cheap to change. Framework choice is a genuine security-relevant decision and is far narrower, since a secure framework used across a badly drawn trust boundary still produces a vulnerable system.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-20",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Password policy",
+      "question": "Which password policy best reflects current guidance?",
+      "options": {
+        "A": "Require mandatory rotation every 30 days with complex character rules",
+        "B": "Encourage long passphrases, check candidates against known breached password lists, allow password managers, and avoid forced periodic rotation without cause",
+        "C": "Require exactly eight characters with at least one symbol",
+        "D": "Prohibit password managers so passwords are never stored"
+      },
+      "correct_answer": "B",
+      "explanation": "Modern guidance from NIST and NCSC favours length, breach screening and manager-friendly fields, because forced rotation drives predictable incremental passwords. Mandatory 30-day rotation with complexity rules is the traditional corporate policy and measurably worsens password quality while increasing helpdesk load.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-21",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Security in code review",
+      "question": "What should a reviewer look for that automated SAST tools most often miss?",
+      "options": {
+        "A": "Hard-coded credentials",
+        "B": "Use of deprecated cryptographic functions",
+        "C": "Business logic flaws — missing authorisation on a specific action, or a workflow that can be completed out of order",
+        "D": "Unsanitised string concatenation in queries"
+      },
+      "correct_answer": "C",
+      "explanation": "Static tools recognise dangerous patterns but have no model of your business rules, so 'this user should not be able to approve their own expense claim' is invisible to them. Hard-coded credentials are the closest alternative and are exactly the kind of pattern scanners detect reliably.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-22",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Insecure deserialisation",
+      "question": "An application deserialises objects from a user-supplied cookie. Why is this dangerous?",
+      "options": {
+        "A": "Deserialisation is slow and affects performance",
+        "B": "Cookies cannot store binary data",
+        "C": "The cookie may exceed the browser's size limit",
+        "D": "Deserialising untrusted data can instantiate arbitrary objects and trigger code execution during construction, before any validation runs"
+      },
+      "correct_answer": "D",
+      "explanation": "Native deserialisation can invoke constructors and lifecycle hooks on attacker-chosen types, so the payload executes before your code ever inspects it — the safe pattern is a simple data format with explicit parsing. Performance is a real characteristic of deserialisation and is entirely beside the point when the alternative outcome is remote code execution.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-23",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Security testing in CI",
+      "question": "Your pipeline fails the build on any dependency vulnerability of medium severity or above. Developers begin bypassing it routinely. What is the better design?",
+      "options": {
+        "A": "Remove the check entirely",
+        "B": "Increase the severity threshold to critical only",
+        "C": "Fail the build only on findings that are reachable and exploitable in your context, report the rest without blocking, and track them with owners and deadlines",
+        "D": "Require a security team approval for every bypass"
+      },
+      "correct_answer": "C",
+      "explanation": "A gate that blocks on unreachable findings trains people to bypass it, so blocking should be reserved for genuinely exploitable issues while the rest stay visible and tracked. Requiring security approval for every bypass is the control-based alternative and simply moves the bottleneck without reducing the noise causing it.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-24",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Multi-tenant isolation",
+      "question": "In a multi-tenant SaaS application, where should the tenant filter be enforced?",
+      "options": {
+        "A": "In the user interface, by only showing the current tenant's data",
+        "B": "In the client application, by filtering the response",
+        "C": "At the data access layer on the server, derived from the authenticated session — never from a tenant identifier supplied by the client",
+        "D": "In the API gateway, by inspecting the request path"
+      },
+      "correct_answer": "C",
+      "explanation": "Deriving the tenant from the verified session and enforcing it server-side at query time means no crafted request can reach another tenant's data. Filtering in the client is the most dangerous option, since any user can call the API directly and simply skip the filtering code entirely.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-25",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Security logging",
+      "question": "What should be logged to support detection and investigation of an account compromise?",
+      "options": {
+        "A": "Full request bodies for every request, including passwords, so nothing is missed",
+        "B": "Only errors, to keep log volume low",
+        "C": "Authentication successes and failures, privilege changes, password and MFA changes, and access to sensitive resources — with identifiers but without secrets",
+        "D": "Only the last successful login per user"
+      },
+      "correct_answer": "C",
+      "explanation": "Security-relevant events with enough context to reconstruct a timeline are what make detection and investigation possible, while secrets must never be written. Logging full request bodies including passwords is the maximal-coverage instinct and turns your log store into the most attractive target in the estate.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-26",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Testing authentication flows",
+      "question": "Which authentication test is most often skipped and most valuable?",
+      "options": {
+        "A": "Verifying the login form rejects an empty password",
+        "B": "Verifying that authorisation is re-checked on every request rather than only at login, including after a role change or account disablement mid-session",
+        "C": "Verifying the login page loads over HTTPS",
+        "D": "Verifying the password field masks input"
+      },
+      "correct_answer": "B",
+      "explanation": "Sessions issued before a permission change often retain the old privileges, so a disabled or demoted user can continue acting until their token expires. Checking that the login page uses HTTPS is a necessary basic control and is trivially verified, which is precisely why it is rarely the gap.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-27",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Subdomain takeover",
+      "question": "A DNS record for an old subdomain still points at a cloud service where the resource has been deleted. What is the risk?",
+      "options": {
+        "A": "The subdomain will simply show an error page",
+        "B": "An attacker can claim that resource name on the cloud provider and serve content from your trusted subdomain, enabling convincing phishing and cookie theft",
+        "C": "Search engine rankings will decline",
+        "D": "The main domain will stop resolving"
+      },
+      "correct_answer": "B",
+      "explanation": "Dangling DNS lets someone else register the released resource and inherit your domain's trust, including cookies scoped to the parent domain. Expecting a harmless error page is the intuitive assumption and holds only until an attacker claims the name, which automated tools search for continuously.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-28",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Penetration test scope",
+      "question": "You are scoping a penetration test. Which decision most affects the value of the results?",
+      "options": {
+        "A": "Whether the tester is given credentialed access and knowledge of the application's roles and business logic, rather than only unauthenticated black box access",
+        "B": "The tester's preferred toolset",
+        "C": "The length of the final report",
+        "D": "Whether the test runs during or outside business hours"
+      },
+      "correct_answer": "A",
+      "explanation": "Most severe findings in modern applications are authorisation and business logic flaws behind the login, which an unauthenticated tester will never reach. Test timing is a genuine operational consideration and has no bearing on how deep into the application the tester can get.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-29",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Client-side storage",
+      "question": "A single-page application stores its authentication token in localStorage. What is the trade-off compared with an HttpOnly cookie?",
+      "options": {
+        "A": "localStorage is encrypted, so it is safer",
+        "B": "There is no difference in security",
+        "C": "localStorage is readable by any JavaScript on the page, so an XSS flaw yields the token — while an HttpOnly cookie resists that but needs CSRF protection",
+        "D": "Cookies cannot be used by single-page applications"
+      },
+      "correct_answer": "C",
+      "explanation": "The choice trades XSS exposure against CSRF exposure, and knowing which risk you have accepted determines which mitigations are mandatory. Believing localStorage is encrypted is a widespread misconception — it is plain text, readable by any script running in the page.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-int-30",
+      "skillset": "security",
+      "difficulty": "intermediate",
+      "sub_topic": "Prioritising findings",
+      "question": "A scan returns 300 findings. How should they be prioritised for a development team with limited capacity?",
+      "options": {
+        "A": "By CVSS score, highest first",
+        "B": "By exploitability in your actual deployment, sensitivity of the data at risk and whether the affected path is internet-reachable — validated manually before assignment",
+        "C": "By the order the scanner reported them",
+        "D": "By how quickly each can be fixed"
+      },
+      "correct_answer": "B",
+      "explanation": "Real risk depends on reachability and impact in your environment, so a critical CVSS on an unreachable internal component may matter less than a medium on a public endpoint handling personal data. Sorting purely by CVSS is the standard approach and ignores context entirely, which is how teams spend weeks fixing findings nobody could exploit.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-06",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Zero trust architecture",
+      "question": "An organisation adopts zero trust. What changes most in how you test internal services?",
+      "options": {
+        "A": "Internal services no longer need testing, since the network perimeter is stronger",
+        "B": "Every service must authenticate and authorise every request regardless of network origin, so tests must prove that a request from inside the network is treated with the same suspicion as one from outside",
+        "C": "Only the firewall configuration needs verifying",
+        "D": "Authentication moves entirely to the network layer"
+      },
+      "correct_answer": "B",
+      "explanation": "Zero trust removes implicit trust from network position, so the testable claim is that an internal caller without valid credentials is rejected exactly like an external one. Assuming a stronger perimeter reduces the need for internal testing is the traditional model zero trust exists to replace, and it is precisely how lateral movement succeeds after an initial breach.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-07",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Token lifetime design",
+      "question": "A system issues JWTs valid for 24 hours with no revocation mechanism. What is the consequence and the standard remedy?",
+      "options": {
+        "A": "None, since the token is signed and cannot be forged",
+        "B": "Tokens expire too quickly for good user experience; lengthen them",
+        "C": "A compromised or revoked user's token stays valid until expiry — mitigated with short-lived access tokens plus refresh tokens, and a revocation list or token version claim checked server-side",
+        "D": "The signature must be verified more frequently"
+      },
+      "correct_answer": "C",
+      "explanation": "Stateless tokens cannot be withdrawn, so disabling an account has no effect until the token expires — hence short lifetimes with a refresh mechanism and a server-side revocation check. Believing signing alone makes it safe is the frequent misunderstanding: signature validity proves the token was issued by you, not that it should still be honoured.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-08",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Timing attacks",
+      "question": "A login endpoint responds in 20 ms for unknown usernames and 200 ms for known ones. What does this enable?",
+      "options": {
+        "A": "Username enumeration through timing analysis, even though the response text is identical",
+        "B": "A denial of service attack",
+        "C": "Session hijacking",
+        "D": "Nothing exploitable, since the difference is small"
+      },
+      "correct_answer": "A",
+      "explanation": "The timing difference leaks the same information the generic message was designed to hide, because password hashing only runs when the account exists — the remedy is a constant-time path that hashes regardless. Dismissing it because the difference is small is the intuitive judgement and underestimates that automated measurement across many samples makes a 180 ms gap trivially detectable.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-09",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Race conditions in security",
+      "question": "A gift card can be redeemed once. An attacker sends 50 simultaneous redemption requests and several succeed. What is the correct fix?",
+      "options": {
+        "A": "Add client-side protection to disable the button after the first click",
+        "B": "Add rate limiting to slow the requests",
+        "C": "Log the duplicate redemptions for later reconciliation",
+        "D": "Make the check-and-redeem operation atomic — a database transaction with appropriate locking or a conditional update that can only succeed once"
+      },
+      "correct_answer": "D",
+      "explanation": "Check-then-act without atomicity lets multiple requests pass validation before any commits, so correctness must be enforced at the database with a single conditional operation. Rate limiting is the closest server-side mitigation and only narrows the window, since two concurrent requests are enough to exploit it.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-10",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Cloud IAM",
+      "question": "A compute instance is granted a cloud role with wildcard permissions on all storage buckets 'to avoid access errors during development'. What is the risk in production?",
+      "options": {
+        "A": "Higher cloud costs",
+        "B": "Any compromise of that instance — including through SSRF or a vulnerable dependency — yields read and write access to every bucket in the account",
+        "C": "Slower storage performance",
+        "D": "The role will expire unexpectedly"
+      },
+      "correct_answer": "B",
+      "explanation": "Over-broad instance roles turn a single application vulnerability into an account-wide data breach, which is why scoped, resource-specific policies matter. Increased cost is a real consequence of misconfiguration in other contexts and has no bearing on the permission breadth of a role.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-11",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Container security",
+      "question": "Which container configuration finding should be treated as most serious?",
+      "options": {
+        "A": "The image is larger than necessary",
+        "B": "The container runs as root with the host Docker socket mounted, allowing straightforward escape to full host control",
+        "C": "The image lacks a health check",
+        "D": "The container exposes more ports than it uses"
+      },
+      "correct_answer": "B",
+      "explanation": "Mounting the Docker socket grants control of the container runtime, so a compromised process can start privileged containers and take the host — effectively removing the isolation boundary. Unnecessary exposed ports are a genuine finding and expand the attack surface without conferring the immediate host takeover this configuration allows.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-12",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "SBOM and provenance",
+      "question": "Why is a software bill of materials increasingly required for released software?",
+      "options": {
+        "A": "It documents the development team's structure",
+        "B": "It replaces the need for dependency scanning",
+        "C": "It records every component and version in the build, so when a new vulnerability is disclosed you can determine within minutes whether and where you are affected",
+        "D": "It proves the software has no vulnerabilities"
+      },
+      "correct_answer": "C",
+      "explanation": "The value of an SBOM appears at disclosure time, when the question is which of your releases contain the affected component and at what version. Believing it proves the absence of vulnerabilities is the overstatement — an SBOM is an inventory, and its usefulness depends entirely on being matched against advisories.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-13",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Cache poisoning",
+      "question": "A CDN caches responses keyed only on the URL, while the application varies its response based on an unkeyed header. What attack does this enable?",
+      "options": {
+        "A": "Web cache poisoning — an attacker crafts a request whose harmful response is cached and then served to other users",
+        "B": "A cache stampede",
+        "C": "Cross-site request forgery",
+        "D": "A timing attack on the cache"
+      },
+      "correct_answer": "A",
+      "explanation": "When a header influences the response but is excluded from the cache key, one attacker request can poison a cached entry served to everyone — the fix is to include the header in the key or stop varying on it. A cache stampede is the closest cache-related failure and is a load problem caused by simultaneous misses, with no attacker involvement.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-14",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Cryptographic agility",
+      "question": "Why should a system be designed so its cryptographic algorithms can be replaced?",
+      "options": {
+        "A": "Because different countries mandate different algorithms",
+        "B": "Because algorithms weaken over time as attacks improve and computing power grows, and post-quantum migration will require changing asymmetric algorithms across the estate",
+        "C": "Because encryption slows the system down",
+        "D": "Because customers prefer to choose their own algorithms"
+      },
+      "correct_answer": "B",
+      "explanation": "Cryptographic primitives have finite useful lives, and systems that hard-wire an algorithm and key size become extremely expensive to migrate when it is deprecated. Regional mandates are a genuine consideration for some products and affect far fewer systems than the general and unavoidable need to retire weakening algorithms.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-15",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Detection and response testing",
+      "question": "Beyond preventing attacks, what should a mature security testing programme verify?",
+      "options": {
+        "A": "That the security team has enough staff",
+        "B": "That the firewall rules are documented",
+        "C": "That attacks are detected — running known techniques and confirming alerts fire, reach the right people and lead to a timely response",
+        "D": "That all vulnerabilities have been fixed"
+      },
+      "correct_answer": "C",
+      "explanation": "Prevention always eventually fails, so the practical question is how quickly you notice and respond, which is testable by executing known techniques and measuring detection. Aiming to fix all vulnerabilities is the aspiration many programmes state and is unachievable, which is exactly why detection capability must be measured independently.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-16",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "GraphQL security",
+      "question": "Which security concern is distinctive to a GraphQL API compared with REST?",
+      "options": {
+        "A": "TLS configuration",
+        "B": "Password storage",
+        "C": "SQL injection",
+        "D": "Field-level authorisation across arbitrary client-composed queries, plus introspection exposing the whole schema and nested queries enabling resource exhaustion"
+      },
+      "correct_answer": "D",
+      "explanation": "Because clients compose their own queries, authorisation must be enforced per field and per resolver rather than per endpoint, and depth or cost limits are needed to prevent expensive traversals. TLS and password storage are genuine concerns and are identical in both styles, which is what makes them the wrong answer to a question about what differs.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-17",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Insider threat",
+      "question": "Which control most directly reduces the risk of a privileged insider extracting large volumes of customer data?",
+      "options": {
+        "A": "Requiring an annual security awareness course",
+        "B": "Just-in-time elevated access with approval, comprehensive audit logging the user cannot alter, and alerting on unusual bulk access patterns",
+        "C": "Requiring staff to sign a confidentiality agreement",
+        "D": "Blocking access to personal email from work machines"
+      },
+      "correct_answer": "B",
+      "explanation": "Removing standing privilege, making access auditable beyond the user's reach and alerting on anomalous volume address both the capability and the detection of insider misuse. A confidentiality agreement is a real and necessary control and is purely deterrent, offering no technical prevention or detection at all.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-18",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Security requirements",
+      "question": "How should security requirements be expressed so they are testable?",
+      "options": {
+        "A": "As a statement that the system must be secure",
+        "B": "As a list of tools that must be run",
+        "C": "As specific verifiable properties — for example, all authenticated endpoints enforce object-level authorisation, and passwords are stored with an approved slow hash — mapped to a standard such as the OWASP ASVS",
+        "D": "As a requirement to pass a penetration test"
+      },
+      "correct_answer": "C",
+      "explanation": "Verifiable property statements can each be tested and evidenced, and mapping them to ASVS gives a recognised, complete checklist rather than an ad hoc one. Requiring the system to pass a penetration test is the common contractual formulation and defines success by an activity rather than by any specific property of the system.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-19",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Privacy by design",
+      "question": "A new analytics feature will collect detailed user behaviour. What is the strongest privacy-by-design contribution during review?",
+      "options": {
+        "A": "Adding a cookie banner",
+        "B": "Encrypting the collected data at rest",
+        "C": "Updating the privacy policy to mention the collection",
+        "D": "Challenging whether each field is necessary, minimising and pseudonymising what is kept, setting a retention period, and confirming the lawful basis before any code is written"
+      },
+      "correct_answer": "D",
+      "explanation": "Data minimisation and defined retention reduce the harm of any future breach and are the substance of privacy by design, whereas notice and encryption govern data you have already decided to collect. Adding a cookie banner is the most visible compliance action and addresses consent for tracking rather than whether the collection was justified at all.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-20",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Fuzzing",
+      "question": "When is fuzzing the most effective technique to apply?",
+      "options": {
+        "A": "Against parsers and protocol handlers processing untrusted binary or structured input, where malformed data can trigger memory or state corruption",
+        "B": "Against a login form to guess passwords",
+        "C": "Against a static marketing website",
+        "D": "Against a database to test query performance"
+      },
+      "correct_answer": "A",
+      "explanation": "Fuzzers excel where complex input is parsed, generating malformed variants far faster than a human and finding crashes that indicate exploitable memory or state handling flaws. Using it against a login form to guess passwords is the closest misuse and describes brute forcing, which is a credential attack rather than input robustness testing.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-21",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Webhook security",
+      "question": "Your application receives webhooks from a payment provider. What must be verified?",
+      "options": {
+        "A": "That the webhook arrives within one second",
+        "B": "The cryptographic signature over the payload using the shared secret, plus replay protection through timestamp and event id, since the endpoint is publicly reachable and anyone can post to it",
+        "C": "That the source IP address belongs to the provider, which is sufficient on its own",
+        "D": "That the payload is valid JSON"
+      },
+      "correct_answer": "B",
+      "explanation": "A webhook endpoint is an unauthenticated public entry point, so signature verification proves origin and integrity while timestamp and event id checks prevent replay of a captured legitimate message. IP allowlisting is the closest alternative and is fragile on its own, since provider IP ranges change and the check offers no protection against replay.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-22",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Security debt management",
+      "question": "An organisation has 4,000 open security findings accumulated over years. What is the most effective strategy?",
+      "options": {
+        "A": "Mandate that all findings be closed within one quarter",
+        "B": "Close all findings older than a year as stale",
+        "C": "Re-triage against current exploitability and asset criticality, fix the genuinely reachable high-impact issues, systematically eliminate whole classes through platform changes, and accept and document the residual",
+        "D": "Hire contractors to fix findings in the order reported"
+      },
+      "correct_answer": "C",
+      "explanation": "Eliminating classes of finding through framework and platform changes removes far more risk per unit of effort than working a backlog item by item, and documented acceptance keeps the remainder honest. Mandating closure within a quarter is the decisive-sounding directive and produces mass reclassification rather than genuine remediation.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-23",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Mobile application security",
+      "question": "A mobile application stores an API key in its compiled binary. How should this be assessed?",
+      "options": {
+        "A": "Acceptable, since the binary is compiled and not human readable",
+        "B": "Acceptable if the key is obfuscated",
+        "C": "Acceptable if the application uses certificate pinning",
+        "D": "Unacceptable — anything shipped to a device is recoverable, so the key must be treated as public and the architecture must not depend on its secrecy"
+      },
+      "correct_answer": "D",
+      "explanation": "Binaries are trivially decompiled and traffic inspected, so client-side secrets are not secrets and privileged operations must be brokered by a server. Obfuscation is the mitigation teams reach for and only raises the effort slightly, since extraction tooling is widely available and automated.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-24",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Incident response readiness",
+      "question": "What most reliably indicates an organisation is prepared for a security incident?",
+      "options": {
+        "A": "A documented incident response plan approved by management",
+        "B": "The plan has been rehearsed end to end — including detection, decision authority, communications and recovery — with the gaps found and fixed",
+        "C": "Cyber insurance cover",
+        "D": "A 24-hour security monitoring contract"
+      },
+      "correct_answer": "B",
+      "explanation": "Rehearsal is what reveals that the on-call list is stale, the decision authority is ambiguous or the backups have never been restored, none of which a document exposes. An approved plan is the prerequisite and is routinely mistaken for readiness, which is why organisations discover their gaps during the incident itself.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-25",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Server-side template injection",
+      "question": "A feature lets users supply an email template rendered by a server-side templating engine. What is the risk?",
+      "options": {
+        "A": "Cross-site scripting in the resulting email",
+        "B": "Server-side template injection — template syntax can access engine internals and often escalates to code execution on the server",
+        "C": "The email may render incorrectly in some clients",
+        "D": "Excessive email sending"
+      },
+      "correct_answer": "B",
+      "explanation": "Templating engines expose object access and method calls, so untrusted template source frequently escalates from information disclosure to remote code execution — user content must be data passed into a fixed template, never the template itself. Cross-site scripting in the email is a genuine secondary concern and is far less severe than compromise of the rendering server.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-26",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Bug bounty programmes",
+      "question": "What must be in place before launching a public bug bounty programme?",
+      "options": {
+        "A": "A large reward budget",
+        "B": "Agreement from the marketing team",
+        "C": "A mature internal capability — the obvious issues already fixed, a triage team, defined response times and remediation capacity — or the programme drowns in duplicate low-value reports",
+        "D": "A penetration test completed in the last month"
+      },
+      "correct_answer": "C",
+      "explanation": "A bounty programme is a demand generator for triage and remediation work, so launching without that capacity produces unpaid researchers, missed reports and reputational damage. Completing a recent penetration test is genuinely useful preparation and covers only a snapshot, whereas the sustained operational capability is what the programme actually requires.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-27",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Business logic testing",
+      "question": "Which flaw would an automated scanner almost certainly miss?",
+      "options": {
+        "A": "A reflected XSS parameter",
+        "B": "A missing security header",
+        "C": "An outdated library version",
+        "D": "A workflow permitting a user to apply a discount code after the order total is calculated but before payment, producing a negative charge"
+      },
+      "correct_answer": "D",
+      "explanation": "Scanners detect known patterns and have no understanding of what your business rules should be, so sequence and value abuse is invisible to them. A reflected XSS parameter is exactly the kind of pattern scanners find reliably, which is why it is the wrong answer here.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-28",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Third-party risk",
+      "question": "Your application loads a third-party analytics script directly from the vendor's CDN on every page, including checkout. What is the risk and mitigation?",
+      "options": {
+        "A": "No risk, since the vendor is reputable",
+        "B": "The script executes with full page privileges, so a compromise of the vendor lets an attacker read form fields — mitigate with subresource integrity, a strict Content Security Policy, and keeping such scripts off payment pages",
+        "C": "The only risk is slower page loading",
+        "D": "Mitigate by loading the script asynchronously"
+      },
+      "correct_answer": "B",
+      "explanation": "A third-party script has the same access to the DOM as your own code, which is precisely how card-skimming attacks such as Magecart operate. Loading it asynchronously is the closest technical-sounding mitigation and addresses page performance while leaving the script's privileges entirely unchanged.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-29",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Security architecture review",
+      "question": "During architecture review of a system handling health records, which question carries the most weight?",
+      "options": {
+        "A": "Which cloud provider will host it?",
+        "B": "Which programming language will be used?",
+        "C": "Where does the data flow, who and what can access it at each point, how is that access authorised and logged, and what is the blast radius if any single component is compromised?",
+        "D": "How many environments will be provisioned?"
+      },
+      "correct_answer": "C",
+      "explanation": "Tracing data flows, access and blast radius surfaces the structural decisions that determine severity if anything is breached, and those are expensive to change later. Cloud provider choice is a legitimate consideration and is largely orthogonal, since a well-designed system can be secure on any major provider and a poorly designed one on none.",
+      "status": "approved"
+    },
+    {
+      "id": "sec-exp-30",
+      "skillset": "security",
+      "difficulty": "expert",
+      "sub_topic": "Balancing security and usability",
+      "question": "A proposed control would require re-authentication every 10 minutes for all users. How should a security-minded QA lead respond?",
+      "options": {
+        "A": "Support it, since more authentication is always more secure",
+        "B": "Oppose all friction on principle",
+        "C": "Assess the actual risk it addresses against the behaviour it will provoke — users leaving sessions open, sharing credentials or abandoning the workflow — and propose a proportionate alternative such as step-up authentication for sensitive actions only",
+        "D": "Defer entirely to the security team's judgement"
+      },
+      "correct_answer": "C",
+      "explanation": "Controls that impose disproportionate friction get circumvented, so the security outcome often worsens; targeting the friction at genuinely sensitive actions preserves protection where it matters. Supporting it on the basis that more authentication is always safer is the intuitive security stance and ignores that human workarounds are part of the threat model.",
+      "status": "approved"
+    }
+  ]
+}

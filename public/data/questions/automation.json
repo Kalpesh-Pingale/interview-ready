@@ -1,0 +1,1448 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "skillset": "automation",
+  "note": "Approved questions are served to users. The batch generator appends new ones with status pending_review; run npm run pool:index after editing.",
+  "questions": [
+    {
+      "id": "auto-beg-01",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Automation candidate selection",
+      "question": "Your team is starting UI automation from zero. Which test is the best first candidate?",
+      "options": {
+        "A": "A stable, high-value login and checkout path run before every release",
+        "B": "A one-off test for a feature being redesigned next sprint",
+        "C": "A test that verifies subtle visual branding judgements",
+        "D": "A test that runs once a year during an audit"
+      },
+      "correct_answer": "A",
+      "explanation": "Automation pays back through repetition on stable, valuable paths — a login and checkout flow run every release is the textbook first target. The soon-to-be-redesigned feature is the classic trap: automating an unstable UI means rewriting the test almost immediately, so the effort is spent twice and returns nothing.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-02",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Waits and synchronisation",
+      "question": "A test intermittently fails because it clicks a button before the page finishes loading. What is the correct fix?",
+      "options": {
+        "A": "Add a fixed sleep of five seconds before the click",
+        "B": "Wait for a condition — the element being visible and enabled — before clicking",
+        "C": "Retry the whole test three times and pass if any run succeeds",
+        "D": "Move the test to run last in the suite"
+      },
+      "correct_answer": "B",
+      "explanation": "Conditional waits synchronise on the actual state the test depends on, so they are both faster on quick machines and reliable on slow ones. A fixed sleep is the tempting one-line fix, but it is simultaneously too slow every green run and still too short on a bad day — it hides the race rather than removing it.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-03",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Page Object Model",
+      "question": "What problem does the Page Object Model primarily solve?",
+      "options": {
+        "A": "It makes tests execute faster in the browser",
+        "B": "It removes the need for assertions in tests",
+        "C": "It confines locators and page interactions to one place, so a UI change touches one file instead of many tests",
+        "D": "It allows tests to run without a browser"
+      },
+      "correct_answer": "C",
+      "explanation": "The pattern is about maintenance: locators live in a page class, so when a selector changes you edit one object rather than fifty tests. 'Makes tests faster' is a common assumption — the pattern adds a small indirection layer and changes nothing about browser execution speed.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-04",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Locator strategy",
+      "question": "Which locator is generally the most robust choice for an automated UI test?",
+      "options": {
+        "A": "An absolute XPath such as /html/body/div[3]/div[2]/form/button[1]",
+        "B": "A dedicated test attribute such as data-testid=\"submit-order\"",
+        "C": "The element's auto-generated CSS class such as .css-1q7fk2m",
+        "D": "The element's position index on the page"
+      },
+      "correct_answer": "B",
+      "explanation": "A purpose-built test attribute is stable by contract: it exists for testing and survives restyling and DOM restructuring. Auto-generated CSS classes are the modern trap — they look like normal selectors, but CSS-in-JS tooling regenerates those hashes on almost every build.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-05",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Test independence",
+      "question": "Test B only passes when test A has run first and left a user logged in. What principle is being violated?",
+      "options": {
+        "A": "Tests should be independent and able to run in any order or alone",
+        "B": "Tests should always use the Page Object Model",
+        "C": "Tests should be written before the code",
+        "D": "Tests should avoid using real browsers"
+      },
+      "correct_answer": "A",
+      "explanation": "Independent tests can run alone, in parallel or in a random order, which is what makes failures diagnosable and suites shardable. Requiring the Page Object Model is a reasonable-sounding rule but a different concern entirely — a POM-based suite can still be riddled with order dependencies.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-01",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Playwright and modern tooling",
+      "question": "Playwright is often described as reducing flakiness compared with older Selenium suites. What mechanism is most responsible?",
+      "options": {
+        "A": "It runs tests in a headless browser by default",
+        "B": "Its actions auto-wait for elements to be attached, visible, stable and enabled before acting",
+        "C": "It automatically retries every failed assertion indefinitely",
+        "D": "It executes tests only on Chromium"
+      },
+      "correct_answer": "B",
+      "explanation": "Playwright's actionability checks mean click() will not fire until the element is genuinely ready, which removes the whole family of race conditions that explicit waits had to be written for by hand. 'Retries every assertion indefinitely' is the near-miss: web-first assertions do poll, but only up to a timeout, and blind infinite retry would mask real defects rather than prevent flakes.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-02",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Parallel execution",
+      "question": "A suite passes when run serially but fails unpredictably when run with eight parallel workers. What is the most likely cause?",
+      "options": {
+        "A": "The parallel runner has a bug",
+        "B": "Shared mutable state — tests using the same account, record or fixture data",
+        "C": "The machine has too much memory available",
+        "D": "Parallel execution always produces false failures"
+      },
+      "correct_answer": "B",
+      "explanation": "When tests share a user account, database row or global fixture, parallel workers interleave and corrupt one another's preconditions — the symptom appears only under concurrency. Blaming the runner is the usual first reflex, but a runner that works for thousands of other suites is far less likely to be at fault than data your team shares.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-03",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Flaky test management",
+      "question": "Your CI pipeline is configured to retry any failed test twice. Over six months the suite stays green while users report more escaped defects. What went wrong?",
+      "options": {
+        "A": "Two retries are too few; three would have caught them",
+        "B": "Blanket retries mask genuine intermittent product defects as well as test flakiness",
+        "C": "Retries slow the pipeline, so fewer tests ran",
+        "D": "Retries invalidate code coverage measurement"
+      },
+      "correct_answer": "B",
+      "explanation": "A retry cannot distinguish a flaky selector from a real race condition in the product, so real intermittent bugs get silently retried into a green build. Increasing the retry count is the intuitively appealing answer and makes the problem strictly worse — the correct response is to track flake rate, quarantine offenders and fix root causes.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-04",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Test pyramid",
+      "question": "A team has 900 UI tests, 40 integration tests and 60 unit tests. The suite takes four hours and is frequently red. What is the most effective structural change?",
+      "options": {
+        "A": "Buy more CI machines and shard the UI suite further",
+        "B": "Push logic and edge-case coverage down to unit and integration levels, keeping UI tests for a thin set of critical journeys",
+        "C": "Delete the failing UI tests",
+        "D": "Convert all UI tests to run headless"
+      },
+      "correct_answer": "B",
+      "explanation": "This is an inverted pyramid: slow, brittle, indirect tests are carrying coverage that faster and more precise tests should own, so rebalancing fixes both runtime and reliability. Sharding across more machines is the tempting infrastructure answer — it buys wall-clock time while leaving the brittleness and the poor failure diagnostics exactly where they were.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-05",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "CI integration",
+      "question": "Running the full two-hour E2E suite on every pull request is blocking the team. What is the most balanced approach?",
+      "options": {
+        "A": "Run a fast, targeted subset on each pull request and the full suite on merge and nightly",
+        "B": "Run the full suite on every pull request but ignore failures",
+        "C": "Stop running E2E tests in CI entirely",
+        "D": "Run E2E tests only immediately before each release"
+      },
+      "correct_answer": "A",
+      "explanation": "A tiered pipeline keeps pull-request feedback fast while still exercising everything on merge and overnight, so nothing loses coverage. Deferring E2E to release time is the plausible-sounding compromise, but it batches up failures until the most expensive moment to fix them.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-01",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Framework architecture",
+      "question": "You are designing an automation framework that four teams will extend. Which architectural decision most protects long-term maintainability?",
+      "options": {
+        "A": "Put every helper in one shared static utility class so nothing is duplicated",
+        "B": "Separate test intent, page or service interaction, and infrastructure into distinct layers with dependency injection at the boundaries",
+        "C": "Let each team copy the framework and modify their own fork",
+        "D": "Store all test data in global variables for easy access"
+      },
+      "correct_answer": "B",
+      "explanation": "Layer separation lets a test read as business intent while the interaction and infrastructure layers evolve independently, and injection at the boundaries keeps state per-test rather than global — which is also what makes parallel execution safe. A single shared static utility class is the seductive DRY answer: it centralises code but becomes a god-object whose shared mutable state breaks under concurrency and whose every change risks all four teams.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-02",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Debugging at scale",
+      "question": "A nightly suite of 4,000 tests reports 30 failures on a shared CI runner, none reproducible locally. What tooling investment pays back fastest?",
+      "options": {
+        "A": "Increase all timeouts across the suite",
+        "B": "Capture per-test traces, videos, network logs and DOM snapshots as CI artefacts on failure",
+        "C": "Rerun the failures on a developer laptop until one reproduces",
+        "D": "Reduce parallelism to one worker so runs are deterministic"
+      },
+      "correct_answer": "B",
+      "explanation": "Non-reproducible CI failures are an evidence problem: trace, video and network capture on failure let you diagnose the exact run that failed instead of trying to recreate it. Dropping to a single worker is the strongest distractor — it may well make runs deterministic, but it trades a multi-hour runtime increase for a diagnosis you still have to perform, and it hides the concurrency faults rather than exposing them.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-03",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Visual regression testing",
+      "question": "A visual regression suite produces dozens of false diffs every run. Which cause should you rule out first?",
+      "options": {
+        "A": "The baseline images are stored in version control",
+        "B": "Non-deterministic content — timestamps, animations, font loading, avatars — is inside the compared region",
+        "C": "The screenshots are captured in PNG rather than JPEG",
+        "D": "The tests run in headless mode"
+      },
+      "correct_answer": "B",
+      "explanation": "Anything that legitimately changes between runs — a rendered '2 minutes ago', a mid-flight animation, a font that loads a frame late — produces a pixel diff that means nothing, so masking or freezing those regions is the first fix. Headless mode is the close alternative and does matter for rendering consistency, but it produces systematic differences from headed runs rather than the run-to-run noise described here.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-04",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Contract testing",
+      "question": "A microservice estate has hundreds of slow, environment-dependent E2E tests. Which strategy most reduces that count without losing integration confidence?",
+      "options": {
+        "A": "Consumer-driven contract tests between service pairs, keeping E2E for a handful of critical journeys",
+        "B": "Mocking every downstream service inside the existing E2E tests",
+        "C": "Deleting E2E tests for services with high unit coverage",
+        "D": "Running E2E tests only in production"
+      },
+      "correct_answer": "A",
+      "explanation": "Contract tests verify each consumer–provider interface independently and fast, so integration risk is covered without booting the whole estate; a thin E2E layer then checks the journeys that cross everything. Mocking all downstreams inside E2E is the near-miss — it makes the tests fast and stable while removing exactly the real integration they existed to prove.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-05",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Test impact analysis",
+      "question": "You want each pull request to run only the tests its change could affect. What is the essential prerequisite for doing this safely?",
+      "options": {
+        "A": "All tests must be written in the same language as the application",
+        "B": "A reliable, maintained mapping from code units to the tests that exercise them, plus a fallback to the full suite when the mapping is stale or uncertain",
+        "C": "Every test must be tagged manually by its author",
+        "D": "The team must reach 100% code coverage first"
+      },
+      "correct_answer": "B",
+      "explanation": "Test impact analysis is only as trustworthy as its dependency map, so it needs automated mapping — typically from coverage data — plus a defined fallback whenever the map cannot be trusted, otherwise a missed edge silently skips the test that would have caught the bug. Manual tagging is the tempting low-tech version and drifts out of date within weeks, giving false confidence rather than safe selection.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-06",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Assertions",
+      "question": "An automated test navigates to the orders page, clicks through three screens and finishes without any assertion. What is wrong with it?",
+      "options": {
+        "A": "Nothing, as long as no exception is thrown the flow works",
+        "B": "It only proves the steps did not crash — it verifies no expected outcome, so it will pass even when the feature is broken",
+        "C": "It runs too quickly to be reliable",
+        "D": "It needs to be converted to a manual test"
+      },
+      "correct_answer": "B",
+      "explanation": "Without an assertion the test can only detect a hard failure such as a missing element, so wrong totals, wrong data and wrong state all pass silently. Treating 'no exception' as success is extremely common in early automation and produces a green suite that protects nothing.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-07",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Test naming",
+      "question": "Which automated test name is most useful when it appears in a failed CI report?",
+      "options": {
+        "A": "test1",
+        "B": "loginTest",
+        "C": "checkoutFailsWithExpiredCard_showsCardDeclinedMessage",
+        "D": "verifyApplication"
+      },
+      "correct_answer": "C",
+      "explanation": "A name stating the condition and the expected outcome tells you what broke without opening the code, which is exactly what you need when scanning a failed pipeline. 'loginTest' is the typical middle ground and names only the area, leaving you to read the test to discover which of its many behaviours failed.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-08",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Setup and teardown",
+      "question": "What is the purpose of a teardown step in an automated test?",
+      "options": {
+        "A": "To restore state — closing the browser, deleting created records — so the next test starts clean",
+        "B": "To take a final screenshot for the report",
+        "C": "To slow the suite down so the application can recover",
+        "D": "To record how long the test took"
+      },
+      "correct_answer": "A",
+      "explanation": "Teardown returns the environment to a known state, which is what keeps tests independent and order-insensitive. Taking a final screenshot is a useful thing to do at the end and is a reporting nicety, not the reason teardown exists.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-09",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Headless execution",
+      "question": "What does running a browser test in headless mode mean?",
+      "options": {
+        "A": "The test runs without assertions",
+        "B": "The test runs without a browser at all",
+        "C": "The browser runs without a visible window, which is faster and suits CI servers",
+        "D": "The test runs on a server with no operating system"
+      },
+      "correct_answer": "C",
+      "explanation": "Headless means the full browser engine runs without rendering to a screen, which is why it is the default on CI machines that have no display. Believing no browser is involved is the common misunderstanding and matters, because headless can still show rendering-related differences from headed runs.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-10",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Selector types",
+      "question": "When would an XPath selector be genuinely preferable to a CSS selector?",
+      "options": {
+        "A": "Always, because XPath is more powerful",
+        "B": "When you need to select an element by its visible text or traverse to a parent, which CSS cannot express",
+        "C": "Never, XPath does not work in modern browsers",
+        "D": "Only when testing mobile applications"
+      },
+      "correct_answer": "B",
+      "explanation": "XPath can match on text content and walk upwards through the tree, which CSS selectors cannot do, so it earns its place in those specific cases. Preferring XPath always is the position of many older suites and generally produces slower, more brittle selectors than a CSS or test-id equivalent.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-11",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Dropdowns",
+      "question": "A test must choose 'United Kingdom' from a native HTML select element. What is the most reliable approach?",
+      "options": {
+        "A": "Use the framework's select-option command, choosing by visible label or value",
+        "B": "Click the element and then click coordinates where the option should appear",
+        "C": "Type the country name and press Enter",
+        "D": "Set the element's innerHTML directly"
+      },
+      "correct_answer": "A",
+      "explanation": "Frameworks provide a dedicated command for native selects that sets the value and fires the correct change events. Clicking at coordinates is the approach people fall back to for custom widgets and is unreliable for a native select, since the browser renders its option list outside the page's own DOM.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-12",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Browser dialogs",
+      "question": "Clicking 'Delete' triggers a native browser confirm dialog, and the test hangs. What is missing?",
+      "options": {
+        "A": "A longer implicit wait",
+        "B": "A handler registered to accept or dismiss the dialog, since native dialogs block the page and cannot be clicked as normal elements",
+        "C": "A screenshot before the click",
+        "D": "Running the test in headed mode"
+      },
+      "correct_answer": "B",
+      "explanation": "Native alert, confirm and prompt dialogs are browser chrome rather than page DOM, so they need an explicit dialog handler and will block execution until answered. Increasing the wait is the standard first reaction to a hang and cannot help, because no amount of waiting dismisses the dialog.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-13",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "iframes",
+      "question": "A payment field sits inside an iframe and the test cannot find it, despite the selector being correct. What is the likely cause?",
+      "options": {
+        "A": "The field is disabled",
+        "B": "The selector needs to be an XPath",
+        "C": "The test is searching the main document and must switch into the iframe's context first",
+        "D": "iframes cannot be automated"
+      },
+      "correct_answer": "C",
+      "explanation": "An iframe is a separate document, so the driver must be pointed into that frame before its elements are reachable. Concluding that iframes cannot be automated is the frustrated response and is untrue — every major framework supports frame handling, it just has to be done explicitly.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-14",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "File uploads",
+      "question": "What is the most reliable way to automate uploading a file through a standard file input?",
+      "options": {
+        "A": "Set the file path directly on the input element using the framework's file-input command",
+        "B": "Click the button and control the operating system's file dialog",
+        "C": "Drag the file from the desktop using mouse coordinates",
+        "D": "Copy the file into the browser's download folder first"
+      },
+      "correct_answer": "A",
+      "explanation": "Setting the path on the input avoids the native file chooser entirely, which is what makes it stable across operating systems and CI machines. Driving the OS dialog is the intuitive imitation of what a user does and puts you outside the browser, where your automation framework has no control.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-15",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Failure artefacts",
+      "question": "Why should an automation framework capture a screenshot and the page HTML when a test fails?",
+      "options": {
+        "A": "To prove the test ran",
+        "B": "To satisfy audit requirements",
+        "C": "To measure how long the test took",
+        "D": "Because CI failures often cannot be reproduced locally, and the artefacts show the actual state at the moment of failure"
+      },
+      "correct_answer": "D",
+      "explanation": "The evidence captured at failure time is frequently the only way to diagnose a run you cannot recreate, especially on a shared CI machine. Proving the test ran is a side effect and is already covered by the report itself, which records execution regardless of artefacts.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-16",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Hard-coded data",
+      "question": "A test logs in with a hard-coded username that another test later deletes. What principle does this break?",
+      "options": {
+        "A": "Tests should create or claim their own data rather than depending on shared fixed records",
+        "B": "Tests should always use the same account for consistency",
+        "C": "Tests should be written in alphabetical order",
+        "D": "Tests should avoid logging in at all"
+      },
+      "correct_answer": "A",
+      "explanation": "Shared fixed data couples tests together invisibly, so one test's cleanup breaks another and the failure appears far from its cause. Standardising on one shared account is the tempting simplification and is precisely what creates the coupling, especially once tests run in parallel.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-17",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Environment configuration",
+      "question": "The application URL is written directly into forty test files, and the suite must now run against staging as well as local. What should have been done?",
+      "options": {
+        "A": "Duplicate the suite, one copy per environment",
+        "B": "Read the base URL from configuration or an environment variable, so one setting switches the whole suite",
+        "C": "Use find and replace before each run",
+        "D": "Add the staging URL as a second assertion"
+      },
+      "correct_answer": "B",
+      "explanation": "Externalising the base URL means the same tests run anywhere by changing one value, which is essential once CI runs against multiple environments. Duplicating the suite per environment is the fastest thing to do today and doubles the maintenance cost of every future change.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-18",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Version control",
+      "question": "Where should automated tests live?",
+      "options": {
+        "A": "In the version control repository alongside the application code, reviewed and versioned the same way",
+        "B": "On a shared network drive so everyone can edit them",
+        "C": "In the test management tool as attachments",
+        "D": "On the test lead's machine"
+      },
+      "correct_answer": "A",
+      "explanation": "Keeping tests in version control gives them history, review and branch-level alignment with the code they verify, so a change and its test travel together. A shared drive is the low-friction option and loses history, review and any way to tell which version of the tests matches which build.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-19",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Test selection",
+      "question": "You need to run only the checkout tests while debugging. What is the standard mechanism?",
+      "options": {
+        "A": "Comment out every other test",
+        "B": "Delete the other test files temporarily",
+        "C": "Use tags, groups or a name filter supported by the test runner",
+        "D": "Move the checkout tests into a new project"
+      },
+      "correct_answer": "C",
+      "explanation": "Runners provide tagging and filtering precisely so a subset can be executed without altering the code. Commenting out other tests is the quick manual approach and risks being committed by accident, silently disabling coverage for everyone.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-20",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Cookies and state",
+      "question": "A test fails because the application still shows a cookie consent banner from a previous run. What is the cleanest fix?",
+      "options": {
+        "A": "Start each test with a fresh browser context or cleared storage, so no state carries over",
+        "B": "Add a click on the banner at the start of every test",
+        "C": "Increase the wait before interacting with the page",
+        "D": "Run the tests in a different order"
+      },
+      "correct_answer": "A",
+      "explanation": "Isolated browser state means every test starts from the same known condition, which removes the whole class of leaked-state failures. Clicking the banner in every test is the pragmatic patch and treats one symptom, leaving every other piece of carried-over state still in play.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-21",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Navigation waits",
+      "question": "A test clicks a link then immediately asserts on the new page's heading, and intermittently fails. What is the correct fix?",
+      "options": {
+        "A": "Add a two-second sleep after the click",
+        "B": "Wait for the navigation to complete or for the heading element to be visible, then assert",
+        "C": "Assert on the URL instead of the heading",
+        "D": "Click the link twice"
+      },
+      "correct_answer": "B",
+      "explanation": "Waiting for the specific condition the assertion depends on synchronises the test with the page, so it is both faster and reliable. Asserting on the URL instead is the closest workaround and only moves the race, since the URL can update before the new page has rendered.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-22",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Element not interactable",
+      "question": "A test throws 'element not interactable' even though the element is present in the DOM. What does this usually mean?",
+      "options": {
+        "A": "The selector is wrong",
+        "B": "The browser version is out of date",
+        "C": "The element exists but is hidden, disabled, zero-sized or covered by another element such as an overlay",
+        "D": "The element belongs to a different iframe"
+      },
+      "correct_answer": "C",
+      "explanation": "Presence in the DOM is not the same as being actionable, and an overlay, modal or not-yet-enabled state is the usual reason. A wrong selector is the natural first suspicion and produces a different error entirely — element not found rather than not interactable.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-23",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Stale element reference",
+      "question": "A test stores a reference to a row, the table refreshes, and using the reference throws a stale element error. Why?",
+      "options": {
+        "A": "The reference points at a DOM node that has been removed and replaced, so it no longer exists",
+        "B": "The element was deleted from the database",
+        "C": "The browser ran out of memory",
+        "D": "The test used the wrong locator syntax"
+      },
+      "correct_answer": "A",
+      "explanation": "Storing an element captures a specific node, and any re-render replaces that node, invalidating the handle — the fix is to re-locate after the refresh. Assuming a database deletion is the plausible application-level guess and confuses the browser's DOM with the underlying data, which may be entirely unchanged.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-24",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Cross-browser execution",
+      "question": "Your suite runs on Chromium in CI. What is the pragmatic approach to other browsers?",
+      "options": {
+        "A": "Run the entire suite on every browser on every commit",
+        "B": "Never test other browsers, since engines are standardised now",
+        "C": "Run the full suite on the primary browser per commit, and a smaller critical-path set on other browsers less frequently",
+        "D": "Choose one browser at random for each run"
+      },
+      "correct_answer": "C",
+      "explanation": "Most defects are not browser-specific, so full coverage on one browser plus targeted coverage elsewhere buys nearly all the protection at a fraction of the runtime. Choosing a random browser per run is the superficially clever option and makes failures non-reproducible, since a run's result depends on which browser it happened to pick.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-25",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Test reports",
+      "question": "What makes an automation report actually useful to a team?",
+      "options": {
+        "A": "It shows the total number of tests",
+        "B": "It is generated in PDF format",
+        "C": "It uses colourful charts",
+        "D": "It makes failures immediately understandable — which test, what was expected, what happened, with the failure artefacts linked"
+      },
+      "correct_answer": "D",
+      "explanation": "A report earns its keep when someone can triage a red build from it without opening an IDE, which needs the expectation, the actual result and the evidence. A total test count is the headline most reports lead with and tells you nothing about whether to be worried.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-26",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Hook ordering",
+      "question": "Code that must run once before all tests in a file is placed in a before-each hook instead of a before-all hook. What is the consequence?",
+      "options": {
+        "A": "The tests will not run at all",
+        "B": "It runs before every test rather than once, wasting time and possibly resetting shared setup unexpectedly",
+        "C": "It runs after the tests instead",
+        "D": "There is no difference between the two hooks"
+      },
+      "correct_answer": "B",
+      "explanation": "Before-each repeats for every test, so expensive one-time setup is paid repeatedly and any state it establishes is rebuilt mid-suite. Assuming the two hooks are equivalent is a frequent beginner error and hides a real cost that only becomes visible as the file grows.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-27",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Test scope",
+      "question": "A single automated test logs in, creates a product, edits it, adds it to a basket, checks out and verifies the invoice. What is the main drawback?",
+      "options": {
+        "A": "It runs slower than several smaller tests",
+        "B": "It cannot be automated reliably",
+        "C": "When it fails, the failure could be in any of six features, and one broken step blocks verification of all the rest",
+        "D": "It uses too much memory"
+      },
+      "correct_answer": "C",
+      "explanation": "A long chained test gives poor diagnosis and poor coverage, because everything after the first failure never executes. Being slower than several smaller tests is the intuitive objection and is usually false — the same steps take similar time either way; the real cost is what a failure tells you.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-28",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Debugging a failure",
+      "question": "A test fails in CI but passes on your machine. What is the most productive first step?",
+      "options": {
+        "A": "Re-run the CI job until it passes",
+        "B": "Add a retry to the test",
+        "C": "Mark the test as skipped and move on",
+        "D": "Look at the CI artefacts — screenshot, trace, logs — to see what the application actually showed at failure time"
+      },
+      "correct_answer": "D",
+      "explanation": "The artefacts describe the run that actually failed, whereas your local machine differs in timing, data and configuration in ways you cannot enumerate. Re-running until green is the fastest route to an unblocked pipeline and discards the evidence, guaranteeing the same failure returns later.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-29",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Automation scope",
+      "question": "Which task is a poor fit for automation and better left to a human?",
+      "options": {
+        "A": "Verifying a calculated total across many input combinations",
+        "B": "Judging whether a redesigned page feels confusing to a first-time user",
+        "C": "Checking that a required field rejects empty input",
+        "D": "Confirming an API returns 201 on creation"
+      },
+      "correct_answer": "B",
+      "explanation": "Automation checks facts that can be stated precisely, whereas a subjective judgement about confusion has no expressible expected result. The calculated total across many combinations is exactly the opposite case and is the strongest candidate for automation, since repetition and precision are where machines win.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-beg-30",
+      "skillset": "automation",
+      "difficulty": "beginner",
+      "sub_topic": "Maintaining tests",
+      "question": "A product change intentionally renames a button from 'Submit' to 'Place order', and forty tests fail. What is the correct response?",
+      "options": {
+        "A": "Update the tests to match the new intended behaviour, and consider why forty tests depended on that one label",
+        "B": "Revert the product change",
+        "C": "Add a hidden element with the old label so the tests keep passing",
+        "D": "Mark all forty tests as skipped"
+      },
+      "correct_answer": "A",
+      "explanation": "The tests correctly detected a real change, so updating them is the expected cost — and forty failures from one label is a useful signal that the suite lacks a shared abstraction. Adding a hidden element to satisfy the tests is the worst option, because it changes the product to serve the tests and leaves dead markup behind.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-06",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Fixtures",
+      "question": "Twelve tests each need a logged-in user with an empty basket. What is the cleanest way to provide that?",
+      "options": {
+        "A": "Copy the login and clear-basket steps into each test",
+        "B": "Run a login test first and rely on the session persisting",
+        "C": "Define a fixture that provisions the state and is requested by the tests that need it, with each test getting its own instance",
+        "D": "Log in once in a before-all hook shared by every test file"
+      },
+      "correct_answer": "C",
+      "explanation": "A fixture expresses the precondition once and hands each test its own isolated instance, which keeps tests independent and parallel-safe. Logging in once in a shared before-all hook is the efficient-looking alternative and reintroduces shared mutable state, so one test's actions leak into another's preconditions.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-07",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "API-driven setup",
+      "question": "A UI test needs an order in 'Shipped' state, which takes nine UI steps to create. What is the better approach?",
+      "options": {
+        "A": "Create the order through the API or database, then use the UI only for the behaviour under test",
+        "B": "Perform all nine UI steps, since that is what a user would do",
+        "C": "Skip the test as too complex to automate",
+        "D": "Create the order manually before each test run"
+      },
+      "correct_answer": "A",
+      "explanation": "Setting up state through a faster, more stable interface keeps the test focused on the one behaviour it is verifying and removes nine unrelated failure points. Driving all nine steps through the UI feels more realistic and means an unrelated defect anywhere in that chain fails a test about shipping status.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-08",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Data-driven testing",
+      "question": "You must verify a tax calculation across thirty input combinations. What is the best structure?",
+      "options": {
+        "A": "Thirty separate copies of the same test with different values",
+        "B": "One test containing thirty assertions in sequence",
+        "C": "One parameterised test driven by a dataset, so each case reports as its own result",
+        "D": "One test that picks a random combination each run"
+      },
+      "correct_answer": "C",
+      "explanation": "Parameterisation keeps a single implementation while reporting each case individually, so a failure names the exact input that broke. A single test with thirty sequential assertions is the compact alternative and stops at the first failure, hiding how many of the remaining cases are also wrong.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-09",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Soft assertions",
+      "question": "When is a soft assertion — one that records a failure but lets the test continue — the right choice?",
+      "options": {
+        "A": "Always, since more information is better",
+        "B": "When checking several independent properties of one page, so a single wrong label does not hide the other four problems",
+        "C": "When the test is flaky",
+        "D": "When the test runs in CI rather than locally"
+      },
+      "correct_answer": "B",
+      "explanation": "Soft assertions suit independent checks on the same state, where continuing yields a complete picture in one run. Using them everywhere is the tempting generalisation and is wrong when a later step depends on an earlier assertion holding, since the test then continues in an invalid state and produces confusing cascading errors.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-10",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Network interception",
+      "question": "You need to verify how the UI behaves when the pricing API returns a 500 error, which never happens in the test environment. What is the most practical technique?",
+      "options": {
+        "A": "Ask the backend team to break the service temporarily",
+        "B": "Intercept the network request in the browser and stub the failing response for that test",
+        "C": "Disconnect the network during the test",
+        "D": "Skip the case as untestable"
+      },
+      "correct_answer": "B",
+      "explanation": "Request interception lets one test deterministically produce any response code, latency or payload without touching the real service. Disconnecting the network is the closest crude alternative and fails everything at once, so you cannot isolate the behaviour for one specific endpoint.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-11",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Authentication state reuse",
+      "question": "Logging in through the UI adds eight seconds to each of 300 tests. What is the standard optimisation?",
+      "options": {
+        "A": "Reduce the number of tests",
+        "B": "Increase the parallel worker count until it no longer matters",
+        "C": "Authenticate once, save the storage state, and load it per test so each starts already signed in without repeating the UI flow",
+        "D": "Disable authentication in the test environment"
+      },
+      "correct_answer": "C",
+      "explanation": "Saving and reusing storage state removes forty minutes of repeated login while each test still gets its own isolated context. Disabling authentication in the test environment is the blunt alternative and makes the environment diverge from production, so authorisation defects stop being detectable.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-12",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Containerised runs",
+      "question": "Tests pass locally on macOS and fail on the Linux CI agent with font and layout differences. What addresses the root cause?",
+      "options": {
+        "A": "Run the tests in the same container image locally and in CI, so the browser, fonts and OS are identical everywhere",
+        "B": "Increase the assertion tolerance",
+        "C": "Only run the tests locally",
+        "D": "Ask every developer to buy a Linux machine"
+      },
+      "correct_answer": "A",
+      "explanation": "A shared container image removes environmental variation as a variable, which is what makes local and CI results comparable. Loosening assertion tolerance is the quick patch and hides genuine rendering regressions along with the environmental noise.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-13",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Test isolation with data",
+      "question": "Parallel tests each create a customer named 'Test User' and intermittently pick up one another's records. What is the fix?",
+      "options": {
+        "A": "Run the tests serially",
+        "B": "Give each test unique data — a generated identifier per run — so no two tests can ever select the same record",
+        "C": "Add a wait before each database query",
+        "D": "Delete all customers before each test"
+      },
+      "correct_answer": "B",
+      "explanation": "Unique per-test data removes the collision entirely and preserves parallelism, which is the whole point of running concurrently. Deleting all customers before each test is the thorough-sounding alternative and is catastrophic under parallel execution, since one test's cleanup destroys another test's data mid-run.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-14",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Component testing",
+      "question": "What advantage does component testing offer over full end-to-end testing of the same UI behaviour?",
+      "options": {
+        "A": "It removes the need for any end-to-end tests",
+        "B": "It tests the production build exactly as deployed",
+        "C": "It renders one component in isolation with controlled inputs, so it runs far faster and a failure points at that component",
+        "D": "It requires no assertions"
+      },
+      "correct_answer": "C",
+      "explanation": "Isolating a component makes edge cases trivial to set up and gives precise failure attribution, which is why component tests carry much of the UI logic coverage. Believing it removes the need for end-to-end tests is the over-claim, since only an end-to-end test proves the assembled application actually works together.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-15",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Accessibility in automation",
+      "question": "You add an automated accessibility scan to your UI tests. What must you communicate about the result?",
+      "options": {
+        "A": "That a clean scan means the product is accessible",
+        "B": "That automated rules detect only a portion of accessibility issues, so manual keyboard and screen reader testing is still required",
+        "C": "That accessibility scanning replaces manual testing",
+        "D": "That the scan only works in headless mode"
+      },
+      "correct_answer": "B",
+      "explanation": "Automated rules catch a minority of real barriers — missing labels, contrast, structural issues — while judgement-based problems like focus order and meaningful alternative text need a human. Presenting a clean scan as accessible is the most common overstatement and produces confident compliance claims a real screen reader user will disprove immediately.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-16",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Third-party widgets",
+      "question": "A test must complete a payment through an embedded third-party card widget whose DOM changes without notice. What is the most sustainable approach?",
+      "options": {
+        "A": "Write detailed selectors against the widget's internal DOM",
+        "B": "Skip payment entirely in all tests",
+        "C": "Use the provider's sandbox and test-mode helpers where offered, keep only a minimal real-widget path, and stub the provider for tests about your own logic",
+        "D": "Take a screenshot and verify it visually"
+      },
+      "correct_answer": "C",
+      "explanation": "You do not control the widget's markup, so depend on the contract the provider supports and stub it whenever the test is really about your own behaviour. Writing selectors against the widget's internals is the direct approach and guarantees breakage on a vendor deployment you will never be told about.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-17",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Dynamic content",
+      "question": "A dashboard shows relative timestamps such as '2 minutes ago', and assertions on them fail unpredictably. What is the best fix?",
+      "options": {
+        "A": "Assert only that the element is present, not its text",
+        "B": "Control the clock in the test, or assert against a computed expected value rather than a fixed string",
+        "C": "Add a wait until the text stops changing",
+        "D": "Remove relative timestamps from the product"
+      },
+      "correct_answer": "B",
+      "explanation": "Making time an input the test controls, or deriving the expectation the same way the product does, turns a moving target into a deterministic assertion. Asserting only on presence is the usual compromise and throws away the verification entirely, so a completely wrong timestamp would pass.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-18",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Sharding",
+      "question": "Your 40-minute suite must fit a 10-minute pipeline budget. Which approach is most appropriate?",
+      "options": {
+        "A": "Shard the suite across parallel CI machines, provided the tests are genuinely independent",
+        "B": "Delete a quarter of the tests",
+        "C": "Increase the timeout so the pipeline waits longer",
+        "D": "Run the suite only on the release branch"
+      },
+      "correct_answer": "A",
+      "explanation": "Sharding divides wall-clock time across machines without reducing coverage, and independence is the precondition that makes it safe. Running only on the release branch is the closest scheduling alternative and delays feedback to the most expensive moment, when several changes are already merged together.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-19",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Test code review",
+      "question": "What should a reviewer look for in a pull request that adds automated tests?",
+      "options": {
+        "A": "That the tests pass in CI",
+        "B": "That the test file is shorter than the code it tests",
+        "C": "That the assertions verify the intended behaviour, the test would fail if the behaviour broke, and it is independent and free of arbitrary waits",
+        "D": "That the tests use the same variable names as the application"
+      },
+      "correct_answer": "C",
+      "explanation": "A test that cannot fail is worse than no test, so the reviewer's key question is whether breaking the behaviour would turn it red. Confirming the tests pass in CI is necessary and is nowhere near sufficient, since an assertion-free test passes reliably forever.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-20",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Measuring automation value",
+      "question": "Which measure best indicates whether your automation suite is worth its maintenance cost?",
+      "options": {
+        "A": "The number of automated test cases",
+        "B": "The percentage of manual test cases automated",
+        "C": "The suite's total execution time",
+        "D": "How often it catches real defects before release, weighed against its flake rate and the effort spent maintaining it"
+      },
+      "correct_answer": "D",
+      "explanation": "Value is defects genuinely prevented set against the cost of keeping the suite green, which is the only framing that survives scrutiny from outside QA. Test case count is the metric most often reported and rises happily while a suite becomes slower, flakier and less useful.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-21",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Mobile web automation",
+      "question": "What differs when automating a mobile web experience compared with desktop?",
+      "options": {
+        "A": "Nothing, the same tests work unchanged",
+        "B": "Viewport-driven layout changes, touch rather than hover interactions, virtual keyboard behaviour and different tap target sizes",
+        "C": "Assertions must be written differently",
+        "D": "Only the browser name changes"
+      },
+      "correct_answer": "B",
+      "explanation": "Mobile changes the interaction model and the layout, so hover-dependent flows and small tap targets fail in ways desktop never reveals. Assuming the same tests work unchanged is the common starting assumption and misses that hover has no touch equivalent, which silently breaks menus and tooltips.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-22",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Shared library versioning",
+      "question": "Four teams share your automation utilities library. How should breaking changes be released?",
+      "options": {
+        "A": "Push directly to a shared branch so everyone gets the change immediately",
+        "B": "Version the library semantically, publish the breaking change as a new major version, and let teams upgrade on their own schedule",
+        "C": "Ask each team to fork the library",
+        "D": "Avoid ever changing the library"
+      },
+      "correct_answer": "B",
+      "explanation": "Semantic versioning lets consumers choose when to absorb a breaking change instead of having their pipelines broken without warning. Forking is the pressure-release valve teams reach for and permanently fragments the shared code, so every future fix must be applied four times.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-23",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Retry configuration",
+      "question": "Your framework supports per-test retries. What is the responsible way to use them?",
+      "options": {
+        "A": "Enable three retries globally so the pipeline is rarely red",
+        "B": "Never use retries under any circumstance",
+        "C": "Retry only on the first run in CI, record which tests needed a retry as flake signal, and act on repeat offenders",
+        "D": "Retry only tests that have failed before"
+      },
+      "correct_answer": "C",
+      "explanation": "A single retry with visibility keeps the pipeline usable while turning flakiness into data you can act on, rather than hiding it. Enabling three global retries is the path of least resistance and silently converts real intermittent product defects into green builds.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-24",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Automated checks versus testing",
+      "question": "A manager proposes replacing all exploratory testing with automated checks, since automation is repeatable. What is the strongest counter-argument?",
+      "options": {
+        "A": "Automated checks are too expensive to build",
+        "B": "Automation is not repeatable in practice",
+        "C": "Exploratory testing is faster to perform",
+        "D": "Automated checks only verify expectations someone already thought of; exploratory testing is how you discover the problems nobody anticipated"
+      },
+      "correct_answer": "D",
+      "explanation": "Automation confirms known expectations extremely well and by definition cannot find a risk nobody has imagined, which is exactly what exploratory testing exists to surface. Arguing that automation is too expensive is the weaker line and invites a budget discussion rather than addressing the actual capability gap.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-25",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Assertion granularity",
+      "question": "A test asserts that a rendered invoice HTML string exactly matches a stored 900-character snapshot. What is the practical problem?",
+      "options": {
+        "A": "It fails on any incidental change — whitespace, class names, unrelated fields — producing noise rather than signal",
+        "B": "Snapshots cannot be stored in version control",
+        "C": "String comparison is too slow",
+        "D": "It cannot detect real defects at all"
+      },
+      "correct_answer": "A",
+      "explanation": "A coarse snapshot couples the test to everything on the page, so cosmetic changes cause failures and reviewers start approving snapshot updates without reading them. Saying it cannot detect real defects overstates the case — it can, but the signal is buried under so much noise that people stop trusting it.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-26",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Pipeline feedback",
+      "question": "Developers routinely merge without waiting for the 35-minute UI suite. What is the most effective change?",
+      "options": {
+        "A": "Make the pipeline mandatory and block merges for 35 minutes",
+        "B": "Email developers when the suite fails",
+        "C": "Split into a fast critical-path suite that blocks the merge and a fuller suite that runs after merge and on a schedule",
+        "D": "Remove the UI suite altogether"
+      },
+      "correct_answer": "C",
+      "explanation": "Tiering matches feedback speed to the decision being made, so the blocking gate is short enough that people actually wait for it. Simply blocking merges for 35 minutes is the enforcement answer and pushes the team to batch changes or find workarounds, which increases risk rather than reducing it.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-27",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Locator abstraction",
+      "question": "A rebrand changes class names across the application and 200 tests fail. What would have limited the damage?",
+      "options": {
+        "A": "Using stable test-specific attributes and confining selectors to a page object or locator layer, so one change updates one place",
+        "B": "Writing longer XPath expressions",
+        "C": "Running the tests less frequently",
+        "D": "Asserting on screenshots instead of elements"
+      },
+      "correct_answer": "A",
+      "explanation": "Test-specific attributes survive restyling, and confining selectors to one layer means a change touches a handful of files rather than two hundred. Asserting on screenshots instead is the alternative that sounds like it avoids selectors and makes a rebrand worse, since every single baseline image would need regenerating.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-28",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Async workflow testing",
+      "question": "Submitting a form triggers a background job, and the confirmation email appears in a test mailbox some seconds later. How should the test verify it?",
+      "options": {
+        "A": "Sleep for ten seconds then check the mailbox once",
+        "B": "Poll the mailbox until the expected email arrives or a bounded timeout expires, then assert on its content",
+        "C": "Assert immediately after submitting",
+        "D": "Verify the email manually after the run"
+      },
+      "correct_answer": "B",
+      "explanation": "Bounded polling returns as soon as the email arrives and fails with a clear message if it never does, which handles genuine variability in job processing time. A fixed ten-second sleep is the simplest approach and is simultaneously too slow on a good day and too short on a loaded CI agent.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-29",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Test credentials",
+      "question": "Test account passwords are currently committed in the repository. What is the correct handling?",
+      "options": {
+        "A": "Store them in environment variables or a secret manager, inject them at runtime, and rotate the exposed ones",
+        "B": "Base64 encode them in the repository",
+        "C": "Move them to a comment at the top of the file",
+        "D": "Keep them, since they are only test accounts"
+      },
+      "correct_answer": "A",
+      "explanation": "Secrets belong outside version control, and anything already committed must be treated as compromised and rotated, since history preserves it. Base64 encoding is the change people make to feel safer and is trivially reversible, providing obfuscation rather than any protection.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-int-30",
+      "skillset": "automation",
+      "difficulty": "intermediate",
+      "sub_topic": "Coverage gaps",
+      "question": "A production defect occurs in a flow your automation suite covers. What is the most useful follow-up?",
+      "options": {
+        "A": "Add more tests to that flow",
+        "B": "Increase the retry count on those tests",
+        "C": "Determine why the existing test passed — wrong assertion, unrealistic data, stubbed dependency — and fix the weakness rather than adding volume",
+        "D": "Move those tests to run first"
+      },
+      "correct_answer": "C",
+      "explanation": "A passing test over a broken flow means the test was checking the wrong thing, and adding more tests of the same design reproduces the same blind spot. Adding tests is the reflexive response and increases runtime while leaving the actual flaw in the approach untouched.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-06",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Selector governance",
+      "question": "Across six repositories, teams use inconsistent selector strategies and UI changes break tests unpredictably. What is the most durable organisational fix?",
+      "options": {
+        "A": "Publish a document recommending better selectors",
+        "B": "Agree a test-attribute contract with the front-end teams, enforce it with a lint rule in the component library, and treat those attributes as a supported API",
+        "C": "Ban XPath across all repositories",
+        "D": "Have one team review every test change"
+      },
+      "correct_answer": "B",
+      "explanation": "Making test attributes a lint-enforced part of the component contract shifts the guarantee to where the markup is produced, so stability is built in rather than negotiated afterwards. A recommendation document is the usual first attempt and decays immediately, because nothing prevents the next component from shipping without the attribute.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-07",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Test data factories",
+      "question": "Test setup code is duplicated and inconsistent across a large suite. Which pattern addresses this best?",
+      "options": {
+        "A": "A shared JSON file of fixed sample records",
+        "B": "A single utility class with static setup methods",
+        "C": "Data factories or builders that produce valid entities with sensible defaults and allow overriding only the fields a test cares about",
+        "D": "Copying setup from the nearest similar test"
+      },
+      "correct_answer": "C",
+      "explanation": "Builders express only what matters to a test while keeping the rest valid, so a schema change is absorbed in one place and each test reads as its own intent. A shared file of fixed records is the simpler option and recreates the shared-mutable-data problem, since parallel tests then compete for the same entities.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-08",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Quarantine workflow",
+      "question": "What does a well-run flaky test quarantine process look like?",
+      "options": {
+        "A": "Flaky tests are deleted as soon as they are identified",
+        "B": "Flaky tests are marked as skipped indefinitely",
+        "C": "Flaky tests are detected automatically, moved to a non-blocking lane with an owner and a deadline, and either fixed or deleted once the deadline passes",
+        "D": "Flaky tests are retried more times until they stop failing"
+      },
+      "correct_answer": "C",
+      "explanation": "Quarantine only works when it is time-boxed and owned, otherwise it becomes a permanent graveyard that quietly erodes coverage. Marking tests as skipped indefinitely is what happens in practice without that discipline, and nobody can later tell whether the missing coverage matters.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-09",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Suite performance",
+      "question": "Your suite's runtime has doubled over a year with only a 20% increase in test count. Where should you look first?",
+      "options": {
+        "A": "Buy faster CI machines",
+        "B": "Delete the oldest tests",
+        "C": "Rewrite the suite in a faster language",
+        "D": "Per-test duration trends — usually growing setup cost, accumulated waits, heavier data or UI flows replacing faster setup paths"
+      },
+      "correct_answer": "D",
+      "explanation": "Disproportionate growth means individual tests got slower, and per-test duration history identifies which ones and when. Buying faster machines is the immediate lever and treats the symptom, so the underlying growth continues and consumes the new capacity within months.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-10",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Self-healing locators",
+      "question": "A vendor tool offers self-healing locators that automatically find an element when the original selector breaks. What is the key risk?",
+      "options": {
+        "A": "It slows test execution",
+        "B": "It may silently bind to a different element, so a genuine UI regression is repaired away and the test passes when it should fail",
+        "C": "It only works with XPath",
+        "D": "It requires the tests to be rewritten"
+      },
+      "correct_answer": "B",
+      "explanation": "Self-healing optimises for green builds, and a removed or altered element is exactly the regression a test exists to catch, so healing it hides a real defect. Slower execution is a genuine minor cost and is trivial next to a suite that quietly stops detecting UI changes.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-11",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "AI-generated tests",
+      "question": "An AI tool generates 200 UI tests from your application in an afternoon. What is the essential governance step before merging them?",
+      "options": {
+        "A": "Confirm they all pass",
+        "B": "Reformat them to match the team's style guide",
+        "C": "Verify each meaningfully asserts intended behaviour and fails when that behaviour is broken — for example via mutation checks — and delete those that merely walk the UI",
+        "D": "Run them on multiple browsers"
+      },
+      "correct_answer": "C",
+      "explanation": "Generated tests frequently navigate correctly while asserting something trivially true, so the decisive check is whether breaking the behaviour turns them red. Confirming they all pass is the obvious gate and is precisely the wrong signal, since an assertion-free test passes perfectly and forever.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-12",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Ephemeral environments",
+      "question": "How do on-demand ephemeral environments change automation strategy?",
+      "options": {
+        "A": "They remove the need for test data management",
+        "B": "Each pull request can get an isolated deployment with seeded data, so tests may safely mutate state and run fully in parallel without cross-team interference",
+        "C": "They make end-to-end tests unnecessary",
+        "D": "They only benefit performance testing"
+      },
+      "correct_answer": "B",
+      "explanation": "Isolation per branch removes environment contention and the shared-state failures that force teams to write read-only, low-value tests. Assuming they remove test data management is the over-claim: seeding an environment quickly and repeatably makes data management more important, not less.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-13",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Framework migration",
+      "question": "You must migrate 1,500 Selenium tests to Playwright. What is the soundest approach?",
+      "options": {
+        "A": "Freeze development and rewrite everything in one project",
+        "B": "Run both frameworks side by side, migrate highest-value tests first, and delete each Selenium test only once its replacement is proven — accepting a period of dual maintenance",
+        "C": "Use an automated converter and merge the output unreviewed",
+        "D": "Delete the Selenium suite and rewrite from scratch"
+      },
+      "correct_answer": "B",
+      "explanation": "Incremental migration with a proven replacement before deletion keeps coverage continuous, which matters because the old suite is your only safety net during the change. A big-bang freeze-and-rewrite is the cleanest-sounding plan and reliably overruns, leaving the organisation with two half-suites and no reliable signal.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-14",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Automation health metrics",
+      "question": "Which set of metrics best describes the health of a large automation suite?",
+      "options": {
+        "A": "Total test count and pass percentage",
+        "B": "Lines of test code and number of page objects",
+        "C": "Flake rate per test, mean time to diagnose a failure, defect detection rate and suite duration trend",
+        "D": "Number of tests added per sprint"
+      },
+      "correct_answer": "C",
+      "explanation": "These measure whether the suite is trustworthy, diagnosable and actually catching defects, which is what determines whether people act on a red build. Test count with pass percentage is the pairing most dashboards show and can look excellent while the suite is slow, flaky and finding nothing.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-15",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Synthetic monitoring",
+      "question": "How does running your critical-path automated journeys against production as synthetic monitors differ from running them in CI?",
+      "options": {
+        "A": "It replaces the need for pre-release testing",
+        "B": "It detects real-world failures — expired certificates, third-party outages, bad configuration, CDN issues — that no test environment reproduces, but must avoid creating real side effects",
+        "C": "It is the same thing on a different schedule",
+        "D": "It only works for read-only pages"
+      },
+      "correct_answer": "B",
+      "explanation": "Production exercises real infrastructure, real integrations and real configuration, which is where a distinct class of failures lives, so synthetics need dedicated accounts and data that will not pollute real records. Treating it as the same tests on a different schedule misses that side effects which are harmless in CI become real orders and real emails in production.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-16",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Determinism control",
+      "question": "Which application behaviours should a mature framework let tests control deterministically?",
+      "options": {
+        "A": "Only the database contents",
+        "B": "Only the browser window size",
+        "C": "Nothing; tests should observe the application exactly as users experience it",
+        "D": "Time, randomness, feature flags, network responses and locale — since each is a hidden input that otherwise makes results vary run to run"
+      },
+      "correct_answer": "D",
+      "explanation": "Every uncontrolled input is a source of flakiness, so making them injectable turns environmental variation into a test parameter. Insisting tests observe the application exactly as users do is a principled position and produces a suite that cannot reliably verify anything time-dependent or randomised.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-17",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Browser upgrades",
+      "question": "Browser versions in CI auto-update and a minor release breaks 30 tests overnight. What is the right practice?",
+      "options": {
+        "A": "Pin the browser version, upgrade deliberately on a schedule, and validate the new version in a parallel run before promoting it",
+        "B": "Always run the latest version so tests match real users",
+        "C": "Stop upgrading browsers entirely",
+        "D": "Retry the failing tests until they pass"
+      },
+      "correct_answer": "A",
+      "explanation": "Pinning makes browser upgrades a reviewed change rather than an unannounced event, and a parallel validation run separates genuine product regressions from tooling breakage. Always running the latest is the closest defensible alternative and makes your pipeline's stability depend on a vendor's release schedule you do not control.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-18",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Service virtualisation",
+      "question": "When is service virtualisation preferable to simple mocking for a large automated suite?",
+      "options": {
+        "A": "Whenever any dependency is unavailable",
+        "B": "When you need a stateful, realistic simulation of a dependency across many tests — including latency, error modes and sequenced responses — rather than a per-test canned reply",
+        "C": "Only for databases",
+        "D": "When the team wants faster test execution"
+      },
+      "correct_answer": "B",
+      "explanation": "Virtualisation shines where the dependency has behaviour and state worth reproducing consistently, such as a payment provider that responds differently across a transaction lifecycle. Reaching for it whenever a dependency is unavailable is the broad rule and is often overkill, since a simple in-test stub is cheaper and clearer for a single response.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-19",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Failure triage automation",
+      "question": "A nightly suite produces 60 failures each morning and triage consumes hours. What reduces that cost most?",
+      "options": {
+        "A": "Automatically clustering failures by shared error signature and stack trace, so 60 failures collapse into a handful of distinct causes",
+        "B": "Assigning failures to testers alphabetically",
+        "C": "Running the suite twice and only investigating consistent failures",
+        "D": "Reducing the suite to 20 tests"
+      },
+      "correct_answer": "A",
+      "explanation": "Most mass failures share a small number of root causes, so clustering by signature turns an intimidating list into a short one and reveals the common factor. Running twice and investigating only consistent failures is the pragmatic filter and doubles runtime while discarding intermittent failures, which are often the real product defects.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-20",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Test ownership at scale",
+      "question": "In a large organisation, who should own and maintain end-to-end tests for a feature?",
+      "options": {
+        "A": "A central automation team, so standards stay consistent",
+        "B": "The team that builds and deploys the feature, with a platform team providing the framework, tooling and standards",
+        "C": "Whoever wrote the test originally, indefinitely",
+        "D": "Nobody; tests should be considered disposable"
+      },
+      "correct_answer": "B",
+      "explanation": "Ownership sitting with the delivering team means a change and its tests move together, while a platform team keeps the shared foundations consistent. A central team owning all tests is the traditional model and creates a queue plus a separation where the people breaking a test are not the people fixing it.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-21",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Long-running workflows",
+      "question": "A business process spans three days with scheduled batch jobs between steps. How should it be automated?",
+      "options": {
+        "A": "Run a three-day test",
+        "B": "Test only the first step and assume the rest works",
+        "C": "Decompose it — test each stage independently with controlled entry state, provide a way to trigger or fast-forward scheduled jobs, and keep one slower end-to-end verification",
+        "D": "Test it manually only"
+      },
+      "correct_answer": "C",
+      "explanation": "Decomposition with controllable time and job triggers makes each stage verifiable in seconds, while one slower full-path test proves the stages genuinely connect. A literal three-day test is the direct interpretation and is unusable as feedback, since a failure at the end costs three days to reproduce.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-22",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Coverage attribution",
+      "question": "Leadership asks what percentage of the product your automation covers. What is the most honest and useful answer?",
+      "options": {
+        "A": "Quote the code coverage figure from unit tests",
+        "B": "Quote the proportion of manual test cases that have been automated",
+        "C": "Explain there is no single meaningful percentage, and instead report coverage of prioritised critical journeys and known risks, with the gaps named explicitly",
+        "D": "Quote the number of automated tests"
+      },
+      "correct_answer": "C",
+      "explanation": "Percentages imply a denominator nobody can define, whereas naming which critical journeys and risks are covered gives leadership something they can act on. Quoting the automated share of manual test cases is the most commonly offered figure and measures progress against an arbitrary legacy list rather than against actual risk.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-23",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Parallel-safe design",
+      "question": "Which framework design choice most reliably prevents failures that appear only under parallel execution?",
+      "options": {
+        "A": "Reducing the number of parallel workers",
+        "B": "Adding synchronisation around shared helpers",
+        "C": "Increasing timeouts across the suite",
+        "D": "No shared mutable state — per-test data, per-test browser context, per-test configuration, with nothing global written during a run"
+      },
+      "correct_answer": "D",
+      "explanation": "Concurrency failures come from shared writable state, so eliminating it removes the class of defect rather than mitigating it. Adding synchronisation around shared helpers is the technically correct-sounding fix and serialises the very work you parallelised, giving up the runtime benefit while keeping the coupling.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-24",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Risk of over-automation",
+      "question": "A team automates every manual test case, reaching 2,000 automated tests. Two years later most failures are maintenance noise. What went wrong?",
+      "options": {
+        "A": "They automated based on what already existed rather than on risk and value, so effort went into low-value checks whose maintenance now exceeds their benefit",
+        "B": "They used the wrong framework",
+        "C": "They should have automated even more",
+        "D": "They did not run the tests often enough"
+      },
+      "correct_answer": "A",
+      "explanation": "Automating the existing manual list treats the legacy backlog as the specification for value, which is unrelated to where risk actually sits. Concluding they used the wrong framework is the tooling explanation and misses that no framework rescues a suite whose contents were never selected for value.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-25",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Observability of test infrastructure",
+      "question": "Why should the automation platform itself emit telemetry?",
+      "options": {
+        "A": "To satisfy audit requirements",
+        "B": "To justify the automation team's budget",
+        "C": "To track per-test duration, flake rate, failure signatures and infrastructure errors over time, so degradation is visible before it becomes a crisis",
+        "D": "To replace the need for test reports"
+      },
+      "correct_answer": "C",
+      "explanation": "Trends reveal slow decay — a test drifting flakier, setup creeping slower — long before anyone notices a broken pipeline. Replacing test reports is the closest distractor: reports answer what happened in this run, while telemetry answers what is happening to the suite across hundreds of runs.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-26",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Contract boundaries",
+      "question": "Your microservice estate has 400 end-to-end tests, and most failures are caused by unrelated services being unavailable. What structural change helps most?",
+      "options": {
+        "A": "Increase retries on end-to-end tests",
+        "B": "Move interface verification to contract tests per service pair, keep a small end-to-end set for genuinely cross-service journeys, and stub unrelated dependencies",
+        "C": "Deploy all services together so they are always compatible",
+        "D": "Run end-to-end tests only in production"
+      },
+      "correct_answer": "B",
+      "explanation": "Most of those 400 tests are verifying interfaces that contract tests can cover far more cheaply and without needing the whole estate running. Deploying everything together is the closest alternative and abandons independent deployability, which is usually the reason for adopting microservices in the first place.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-27",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Visual testing strategy",
+      "question": "How should visual regression testing be scoped in a large application to stay useful?",
+      "options": {
+        "A": "Capture full-page screenshots of every page on every commit",
+        "B": "Only run it before major releases",
+        "C": "Target a component library and a small set of critical layouts, mask non-deterministic regions, and review diffs as a required approval step",
+        "D": "Compare screenshots across different browsers to find differences"
+      },
+      "correct_answer": "C",
+      "explanation": "Component-level baselines with masked dynamic regions keep diffs meaningful and reviewable, which is what stops teams rubber-stamping updates. Full-page captures on every commit is the maximal-coverage approach and generates so many false diffs that approval becomes reflexive, which destroys the signal entirely.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-28",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Deployment gating",
+      "question": "What is the right relationship between the automated suite and a production deployment?",
+      "options": {
+        "A": "Deployment blocks on the full suite, and any failure requires manual sign-off to override",
+        "B": "Deployment blocks on a fast, trusted, low-flake subset; broader suites run post-deploy against a canary with automated rollback on defined signals",
+        "C": "Deployment never waits for tests",
+        "D": "Deployment waits for the suite to pass three consecutive times"
+      },
+      "correct_answer": "B",
+      "explanation": "Gating on a small trustworthy subset keeps deployment frequent while canary plus rollback covers what a pre-deploy suite cannot see. Blocking on the full suite with manual override is the traditional arrangement and, once flake makes overrides routine, the gate becomes a formality everyone waves through.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-29",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Cost of automation infrastructure",
+      "question": "Your CI bill has tripled, driven by browser test minutes. Which optimisation preserves the most value?",
+      "options": {
+        "A": "Run the suite weekly instead of per commit",
+        "B": "Reduce parallelism to use fewer machines",
+        "C": "Move the suite to developer machines",
+        "D": "Move logic-level coverage down to component and API tests, run the browser suite on a targeted subset per commit, and reserve the full run for merge and nightly"
+      },
+      "correct_answer": "D",
+      "explanation": "Rebalancing towards cheaper levels cuts cost while improving diagnosis, since lower-level tests are both faster and more precise. Reducing parallelism is the direct cost lever and simply trades money for wall-clock time, delaying feedback without removing any of the underlying work.",
+      "status": "approved"
+    },
+    {
+      "id": "auto-exp-30",
+      "skillset": "automation",
+      "difficulty": "expert",
+      "sub_topic": "Trust in automation",
+      "question": "Developers have stopped believing red builds and routinely re-run until green. What is the most effective way to rebuild trust?",
+      "options": {
+        "A": "Make overriding a red build require manager approval",
+        "B": "Measure and publish flake rate, aggressively quarantine or fix unreliable tests until failures are almost always real, then reinstate the suite as a hard gate",
+        "C": "Add more tests so coverage improves",
+        "D": "Send a daily email listing failing tests"
+      },
+      "correct_answer": "B",
+      "explanation": "Trust returns only when a red build reliably means something is broken, so reducing flake has to come before reinstating enforcement. Requiring manager approval to override is the control-based response and adds friction to a signal people already distrust, which breeds resentment rather than confidence.",
+      "status": "approved"
+    }
+  ]
+}

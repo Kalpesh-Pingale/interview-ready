@@ -1,0 +1,171 @@
+<div class="mb-4">
+  <h1 class="h3 mb-1">Scenario practice</h1>
+  <p class="text-body-secondary mb-0">
+    Real situations from QA work, where there is rarely one right answer. A QA lead persona
+    assesses your reasoning, prioritisation and awareness of trade-offs.
+  </p>
+</div>
+
+@if (contentError(); as message) {
+  <div class="alert alert-danger" role="alert">{{ message }}</div>
+}
+
+<c-row class="g-3">
+  <c-col [lg]="4">
+    <c-card>
+      <c-card-header class="fw-semibold">Scenarios</c-card-header>
+      <c-card-body class="p-2">
+        @if (scenarios(); as list) {
+          <div class="list-group list-group-flush">
+            @for (scenario of list; track scenario.id) {
+              <button
+                type="button"
+                class="list-group-item list-group-item-action"
+                [class.active]="selected()?.id === scenario.id"
+                (click)="select(scenario)"
+              >
+                <div class="fw-semibold small">{{ scenario.title }}</div>
+                <div
+                  class="small"
+                  [class.text-body-secondary]="selected()?.id !== scenario.id"
+                >
+                  {{ skillsetLabel(scenario.skillset) }}
+                </div>
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="d-flex align-items-center gap-2 text-body-secondary p-3">
+            <c-spinner size="sm" />
+            Loading scenarios…
+          </div>
+        }
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col [lg]="8">
+    @if (selected(); as scenario) {
+      <c-card class="mb-3">
+        <c-card-header class="d-flex flex-wrap align-items-center gap-2">
+          <span class="fw-semibold">{{ scenario.title }}</span>
+          <c-badge color="light" class="text-body-secondary border fw-normal">
+            {{ skillsetLabel(scenario.skillset) }}
+          </c-badge>
+        </c-card-header>
+        <c-card-body>
+          <p class="readable fs-6">{{ scenario.scenario }}</p>
+
+          <label class="form-label small text-body-secondary" for="response">
+            How would you handle it?
+          </label>
+          <textarea
+            cFormControl
+            id="response"
+            rows="10"
+            class="form-control"
+            placeholder="Explain your reasoning and the order you would do things in. Saying what you would ask, and why, counts for a lot."
+            [value]="response()"
+            (input)="response.set($any($event.target).value)"
+          ></textarea>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+            <span
+              class="small"
+              [class.text-body-secondary]="responseLength() >= minLength"
+              [class.text-warning-emphasis]="responseLength() < minLength"
+            >
+              {{ responseLength() }} characters
+              @if (responseLength() < minLength) {
+                — write at least {{ minLength }} for a useful evaluation
+              }
+            </span>
+            <div class="ms-auto d-flex gap-2">
+              <button cButton color="secondary" variant="outline" (click)="reset()">Clear</button>
+              <button cButton color="primary" [disabled]="!canSubmit()" (click)="submit()">
+                @if (evaluating()) {
+                  <c-spinner size="sm" class="me-2" />
+                  Evaluating…
+                } @else {
+                  Assess my reasoning
+                }
+              </button>
+            </div>
+          </div>
+        </c-card-body>
+      </c-card>
+    }
+
+    @if (error(); as message) {
+      <div class="alert alert-warning" role="alert">{{ message }}</div>
+    }
+
+    @if (evaluating()) {
+      <c-card>
+        <c-card-body class="text-center py-5 text-body-secondary">
+          <c-spinner class="mb-3" />
+          <div>A QA lead is reading your reasoning…</div>
+        </c-card-body>
+      </c-card>
+    } @else if (evaluation(); as result) {
+      <c-card>
+        <c-card-header class="fw-semibold">Assessment</c-card-header>
+        <c-card-body>
+          <div class="d-flex align-items-baseline gap-2 mb-2">
+            <span class="score-figure" [class]="'text-' + scoreColor()">
+              {{ result.reasoning_score }}
+            </span>
+            <span class="text-body-secondary">/ 10 for reasoning</span>
+          </div>
+          <c-progress class="mb-4" [height]="8">
+            <c-progress-bar [value]="result.reasoning_score * 10" [color]="scoreColor()" />
+          </c-progress>
+
+          <c-row class="g-4">
+            @if (result.what_worked.length) {
+              <c-col [md]="6">
+                <h2 class="h6">What worked</h2>
+                <ul class="readable mb-0">
+                  @for (item of result.what_worked; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </c-col>
+            }
+            @if (result.blind_spots.length) {
+              <c-col [md]="6">
+                <h2 class="h6">Blind spots</h2>
+                <ul class="readable mb-0">
+                  @for (item of result.blind_spots; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </c-col>
+            }
+          </c-row>
+
+          @if (result.expert_approach.length) {
+            <h2 class="h6 mt-4">How an experienced QA lead would approach it</h2>
+            <ol class="readable">
+              @for (step of result.expert_approach; track step) {
+                <li>{{ step }}</li>
+              }
+            </ol>
+          }
+
+          @if (result.key_takeaway) {
+            <div class="p-3 bg-body-tertiary rounded readable">
+              <strong>Key takeaway:</strong> {{ result.key_takeaway }}
+            </div>
+          }
+
+          <div class="small text-body-secondary border-top pt-3 mt-3">
+            <c-badge color="light" class="text-body-secondary border fw-normal me-1">AI</c-badge>
+            Generated assessment — a second opinion, not a verdict. Experienced QAs will
+            reasonably disagree on these.
+          </div>
+        </c-card-body>
+      </c-card>
+    }
+  </c-col>
+</c-row>

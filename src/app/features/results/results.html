@@ -1,0 +1,191 @@
+@if (attempt(); as done) {
+  @if (score(); as result) {
+    <!-- Score summary -->
+    <c-card class="mb-4">
+      <c-card-body>
+        <c-row class="g-4 align-items-center">
+          <c-col [md]="4" class="text-center">
+            <div class="score-figure" [class]="'text-' + verdict().color">
+              {{ result.percent }}%
+            </div>
+            <div class="text-body-secondary mt-1">
+              {{ result.correct }} of {{ result.total }} correct
+            </div>
+            <c-badge [color]="verdict().color" class="mt-2">{{ verdict().label }}</c-badge>
+          </c-col>
+
+          <c-col [md]="8">
+            <h1 class="h4 mb-1">
+              {{ skillsetLabel(done.skillset) }} · {{ difficultyLabel(done.difficulty) }}
+            </h1>
+            <div class="text-body-secondary small mb-3">
+              Finished {{ done.finishedAt | date: 'medium' }} ·
+              time used {{ formatDuration(result.timeUsedSeconds) }}
+              @if (done.submitReason === 'timeout') {
+                · <span class="text-danger">submitted automatically when time ran out</span>
+              }
+            </div>
+
+            <c-progress class="mb-3" [height]="10">
+              <c-progress-bar [value]="result.percent" [color]="verdict().color" />
+            </c-progress>
+
+            <c-row class="g-2 text-center">
+              <c-col><div class="fw-bold text-success">{{ result.correct }}</div><div class="small text-body-secondary">correct</div></c-col>
+              <c-col><div class="fw-bold text-danger">{{ result.wrong }}</div><div class="small text-body-secondary">incorrect</div></c-col>
+              <c-col><div class="fw-bold text-body-secondary">{{ result.unanswered }}</div><div class="small text-body-secondary">unanswered</div></c-col>
+            </c-row>
+          </c-col>
+        </c-row>
+
+        <div class="d-flex flex-wrap gap-2 mt-4 d-print-none">
+          <button cButton color="primary" (click)="downloadPdf()">Download as PDF</button>
+          <button cButton color="secondary" variant="outline" (click)="copyResults()">
+            @switch (copyState()) {
+              @case ('copied') { Copied to clipboard }
+              @case ('failed') { Copy failed — try again }
+              @default { Copy results }
+            }
+          </button>
+          <button cButton color="success" variant="outline" [disabled]="retaking()" (click)="retake()">
+            Retake this quiz
+          </button>
+          <a cButton color="secondary" variant="ghost" routerLink="/">Choose another skillset</a>
+        </div>
+      </c-card-body>
+    </c-card>
+
+    <!-- What to revisit -->
+    @if (weakTopics().length) {
+      <c-card class="mb-4">
+        <c-card-header class="fw-semibold">Topics to revisit</c-card-header>
+        <c-card-body>
+          <div class="d-flex flex-wrap gap-2">
+            @for (weak of weakTopics(); track weak.topic) {
+              <c-badge color="danger" class="fw-normal">
+                {{ weak.topic }} — {{ weak.count }} missed
+              </c-badge>
+            }
+          </div>
+        </c-card-body>
+      </c-card>
+    }
+
+    <!-- Study guideline for this skillset -->
+    @if (guide(); as plan) {
+      <c-card class="mb-4">
+        <c-card-header class="fw-semibold">
+          Study guideline · {{ skillsetLabel(done.skillset) }}
+        </c-card-header>
+        <c-card-body class="readable">
+          <p>{{ plan.market_summary }}</p>
+
+          <c-row class="g-4">
+            <c-col [md]="6">
+              <h3 class="h6">Must-know tools</h3>
+              <ul class="mb-0">
+                @for (tool of plan.must_know_tools; track tool) {
+                  <li>{{ tool }}</li>
+                }
+              </ul>
+            </c-col>
+            <c-col [md]="6">
+              <h3 class="h6">Core concepts</h3>
+              <ul class="mb-0">
+                @for (concept of plan.core_concepts; track concept) {
+                  <li>{{ concept }}</li>
+                }
+              </ul>
+            </c-col>
+          </c-row>
+
+          <h3 class="h6 mt-4">Study roadmap</h3>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr><th scope="col">Phase</th><th scope="col">Focus</th><th scope="col">Where to study</th></tr>
+              </thead>
+              <tbody>
+                @for (step of plan.study_roadmap; track step.phase) {
+                  <tr>
+                    <td class="fw-semibold text-nowrap">{{ step.phase }}</td>
+                    <td>{{ step.focus }}</td>
+                    <td class="text-body-secondary">{{ step.resources_type }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <c-row class="g-4 mt-1">
+            <c-col [md]="6">
+              <h3 class="h6">Common interview topics</h3>
+              <ul class="mb-0">
+                @for (topic of plan.common_interview_topics; track topic) {
+                  <li>{{ topic }}</li>
+                }
+              </ul>
+            </c-col>
+            <c-col [md]="6">
+              <h3 class="h6">Red flags to avoid</h3>
+              <ul class="mb-0">
+                @for (flag of plan.red_flags_to_avoid; track flag) {
+                  <li>{{ flag }}</li>
+                }
+              </ul>
+            </c-col>
+          </c-row>
+        </c-card-body>
+      </c-card>
+    }
+
+    <!-- Per-question review -->
+    <h2 class="h5 mb-3">Question-by-question review</h2>
+    @for (question of done.questions; track question.id) {
+      <c-card class="mb-3">
+        <c-card-header class="d-flex flex-wrap align-items-center gap-2">
+          <span class="fw-semibold">Question {{ $index + 1 }}</span>
+          <c-badge color="light" class="text-body-secondary border fw-normal">
+            {{ question.subTopic }}
+          </c-badge>
+          <c-badge class="ms-auto" [color]="isCorrect(question) ? 'success' : 'danger'">
+            {{ isCorrect(question) ? 'Correct' : chosenKey(question) ? 'Incorrect' : 'Not answered' }}
+          </c-badge>
+        </c-card-header>
+        <c-card-body>
+          <p class="readable">{{ question.question }}</p>
+
+          @for (option of question.options; track option.key) {
+            <div
+              class="option"
+              [class.is-correct]="optionState(question, option.key) === 'correct'"
+              [class.is-wrong]="optionState(question, option.key) === 'wrong'"
+            >
+              <span class="option-key">{{ $index + 1 }}</span>
+              <span class="readable flex-grow-1">{{ option.text }}</span>
+              @if (optionState(question, option.key) === 'correct') {
+                <span class="small fw-semibold text-success text-nowrap">Correct answer</span>
+              } @else if (optionState(question, option.key) === 'wrong') {
+                <span class="small fw-semibold text-danger text-nowrap">Your answer</span>
+              }
+            </div>
+          }
+
+          <div class="mt-3 p-3 bg-body-tertiary rounded readable">
+            <strong>Why:</strong> {{ question.explanation }}
+          </div>
+        </c-card-body>
+      </c-card>
+    }
+  }
+} @else {
+  <c-card>
+    <c-card-body class="text-center py-5">
+      <h1 class="h5">That result is no longer available</h1>
+      <p class="text-body-secondary">
+        Results are kept in this browser only, and the oldest ones are dropped over time.
+      </p>
+      <a cButton color="primary" routerLink="/">Start a new quiz</a>
+    </c-card-body>
+  </c-card>
+}

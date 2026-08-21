@@ -1,0 +1,74 @@
+/*
+ * The sidebar is `position: fixed`, so it is out of normal flow. CoreUI sets
+ * --cui-sidebar-occupy-start on the sidebar's siblings at >=992px (and leaves it
+ * unset below that, where the sidebar collapses); consuming it here is what stops
+ * page content sliding underneath the sidebar on desktop.
+ */
+.wrapper {
+  padding-inline-start: var(--cui-sidebar-occupy-start, 0);
+  transition: padding 0.15s;
+}
+
+c-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--cui-primary, #5856d6);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-text {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.sidebar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  /* CoreUI's .nav-icon sets `fill: currentColor`, and CSS beats the SVG's own
+     fill="none" attribute — without this the outline icons render as solid blobs. */
+  fill: none;
+  stroke: currentColor;
+}
+
+.built-by {
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.sidebar-note {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid var(--cui-border-color, #d8dbe0);
+  line-height: 1.45;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--cui-border-color, #d8dbe0);
+}

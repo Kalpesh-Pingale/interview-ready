@@ -1,0 +1,175 @@
+@if (attempt(); as current) {
+  <c-row class="g-3">
+    <!-- Question panel -->
+    <c-col [lg]="8">
+      <c-card>
+        <c-card-header class="d-flex flex-wrap align-items-center gap-2">
+          <span class="fw-semibold">
+            Question {{ currentIndex() + 1 }} of {{ totalQuestions() }}
+          </span>
+          @if (currentQuestion(); as question) {
+            <c-badge color="light" class="text-body-secondary border">
+              {{ question.subTopic }}
+            </c-badge>
+          }
+          <span class="ms-auto d-lg-none fw-semibold" [class.text-danger]="isTimeCritical()">
+            {{ remainingLabel() }}
+          </span>
+        </c-card-header>
+
+        <c-card-body>
+          @if (currentQuestion(); as question) {
+            <p class="readable fs-6 mb-4">{{ question.question }}</p>
+
+            <div role="group" [attr.aria-label]="'Answer options'">
+              @for (option of question.options; track option.key) {
+                <button
+                  type="button"
+                  class="option"
+                  [class.is-selected]="isSelected(question.id, option.key)"
+                  [attr.aria-pressed]="isSelected(question.id, option.key)"
+                  (click)="select(question.id, option.key)"
+                >
+                  <span class="option-key">{{ $index + 1 }}</span>
+                  <span class="readable">{{ option.text }}</span>
+                </button>
+              }
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button
+                cButton
+                color="secondary"
+                variant="outline"
+                [disabled]="currentIndex() === 0"
+                (click)="previous()"
+              >
+                Previous
+              </button>
+              <button
+                cButton
+                [color]="currentIsFlagged() ? 'warning' : 'secondary'"
+                variant="outline"
+                (click)="toggleFlag()"
+              >
+                {{ currentIsFlagged() ? 'Unflag' : 'Flag for review' }}
+              </button>
+              <div class="ms-auto d-flex gap-2">
+                @if (currentIndex() < totalQuestions() - 1) {
+                  <button cButton color="primary" (click)="next()">Next</button>
+                } @else {
+                  <button cButton color="success" (click)="confirmingSubmit.set(true)">
+                    Finish &amp; see results
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </c-card-body>
+      </c-card>
+    </c-col>
+
+    <!-- Timer + navigator -->
+    <c-col [lg]="4">
+      <c-card class="mb-3">
+        <c-card-body>
+          <div class="d-flex justify-content-between align-items-baseline">
+            <span class="text-body-secondary small text-uppercase">Time left</span>
+            <span
+              class="fs-3 fw-bold font-monospace"
+              [class.text-danger]="isTimeCritical()"
+              aria-live="polite"
+            >
+              {{ remainingLabel() }}
+            </span>
+          </div>
+          <c-progress class="mt-2" [height]="6">
+            <c-progress-bar
+              [value]="timePercent()"
+              [color]="isTimeCritical() ? 'danger' : 'primary'"
+            />
+          </c-progress>
+          <div class="small text-body-secondary mt-2">
+            The quiz submits itself automatically when the clock reaches 00:00.
+          </div>
+        </c-card-body>
+      </c-card>
+
+      <c-card class="mb-3">
+        <c-card-header class="fw-semibold">Your progress</c-card-header>
+        <c-card-body>
+          <div class="d-flex justify-content-between small mb-1">
+            <span>{{ answeredCount() }} answered</span>
+            <span>{{ unansweredCount() }} left</span>
+          </div>
+          <c-progress class="mb-3" [height]="6">
+            <c-progress-bar [value]="progressPercent()" color="success" />
+          </c-progress>
+
+          <div class="q-grid">
+            @for (question of current.questions; track question.id) {
+              <button
+                type="button"
+                [class.is-answered]="isAnswered($index)"
+                [class.is-flagged]="isFlagged($index)"
+                [class.is-current]="currentIndex() === $index"
+                [attr.aria-label]="'Go to question ' + ($index + 1)"
+                (click)="goTo($index)"
+              >
+                {{ $index + 1 }}
+              </button>
+            }
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 small text-body-secondary mt-3">
+            <span><span class="badge bg-success-subtle border border-success">&nbsp;</span> answered</span>
+            <span><span class="badge bg-warning-subtle border border-warning">&nbsp;</span> flagged</span>
+          </div>
+        </c-card-body>
+      </c-card>
+
+      <c-card>
+        <c-card-body>
+          <div class="small text-body-secondary mb-2">
+            {{ skillsetLabel(current.skillset) }} · {{ difficultyLabel(current.difficulty) }}
+          </div>
+          <button cButton color="success" class="w-100 mb-2" (click)="confirmingSubmit.set(true)">
+            Finish &amp; see results
+          </button>
+          <button cButton color="danger" variant="outline" class="w-100" (click)="abandon()">
+            Abandon quiz
+          </button>
+        </c-card-body>
+      </c-card>
+    </c-col>
+  </c-row>
+
+  <!-- Submit confirmation -->
+  <c-modal
+    alignment="center"
+    [visible]="confirmingSubmit()"
+    (visibleChange)="confirmingSubmit.set($event)"
+  >
+    <c-modal-header>
+      <h5 cModalTitle>Finish this quiz?</h5>
+    </c-modal-header>
+    <c-modal-body>
+      @if (unansweredCount() > 0) {
+        <p class="mb-0">
+          You still have <strong>{{ unansweredCount() }}</strong> unanswered
+          question{{ unansweredCount() === 1 ? '' : 's' }}. They will be marked incorrect.
+        </p>
+      } @else {
+        <p class="mb-0">
+          All {{ totalQuestions() }} questions are answered. Ready to see how you did?
+        </p>
+      }
+    </c-modal-body>
+    <c-modal-footer>
+      <button cButton color="secondary" variant="outline" (click)="confirmingSubmit.set(false)">
+        Keep working
+      </button>
+      <button cButton color="success" (click)="submit()">Finish now</button>
+    </c-modal-footer>
+  </c-modal>
+}

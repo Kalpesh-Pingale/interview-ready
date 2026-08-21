@@ -1,0 +1,204 @@
+<div class="mb-4">
+  <h1 class="h3 mb-1">Mock interview</h1>
+  <p class="text-body-secondary mb-0">
+    Answer in your own words, as you would out loud in an interview. A QA hiring manager
+    persona scores your answer and tells you what was missing.
+  </p>
+</div>
+
+@if (contentError(); as message) {
+  <div class="alert alert-danger" role="alert">{{ message }}</div>
+}
+
+<c-row class="g-3">
+  <c-col [lg]="7">
+    <c-card class="mb-3">
+      <c-card-header class="fw-semibold">Choose a skillset</c-card-header>
+      <c-card-body>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          @for (skillset of skillsets; track skillset.id) {
+            <button
+              cButton
+              size="sm"
+              [color]="selectedSkillset() === skillset.id ? 'primary' : 'secondary'"
+              [variant]="selectedSkillset() === skillset.id ? undefined : 'outline'"
+              (click)="selectSkillset(skillset.id)"
+            >
+              {{ skillset.label }}
+            </button>
+          }
+        </div>
+
+        <label class="form-label small text-body-secondary" for="role">
+          Interviewing for
+        </label>
+        <select
+          cSelect
+          id="role"
+          class="form-select"
+          [value]="selectedRole()"
+          (change)="selectedRole.set($any($event.target).value)"
+        >
+          @for (role of roles(); track role) {
+            <option [value]="role">{{ role }}</option>
+          }
+        </select>
+      </c-card-body>
+    </c-card>
+
+    <c-card>
+      <c-card-header class="d-flex align-items-center gap-2">
+        <span class="fw-semibold">Question</span>
+        <button
+          cButton
+          size="sm"
+          color="secondary"
+          variant="outline"
+          class="ms-auto"
+          (click)="pickQuestion()"
+        >
+          Different question
+        </button>
+      </c-card-header>
+      <c-card-body>
+        @if (currentQuestion(); as question) {
+          <p class="readable fs-6">{{ question.question }}</p>
+
+          <label class="form-label small text-body-secondary" for="answer">
+            Your answer
+          </label>
+          <textarea
+            cFormControl
+            id="answer"
+            rows="10"
+            class="form-control"
+            placeholder="Answer as you would in the interview — reasoning matters more than buzzwords."
+            [value]="answer()"
+            (input)="answer.set($any($event.target).value)"
+          ></textarea>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+            <span
+              class="small"
+              [class.text-body-secondary]="answerLength() >= minLength"
+              [class.text-warning-emphasis]="answerLength() < minLength"
+            >
+              {{ answerLength() }} characters
+              @if (answerLength() < minLength) {
+                — write at least {{ minLength }} for a useful evaluation
+              }
+            </span>
+            <div class="ms-auto d-flex gap-2">
+              <button cButton color="secondary" variant="outline" (click)="reset()">
+                Clear
+              </button>
+              <button cButton color="primary" [disabled]="!canSubmit()" (click)="submit()">
+                @if (evaluating()) {
+                  <c-spinner size="sm" class="me-2" />
+                  Evaluating…
+                } @else {
+                  Get feedback
+                }
+              </button>
+            </div>
+          </div>
+        } @else {
+          <p class="text-body-secondary mb-0">
+            No practice questions are available for that skillset yet.
+          </p>
+        }
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col [lg]="5">
+    @if (error(); as message) {
+      <div class="alert alert-warning" role="alert">{{ message }}</div>
+    }
+
+    @if (evaluating()) {
+      <c-card>
+        <c-card-body class="text-center py-5 text-body-secondary">
+          <c-spinner class="mb-3" />
+          <div>A hiring manager is reading your answer…</div>
+        </c-card-body>
+      </c-card>
+    } @else if (evaluation(); as result) {
+      <c-card>
+        <c-card-header class="fw-semibold">Feedback</c-card-header>
+        <c-card-body>
+          <div class="d-flex align-items-baseline gap-2 mb-2">
+            <span class="score-figure" [class]="'text-' + scoreColor()">{{ result.score }}</span>
+            <span class="text-body-secondary">/ 10</span>
+          </div>
+          <c-progress class="mb-4" [height]="8">
+            <c-progress-bar [value]="result.score * 10" [color]="scoreColor()" />
+          </c-progress>
+
+          @if (result.strengths.length) {
+            <h2 class="h6">What worked</h2>
+            <ul class="readable">
+              @for (item of result.strengths; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+
+          @if (result.gaps.length) {
+            <h2 class="h6">What was missing</h2>
+            <ul class="readable">
+              @for (item of result.gaps; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+
+          @if (result.improvement_tip) {
+            <div class="p-3 bg-body-tertiary rounded readable mb-3">
+              <strong>Do this next:</strong> {{ result.improvement_tip }}
+            </div>
+          }
+
+          @if (result.model_answer_outline.length) {
+            <h2 class="h6">A strong answer would cover</h2>
+            <ul class="readable">
+              @for (item of result.model_answer_outline; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+
+          @if (result.follow_up_question) {
+            <div class="border-top pt-3 mt-3">
+              <div class="small text-body-secondary mb-1">Follow-up question</div>
+              <p class="readable">{{ result.follow_up_question }}</p>
+              <button cButton color="primary" variant="outline" size="sm" (click)="askFollowUp()">
+                Answer this follow-up
+              </button>
+            </div>
+          }
+
+          <div class="small text-body-secondary border-top pt-3 mt-3">
+            <c-badge color="light" class="text-body-secondary border fw-normal me-1">AI</c-badge>
+            Generated feedback — treat it as a second opinion, not a verdict.
+          </div>
+        </c-card-body>
+      </c-card>
+    } @else {
+      <c-card>
+        <c-card-body class="text-body-secondary readable">
+          <h2 class="h6 text-body">How this works</h2>
+          <p class="mb-2">
+            Your answer is sent to a language model with a QA hiring manager prompt. It comes
+            back with a score, what you covered well, what you missed, and an outline of a
+            strong answer.
+          </p>
+          <p class="mb-0 small">
+            Only the question and your answer are sent — never your name or any personal
+            detail. Nothing is stored on a server.
+          </p>
+        </c-card-body>
+      </c-card>
+    }
+  </c-col>
+</c-row>

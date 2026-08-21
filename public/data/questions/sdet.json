@@ -1,0 +1,1448 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "skillset": "sdet",
+  "note": "Approved questions are served to users. The batch generator appends new ones with status pending_review; run npm run pool:index after editing.",
+  "questions": [
+    {
+      "id": "sdet-beg-01",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Complexity basics",
+      "question": "A test helper checks whether each of n user IDs appears in a list of n known IDs, scanning the list each time. What is its time complexity, and what is the straightforward improvement?",
+      "options": {
+        "A": "O(n); no improvement is possible",
+        "B": "O(n²); load the known IDs into a hash set for O(1) lookups, giving O(n) overall",
+        "C": "O(log n); sort the list first",
+        "D": "O(1); the operation is already constant time"
+      },
+      "correct_answer": "B",
+      "explanation": "A linear scan inside a loop over n items is n × n, and replacing the scan with a hash set lookup collapses it to roughly O(n). Sorting first is the sensible-sounding alternative — it does help binary search reach O(n log n), but a hash set is both simpler and faster here.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-02",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Test levels",
+      "question": "What most clearly distinguishes a unit test from an integration test?",
+      "options": {
+        "A": "A unit test exercises one component in isolation with its collaborators replaced; an integration test exercises real interaction between components",
+        "B": "A unit test is written by developers; an integration test is written by testers",
+        "C": "A unit test runs in CI; an integration test runs locally",
+        "D": "A unit test uses assertions; an integration test does not"
+      },
+      "correct_answer": "A",
+      "explanation": "The defining difference is scope and isolation — one unit with test doubles, versus real components genuinely talking to each other. Who writes the test is the most common organisational answer and describes a team convention, not a technical property of the test.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-03",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Test doubles",
+      "question": "You need a test double that returns a fixed response and that you also assert was called with particular arguments. Which is it?",
+      "options": {
+        "A": "A stub, because it returns canned data",
+        "B": "A mock, because it both supplies responses and records interactions you assert on",
+        "C": "A dummy, because it is only passed to satisfy a signature",
+        "D": "A fake, because it has a working lightweight implementation"
+      },
+      "correct_answer": "B",
+      "explanation": "The distinguishing feature is verifying the interaction — mocks record calls and let you assert on them, which is exactly what is required here. A stub is the closest answer and would cover the canned response alone, but stubs make no claim about how they were called.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-04",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Debugging",
+      "question": "A test fails with a NullPointerException and a 40-frame stack trace. What is the most efficient first step?",
+      "options": {
+        "A": "Rerun the test to see whether it passes",
+        "B": "Read from the top of the trace down to the first frame in your own code and inspect that line",
+        "C": "Wrap the failing call in a try/catch and continue",
+        "D": "Increase the test's timeout"
+      },
+      "correct_answer": "B",
+      "explanation": "The topmost frames are usually framework internals; the first frame belonging to your code is where the bad value was actually used, which is where the diagnosis starts. Swallowing it in a try/catch is the fastest way to green and the worst option — it converts a loud failure into a silent one.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-05",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Deterministic tests",
+      "question": "A test asserts that a generated report is dated today, and it fails when CI runs just after midnight. What is the correct fix?",
+      "options": {
+        "A": "Schedule CI to avoid running near midnight",
+        "B": "Add a retry so the second run passes",
+        "C": "Inject a fixed clock or time provider so the test controls 'now'",
+        "D": "Widen the assertion to accept any date"
+      },
+      "correct_answer": "C",
+      "explanation": "Making time an injected dependency turns an environmental variable into a controlled input, so the test is deterministic everywhere and still meaningful. Widening the assertion to accept any date is the tempting quick fix and removes the very behaviour the test existed to verify.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-01",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Testable design",
+      "question": "A class constructs its own HTTP client internally, making it impossible to test without network access. What is the cleanest remedy?",
+      "options": {
+        "A": "Use reflection in the test to overwrite the private field",
+        "B": "Inject the client through the constructor so tests can pass a test double",
+        "C": "Add a global flag the class checks to decide whether to make real calls",
+        "D": "Run the tests against a staging environment instead"
+      },
+      "correct_answer": "B",
+      "explanation": "Dependency injection makes the collaborator an explicit, substitutable input, which improves the production design as well as testability. Reflection into private fields is the pragmatic-looking workaround: it works today and couples every test to internal details that break on the next refactor.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-02",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Data structures",
+      "question": "You must deduplicate 2 million event IDs and then check membership repeatedly. Which structure is the best fit?",
+      "options": {
+        "A": "A sorted array with binary search",
+        "B": "A hash set",
+        "C": "A linked list",
+        "D": "A stack"
+      },
+      "correct_answer": "B",
+      "explanation": "A hash set deduplicates on insertion and answers membership in average constant time, which is exactly the access pattern described. A sorted array with binary search is the reasonable runner-up at O(log n) lookups, but it costs a sort up front and makes incremental insertion expensive.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-03",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Over-mocking",
+      "question": "A service's unit tests mock every collaborator, including its own value objects. The tests pass, but an integration defect ships. What is the underlying problem?",
+      "options": {
+        "A": "The tests need more assertions",
+        "B": "The tests verify the implementation's call sequence rather than real behaviour, so they cannot detect wrong interactions",
+        "C": "The mocking library is unreliable",
+        "D": "Unit tests are inherently unable to find defects"
+      },
+      "correct_answer": "B",
+      "explanation": "Heavily mocked tests assert that the code calls what the code was written to call, which is a tautology that survives any behavioural change in the collaborators. Adding more assertions is the intuitive response and makes matters worse — more assertions about mocks means tighter coupling to implementation detail, not more real coverage.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-04",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Resilient test utilities",
+      "question": "You write a polling helper that waits for an asynchronous job to complete. Which design is most appropriate?",
+      "options": {
+        "A": "A tight loop that polls continuously until the job finishes",
+        "B": "A single sleep long enough to cover the worst observed case",
+        "C": "Polling with a bounded overall timeout and a backoff interval, failing with a clear message on timeout",
+        "D": "Recursion with no exit condition, relying on the test framework's timeout"
+      },
+      "correct_answer": "C",
+      "explanation": "A bounded timeout plus backoff returns as soon as the condition is met, avoids hammering the service, and fails with a diagnosable message rather than an opaque framework kill. A single worst-case sleep is the simplest alternative and is wrong in both directions — it wastes time on every fast run and still fails when a run is slower than the worst case you happened to observe.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-05",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Coverage metrics",
+      "question": "A module reports 100% line coverage yet a production defect appears in it. How is that possible?",
+      "options": {
+        "A": "The coverage tool is faulty",
+        "B": "Coverage records which lines executed, not whether outcomes were asserted or which branches and input values were exercised",
+        "C": "100% coverage is impossible to achieve honestly",
+        "D": "The defect must be in a different module"
+      },
+      "correct_answer": "B",
+      "explanation": "Lines can be executed by tests that assert nothing, and line coverage says nothing about untaken branches or unexercised input classes. Blaming the tool is the reflexive answer; coverage is measuring exactly what it claims to — the mistake is treating execution as evidence of verification.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-01",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Framework API design",
+      "question": "Your test framework is consumed by six teams. A requested change would break existing callers. What is the most professional approach?",
+      "options": {
+        "A": "Make the breaking change and tell teams to fix their code",
+        "B": "Add the new API alongside the old one, deprecate the old with a migration path and a removal version, then remove it after the agreed window",
+        "C": "Fork the framework so each team keeps its own version",
+        "D": "Avoid the change permanently to preserve compatibility"
+      },
+      "correct_answer": "B",
+      "explanation": "Parallel introduction plus explicit deprecation lets consumers migrate on their own schedule while the library still improves — the standard contract for shared internal libraries. Never changing anything is the risk-averse trap: the framework ossifies and teams start working around it, which fragments the estate more thoroughly than any breaking change would.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-02",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Concurrency in test infrastructure",
+      "question": "A shared test fixture caches a database connection in a static field. Under parallel execution, tests intermittently see one another's uncommitted data. What is the correct fix?",
+      "options": {
+        "A": "Add a synchronized block around every database call",
+        "B": "Scope connections and transactions per test — for example thread-local or per-worker resources, with rollback or unique data per test",
+        "C": "Increase the connection pool size",
+        "D": "Disable parallel execution permanently"
+      },
+      "correct_answer": "B",
+      "explanation": "The defect is shared mutable state, so the fix is to stop sharing: give each test its own connection, transaction and data namespace. Synchronising every call is the technically-correct-sounding alternative — it does remove the interleaving, and it also serialises the suite, giving up the parallelism you were trying to keep.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-03",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Property-based testing",
+      "question": "When does property-based testing add the most value over example-based tests?",
+      "options": {
+        "A": "When verifying fixed UI copy and layout",
+        "B": "When the code has invariants that must hold across a wide input space — round-trip serialisation, ordering, idempotence",
+        "C": "When you need tests that always run in the same order",
+        "D": "When the team wants deterministic, human-readable test names"
+      },
+      "correct_answer": "B",
+      "explanation": "Generators explore input regions humans never think to enumerate, and shrinking reduces any failure to a minimal reproducing case — ideal where a general invariant should hold. Fixed UI copy is the clearest counter-case: there is no invariant to generalise, just a specific expected string, so an example-based assertion is both simpler and better.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-04",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "CI performance engineering",
+      "question": "A monorepo's CI takes 90 minutes because every merge rebuilds and retests everything. Which change gives the largest safe reduction?",
+      "options": {
+        "A": "Remove the slowest 20% of tests",
+        "B": "Build and test only the affected projects using the dependency graph, with content-addressed caching of unchanged targets",
+        "C": "Run all jobs on larger machines",
+        "D": "Move tests from CI to a nightly job"
+      },
+      "correct_answer": "B",
+      "explanation": "Graph-aware selection plus caching skips work that provably cannot be affected, cutting typical runs dramatically while remaining sound. Bigger machines are the easiest change and hit diminishing returns quickly, because the bottleneck is the volume of unnecessary work, not the speed of each unit of it.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-05",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Test observability",
+      "question": "Failures in a large suite take hours to diagnose. Which investment most reduces mean time to diagnosis?",
+      "options": {
+        "A": "Adding more assertions to each test",
+        "B": "Structured, queryable test telemetry — durations, failure signatures, flake rates and artefacts, tracked over time per test",
+        "C": "Increasing the number of parallel workers",
+        "D": "Rewriting the tests in a faster language"
+      },
+      "correct_answer": "B",
+      "explanation": "Historical telemetry answers the questions that actually cost the time — is this new, is it flaky, when did it start, what changed — instead of forcing a fresh investigation per failure. More parallel workers is the tempting throughput answer: it shortens the run and does nothing for the human hours spent after it goes red.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-06",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Version control",
+      "question": "You are asked to work on a bug fix without disturbing the main branch. What is the standard approach?",
+      "options": {
+        "A": "Create a branch from main, commit your work there, and open a pull request to merge it back",
+        "B": "Commit directly to main and revert if anything breaks",
+        "C": "Copy the project folder and rename it",
+        "D": "Email the changed files to a colleague"
+      },
+      "correct_answer": "A",
+      "explanation": "Branching isolates work in progress and the pull request provides review and a CI gate before anything reaches main. Copying the project folder is the pre-version-control instinct and loses history, review and any ability to merge the change back cleanly.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-07",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Exceptions",
+      "question": "A helper method catches every exception and returns null. What is the practical problem?",
+      "options": {
+        "A": "Returning null is slower than throwing",
+        "B": "The cause of the failure is discarded, so callers see a confusing null far from the real problem and the original error is unrecoverable",
+        "C": "Exceptions cannot be caught in a helper method",
+        "D": "Null values cannot be returned from methods"
+      },
+      "correct_answer": "B",
+      "explanation": "Swallowing an exception destroys the diagnostic information and converts a loud, located failure into a silent one that surfaces somewhere unrelated. Suggesting null is slower is the closest technical-sounding objection and is irrelevant, since the cost is measured in debugging hours rather than nanoseconds.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-08",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Data structures",
+      "question": "You need to count how many times each word appears in a document. Which structure fits best?",
+      "options": {
+        "A": "A list of words",
+        "B": "A stack",
+        "C": "A queue",
+        "D": "A map from word to count"
+      },
+      "correct_answer": "D",
+      "explanation": "A map gives direct keyed access to update a count in roughly constant time, which is exactly the operation required. A list of words is the simplest structure to reach for and would require scanning the whole list for each word, turning the task into quadratic work.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-09",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Null handling",
+      "question": "A function may legitimately have no result to return. What is generally the better design than returning null?",
+      "options": {
+        "A": "Return an empty collection or an explicit optional type, so the absence is visible in the signature and callers must handle it",
+        "B": "Return zero",
+        "C": "Return an empty string",
+        "D": "Throw an exception in all cases"
+      },
+      "correct_answer": "A",
+      "explanation": "Making absence explicit in the type forces callers to handle it and removes an entire class of null reference errors. Throwing an exception in all cases is the closest defensive alternative and misuses exceptions for an ordinary, expected outcome rather than an error.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-10",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Pure functions",
+      "question": "Why are pure functions — those that depend only on their inputs and cause no side effects — particularly easy to test?",
+      "options": {
+        "A": "They run faster than other functions",
+        "B": "The same input always produces the same output with no setup or teardown, so a test is a single call and an assertion",
+        "C": "They never contain bugs",
+        "D": "They do not require assertions"
+      },
+      "correct_answer": "B",
+      "explanation": "With no hidden state or external dependencies, testing reduces to supplying inputs and checking outputs, which is why pushing logic into pure functions improves testability. Claiming they never contain bugs is the overstatement — they are simply far easier to test thoroughly and to reason about.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-11",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Immutability",
+      "question": "A shared configuration object is mutable, and one test modifies it, causing another test to fail. What design change prevents this class of problem?",
+      "options": {
+        "A": "Run the tests in a fixed order",
+        "B": "Add comments warning not to modify the object",
+        "C": "Make the object immutable, so any modification produces a new instance rather than changing shared state",
+        "D": "Increase the test timeout"
+      },
+      "correct_answer": "C",
+      "explanation": "Immutability makes the failure impossible by construction, since no test can alter what another test observes. Fixing the test order is the practical workaround and merely hides the coupling, which resurfaces the moment tests run in parallel.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-12",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Logging",
+      "question": "What distinguishes a good log message from a poor one?",
+      "options": {
+        "A": "It is short",
+        "B": "It includes context — what was being attempted, with which identifiers, and what went wrong — so it is useful without access to a debugger",
+        "C": "It uses the ERROR level",
+        "D": "It records the exact time to the microsecond"
+      },
+      "correct_answer": "B",
+      "explanation": "Logs are read when the code is not in front of you and cannot be re-run, so context and identifiers are what make them actionable. Using the ERROR level is a real consideration and describes severity rather than whether the message conveys anything useful.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-13",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Configuration",
+      "question": "Why should values like API base URLs and credentials come from environment variables rather than being written into the code?",
+      "options": {
+        "A": "Because environment variables load faster",
+        "B": "Because code files have a size limit",
+        "C": "Because they change per environment and secrets must not be committed, so the same build can run anywhere without modification",
+        "D": "Because it is required by most programming languages"
+      },
+      "correct_answer": "C",
+      "explanation": "Externalising configuration lets one artefact run in every environment and keeps secrets out of version control, which is the twelve-factor approach. Claiming a performance benefit is the closest technical-sounding rationale and has essentially no basis.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-14",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "JSON handling",
+      "question": "Your code reads a field from a parsed JSON response and occasionally throws because the field is absent. What is the robust approach?",
+      "options": {
+        "A": "Wrap every access in a try/catch and ignore failures",
+        "B": "Assume the API contract guarantees the field",
+        "C": "Convert the JSON to a string and search it for the field name",
+        "D": "Validate the response against an expected schema and handle a missing field explicitly, failing with a clear message"
+      },
+      "correct_answer": "D",
+      "explanation": "Schema validation turns a surprise runtime error into a clear, early failure that names exactly what the response was missing. Wrapping accesses in a try/catch that ignores failures is the fastest way to stop the crash and converts a visible problem into silently wrong data.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-15",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "HTTP in code",
+      "question": "You are writing an automated API check. Which is the most complete assertion set for a successful creation call?",
+      "options": {
+        "A": "The status code is 2xx",
+        "B": "The response is not empty",
+        "C": "The request did not throw an exception",
+        "D": "The status code is 201, the response body matches the expected schema, and the returned identifier can be fetched and matches what was sent"
+      },
+      "correct_answer": "D",
+      "explanation": "Verifying the status, the shape and the persisted effect confirms the operation actually did what it claimed rather than merely returning quickly. Checking only for a 2xx status is the most common assertion and passes happily when the response body is empty, malformed or describes the wrong record.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-16",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Linting and formatting",
+      "question": "What is the practical benefit of an automated linter and formatter in a shared codebase?",
+      "options": {
+        "A": "They find all bugs before the code runs",
+        "B": "They make code review faster by removing style debate and catching a class of simple mistakes automatically",
+        "C": "They replace the need for tests",
+        "D": "They improve runtime performance"
+      },
+      "correct_answer": "B",
+      "explanation": "Automating style and simple correctness checks means reviewers spend their attention on logic and design rather than formatting opinions. Believing they find all bugs is the overstatement — linters catch patterns, not whether the code does the right thing.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-17",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Refactoring",
+      "question": "What must be true before you refactor a piece of code?",
+      "options": {
+        "A": "The code must be fully documented",
+        "B": "There must be tests covering its current behaviour, so you can prove the behaviour is unchanged afterwards",
+        "C": "The original author must approve",
+        "D": "The refactor must improve performance"
+      },
+      "correct_answer": "B",
+      "explanation": "Refactoring means changing structure without changing behaviour, and only tests can demonstrate that the behaviour genuinely survived. Requiring a performance improvement is the closest misconception — that would be optimisation, which is a different activity with different success criteria.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-18",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Recursion",
+      "question": "A recursive function to walk a directory tree causes a stack overflow on a deeply nested structure. What is the usual remedy?",
+      "options": {
+        "A": "Increase the machine's memory",
+        "B": "Add a try/catch around the recursive call",
+        "C": "Rewrite it iteratively using an explicit stack or queue, so depth is bounded by heap rather than call stack",
+        "D": "Call the function twice"
+      },
+      "correct_answer": "C",
+      "explanation": "An explicit data structure moves the pending work onto the heap, which is far larger than the call stack and removes the depth limit. Adding a try/catch is the instinctive defensive move and cannot help, because a stack overflow leaves the process in a state you cannot meaningfully recover within.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-19",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Complexity of operations",
+      "question": "Which operation is typically slowest for a large array of one million items?",
+      "options": {
+        "A": "Reading the element at a known index",
+        "B": "Appending an item to the end",
+        "C": "Reading the array's length",
+        "D": "Inserting an item at the beginning"
+      },
+      "correct_answer": "D",
+      "explanation": "Inserting at the front requires shifting every subsequent element, which is linear work, whereas indexed reads, length checks and appends are effectively constant time. Appending is the closest alternative and is amortised constant time even when the underlying storage occasionally has to grow.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-20",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Dependency management",
+      "question": "Why is a lock file committed alongside the dependency manifest?",
+      "options": {
+        "A": "To record which developer added each dependency",
+        "B": "To pin the exact resolved versions of every direct and transitive dependency, so every machine and CI run installs an identical tree",
+        "C": "To speed up the application at runtime",
+        "D": "To list the licences of each package"
+      },
+      "correct_answer": "B",
+      "explanation": "The lock file makes installs reproducible, which is what prevents a build that works locally from failing in CI because a transitive dependency published a new version. Recording licences is a genuine supply chain concern and is handled by separate tooling rather than by the lock file's purpose.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-21",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Test runners",
+      "question": "What does a test runner provide beyond simply executing your test functions?",
+      "options": {
+        "A": "Discovery of test files, lifecycle hooks, isolation between tests, parallel execution, filtering and structured reporting",
+        "B": "Automatic generation of test cases",
+        "C": "A guarantee that tests are correct",
+        "D": "A replacement for assertion libraries"
+      },
+      "correct_answer": "A",
+      "explanation": "Runners handle the surrounding machinery — finding tests, running them in isolation, reporting results — which is why teams rarely write their own. Assuming it generates test cases is the closest misconception and confuses a runner with generative testing tools, which are a separate category.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-22",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Reading code",
+      "question": "You must verify a colleague's fix but do not know the codebase. What is the most effective starting point?",
+      "options": {
+        "A": "Read the entire file from the top",
+        "B": "Read the diff to see exactly what changed, then read the surrounding code and the tests to understand the intended behaviour",
+        "C": "Run the application and click around",
+        "D": "Ask the author to explain it verbally instead"
+      },
+      "correct_answer": "B",
+      "explanation": "The diff narrows attention to what actually changed, and the surrounding code plus tests supply the context needed to judge it. Reading the whole file from the top is the thorough-seeming approach and spends most of your attention on code the change never touched.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-23",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Assertions in code",
+      "question": "What is the advantage of an assertion library that produces messages like 'expected 5 but received 3' over a plain boolean check?",
+      "options": {
+        "A": "It runs the test faster",
+        "B": "It reduces the number of tests needed",
+        "C": "It prevents the test from failing",
+        "D": "The failure message states the expected and actual values, so the cause is visible without re-running under a debugger"
+      },
+      "correct_answer": "D",
+      "explanation": "A plain boolean assertion reports only that something was false, which forces you to reproduce the failure to learn anything. Reducing the number of tests needed is the closest plausible benefit and is unrelated, since the assertion style has no bearing on how many cases you must cover.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-24",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Naming",
+      "question": "Why does naming matter particularly in test code?",
+      "options": {
+        "A": "Because test names appear in reports and are often the only description of the intended behaviour anyone reads",
+        "B": "Because long names slow down execution",
+        "C": "Because the runner sorts tests alphabetically",
+        "D": "Because naming conventions are legally required"
+      },
+      "correct_answer": "A",
+      "explanation": "A well-named test doubles as documentation and makes a failed CI report readable without opening the code. Alphabetical sorting by the runner is a real behaviour in some tools and is a trivial consequence rather than a reason to name things carefully.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-25",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Test-driven development",
+      "question": "In test-driven development, what is the purpose of watching the new test fail before writing the implementation?",
+      "options": {
+        "A": "To satisfy the process, since the failure itself has no value",
+        "B": "To measure how long the test takes to run",
+        "C": "To prove the test actually detects the missing behaviour — a test that passes before the code exists is testing nothing",
+        "D": "To check the test file compiles"
+      },
+      "correct_answer": "C",
+      "explanation": "The failing run is the evidence that the assertion is wired to the behaviour, which is the single most common defect in hand-written tests. Checking that the file compiles is a genuine side benefit and is far weaker than confirming the test can actually fail for the right reason.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-26",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Integer and floating point",
+      "question": "A test asserts that 0.1 + 0.2 equals 0.3 and fails. Why?",
+      "options": {
+        "A": "The test framework has a bug",
+        "B": "Binary floating point cannot represent these decimals exactly, so the sum is very slightly off — compare within a tolerance, or use a decimal type for money",
+        "C": "The numbers must be declared as strings",
+        "D": "Addition is not supported for decimals"
+      },
+      "correct_answer": "B",
+      "explanation": "Floating point stores binary fractions, so familiar decimal values are approximations and exact equality is unsafe — financial calculations should use a decimal or integer-minor-unit type. Blaming the framework is the natural first suspicion and misattributes a property of the number representation itself.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-27",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Debugging approach",
+      "question": "A bug appears only in a specific scenario and you cannot find its cause. What is the most reliable technique?",
+      "options": {
+        "A": "Rewrite the suspect module from scratch",
+        "B": "Add print statements everywhere and read the output",
+        "C": "Narrow the problem systematically — reduce to the smallest reproducing case, then bisect the code or the commit history to isolate where behaviour diverges",
+        "D": "Ask a more senior colleague to look at it first"
+      },
+      "correct_answer": "C",
+      "explanation": "Systematic narrowing converts an open-ended search into a small number of decisive checks, and bisecting history is remarkably effective when the bug is a regression. Adding print statements everywhere is the common approach and produces a flood of output without a hypothesis to test against.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-28",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Continuous integration",
+      "question": "What does continuous integration mean in practice?",
+      "options": {
+        "A": "Deploying to production several times per day",
+        "B": "Every change is merged into the shared branch frequently and automatically built and tested, so integration problems surface within minutes rather than at the end of a release",
+        "C": "Running the test suite once before each release",
+        "D": "Using a specific CI tool such as Jenkins"
+      },
+      "correct_answer": "B",
+      "explanation": "The essential idea is frequent integration with automated verification, which keeps the divergence between branches small and the feedback fast. Deploying to production several times a day is continuous deployment, a related but distinct practice that CI enables rather than defines.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-29",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Code review participation",
+      "question": "As an SDET reviewing application code, what is the most valuable contribution you can make?",
+      "options": {
+        "A": "Checking the indentation and naming style",
+        "B": "Confirming the code compiles",
+        "C": "Asking how each new branch and edge case will be verified, and whether the change is observable and testable at all",
+        "D": "Approving quickly so the team is not blocked"
+      },
+      "correct_answer": "C",
+      "explanation": "Testability questions asked at review time are far cheaper to act on than after the code merges, and they surface untested branches while the author still has full context. Style and formatting are worth catching and are exactly what automated linting already handles.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-beg-30",
+      "skillset": "sdet",
+      "difficulty": "beginner",
+      "sub_topic": "Mocking versus real dependencies",
+      "question": "You are testing a function that calls a payment gateway. Why replace the gateway with a test double?",
+      "options": {
+        "A": "Because the gateway's code contains bugs",
+        "B": "Because test doubles are always more accurate",
+        "C": "Because real gateway calls are slow, cost money, may be rate limited, and cannot be made to fail on demand — the double lets you test every response deterministically",
+        "D": "Because the gateway cannot be reached from a test environment"
+      },
+      "correct_answer": "C",
+      "explanation": "A double makes the test fast, free and able to exercise declines, timeouts and errors that the real service will rarely produce when asked. Claiming doubles are always more accurate is the inversion — they are deliberately less accurate, which is exactly why a small suite against the real service is still needed.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-06",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Testcontainers",
+      "question": "Your integration tests run against a shared development database and interfere with each other. What modern approach addresses this?",
+      "options": {
+        "A": "Use Testcontainers to start a real database in a container per test run, seeded and disposed automatically",
+        "B": "Mock the database entirely",
+        "C": "Give each developer their own permanent database",
+        "D": "Run the integration tests only at night"
+      },
+      "correct_answer": "A",
+      "explanation": "A disposable real database gives genuine SQL behaviour with complete isolation, so tests can freely mutate state and are reproducible anywhere. Mocking the database entirely is the closest alternative and removes exactly what integration tests exist to verify — that your queries, constraints and migrations actually work.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-07",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Test pyramid in practice",
+      "question": "Which behaviour is best verified by an integration test rather than a unit test or an end-to-end test?",
+      "options": {
+        "A": "That a date formatting helper handles a leap year",
+        "B": "That a user can complete checkout in a browser",
+        "C": "That the repository layer's query returns the correct rows against a real database schema, including constraints and indexes",
+        "D": "That a validation function rejects an empty string"
+      },
+      "correct_answer": "C",
+      "explanation": "Query correctness depends on the real schema and SQL engine, which only a test against an actual database can confirm, and it does not require driving the whole application. Verifying checkout in a browser is the closest alternative and is properly an end-to-end concern, since it spans every layer at once.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-08",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Contract testing",
+      "question": "Your service consumes another team's API. How do consumer-driven contract tests protect you?",
+      "options": {
+        "A": "They prevent the provider from ever changing their API",
+        "B": "They test your service's performance under load",
+        "C": "They replace the need for any integration testing",
+        "D": "You publish the interactions you depend on, and the provider's pipeline verifies them — so a breaking change fails their build rather than your production deployment"
+      },
+      "correct_answer": "D",
+      "explanation": "The contract moves the failure to the provider's pipeline before release, which is the earliest and cheapest place to catch it. Believing they prevent the provider changing anything is the closest misconception — providers remain free to change, they simply learn immediately which consumers they would break.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-09",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Asynchronous testing",
+      "question": "A test calls an async function but does not await it, and passes even when the underlying operation fails. Why?",
+      "options": {
+        "A": "The test framework does not support async functions",
+        "B": "The test finishes before the operation completes, so the assertion never runs and the eventual rejection is unobserved",
+        "C": "Async functions cannot throw errors",
+        "D": "The runner caught the error and marked the test as passed"
+      },
+      "correct_answer": "B",
+      "explanation": "Without awaiting, the test returns immediately and the runner records success while the real work is still pending, which is one of the most common silent test defects. Assuming async functions cannot throw is the closest misunderstanding — they reject, and it is precisely that rejection nobody is waiting to observe.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-10",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Test doubles for time",
+      "question": "A subscription renews after 30 days, and you must test the renewal logic. What is the appropriate technique?",
+      "options": {
+        "A": "Wait 30 days",
+        "B": "Change the system clock on the CI machine",
+        "C": "Inject a clock abstraction so the test advances time deliberately, or use a fake timer provided by the test framework",
+        "D": "Reduce the renewal period to one minute in the test environment"
+      },
+      "correct_answer": "C",
+      "explanation": "An injectable clock makes time an input the test controls, so a 30-day scenario runs instantly and deterministically. Reducing the renewal period in the test environment is the closest practical alternative and means you are testing a different configuration from the one production runs.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-11",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Database migration testing",
+      "question": "What should be verified about a database migration beyond it running successfully?",
+      "options": {
+        "A": "Only that the schema version number increments",
+        "B": "That it is reversible or has a documented forward fix, that it performs acceptably against production-sized data, and that the application version deployed alongside it works with both old and new schema during rollout",
+        "C": "That it is written in the same language as the application",
+        "D": "That it runs in under one second"
+      },
+      "correct_answer": "B",
+      "explanation": "Migrations run once against real data during a live deployment, so lock duration on a large table and compatibility during a rolling release are the real risks. Checking the version number increments is the minimum smoke test and tells you nothing about whether the deployment will succeed under production conditions.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-12",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Error handling design",
+      "question": "A service calls three downstream APIs. One is optional for the response. How should its failure be handled?",
+      "options": {
+        "A": "Fail the whole request, since any error is an error",
+        "B": "Retry it indefinitely until it succeeds",
+        "C": "Degrade gracefully — return the response without the optional data, record the failure, and make the degradation visible to the caller and in monitoring",
+        "D": "Silently return an empty value for the optional field"
+      },
+      "correct_answer": "C",
+      "explanation": "Graceful degradation preserves the core capability while keeping the failure observable, which is what allows operations to notice a persistently broken dependency. Silently returning an empty value is the closest behaviour and hides the problem, so a dependency can be down for weeks with nobody aware.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-13",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Interface design for testing",
+      "question": "Which signature is easier to test thoroughly?",
+      "options": {
+        "A": "calculateTotal() that reads the basket from a global singleton and the tax rate from a config file",
+        "B": "calculateTotal(basket, taxRate) that returns a value based only on its arguments",
+        "C": "calculateTotal() that writes the result to the database",
+        "D": "calculateTotal(request) that reads an HTTP request object"
+      },
+      "correct_answer": "B",
+      "explanation": "Explicit parameters and a returned value make every case a single call with no environment to arrange or clean up. Taking an HTTP request object is the closest alternative and drags framework types into the test, forcing you to construct a request just to exercise arithmetic.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-14",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Flaky test diagnosis",
+      "question": "A test passes alone but fails when the full suite runs. What is the most likely category of cause?",
+      "options": {
+        "A": "The test is too slow",
+        "B": "The assertion is incorrect",
+        "C": "Order dependence or shared state — another test leaves behind data, configuration or a mock that this test does not expect",
+        "D": "The CI machine has insufficient memory"
+      },
+      "correct_answer": "C",
+      "explanation": "Passing in isolation and failing in company is the defining signature of leaked state between tests, whether that is data, a global, or an un-restored stub. Insufficient memory is a plausible CI explanation and would typically produce crashes or timeouts across many tests rather than one consistent failure.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-15",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Boundary conditions in code",
+      "question": "You are reviewing a function that paginates results with 'offset' and 'limit'. Which inputs most deserve tests?",
+      "options": {
+        "A": "Only typical values such as offset 0 and limit 20",
+        "B": "Zero and negative limits, an offset beyond the total count, a limit larger than the dataset, and the maximum permitted limit",
+        "C": "Only very large limits",
+        "D": "Only string inputs"
+      },
+      "correct_answer": "B",
+      "explanation": "Pagination defects cluster at the edges — empty results, off-by-one on the last page, and unbounded limits that let a caller request everything at once. Testing only typical values is what most tests do and leaves precisely the boundaries where the defects live unexercised.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-16",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Concurrency primitives",
+      "question": "Two threads increment a shared counter and the final total is lower than expected. What is happening?",
+      "options": {
+        "A": "A race condition — increment is read, modify and write, so interleaved threads overwrite one another's result",
+        "B": "The counter variable is too small to hold the value",
+        "C": "One thread finished early",
+        "D": "The compiler optimised the increments away"
+      },
+      "correct_answer": "A",
+      "explanation": "An increment is not atomic, so two threads can both read the same value and both write back the same result, losing one update — fixed with an atomic type or a lock. Assuming one thread finished early is the intuitive explanation and would produce a deterministic shortfall rather than a total that varies between runs.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-17",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Test seams",
+      "question": "Legacy code calls a static method to fetch the current user, making it impossible to test alternative roles. What is the standard remedy?",
+      "options": {
+        "A": "Introduce a seam — extract the call behind an interface that the class receives, so tests can supply any user",
+        "B": "Change the static method to return a hard-coded test user when running under test",
+        "C": "Modify the production database to contain the required user",
+        "D": "Use reflection to replace the static method at runtime"
+      },
+      "correct_answer": "A",
+      "explanation": "A seam is a place where behaviour can be substituted without editing the code under test, and extracting the dependency behind an interface is the durable version. Making the static method detect test execution is the tempting shortcut and puts test-awareness into production code, which will eventually behave differently for real users.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-18",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "API test design",
+      "question": "You are designing an automated suite for a REST API. What structure keeps it maintainable as the API grows?",
+      "options": {
+        "A": "One large test file per HTTP method",
+        "B": "A thin client layer wrapping the API's endpoints and auth, with tests expressing scenarios in business terms and schema validation applied centrally",
+        "C": "Raw HTTP calls written inline in every test",
+        "D": "One test that exercises every endpoint in sequence"
+      },
+      "correct_answer": "B",
+      "explanation": "A client layer localises URL, header and authentication changes, so an API version bump touches one place rather than hundreds of tests. Writing raw HTTP calls inline in every test is the fastest way to start and produces exactly the duplication that makes later change expensive.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-19",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Mutation testing in practice",
+      "question": "You run mutation testing and the score is 40% despite 95% line coverage. What does this tell you?",
+      "options": {
+        "A": "The mutation tool is misconfigured",
+        "B": "Line coverage should be increased further",
+        "C": "Most mutants survive, meaning the tests execute the code but do not assert enough to notice when its behaviour changes",
+        "D": "The code has too many branches"
+      },
+      "correct_answer": "C",
+      "explanation": "A surviving mutant is a deliberate fault your suite did not catch, so a large gap between coverage and mutation score is direct evidence of weak assertions. Concluding coverage should rise further is the natural next step and would add more executing-but-not-verifying tests, leaving the mutation score roughly where it is.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-20",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Idempotency in test setup",
+      "question": "Your setup script fails when run twice because it tries to create a user that already exists. How should setup be written?",
+      "options": {
+        "A": "Delete the entire database before each run",
+        "B": "Make it idempotent — create the entity only if absent, or use a unique identifier per run so re-running is always safe",
+        "C": "Document that it must only be run once",
+        "D": "Catch and ignore all exceptions during setup"
+      },
+      "correct_answer": "B",
+      "explanation": "Idempotent setup can be re-run after a partial failure without manual cleanup, which is essential when a CI job is retried. Ignoring all exceptions during setup is the closest quick fix and hides genuine setup failures, so the test then fails later with a far more confusing symptom.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-21",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Performance of test code",
+      "question": "A unit test suite of 3,000 tests takes eleven minutes. Where is the problem most likely to be?",
+      "options": {
+        "A": "There are simply too many tests",
+        "B": "Some tests are not truly unit tests — touching the file system, network, database or sleeping — since genuine unit tests should average a few milliseconds",
+        "C": "The assertion library is slow",
+        "D": "The tests need to run in parallel"
+      },
+      "correct_answer": "B",
+      "explanation": "Eleven minutes for 3,000 tests averages over 200 ms each, which is far too slow for isolated in-memory tests and points at hidden I/O or sleeps. Parallelisation is the closest practical remedy and treats the symptom, leaving slow tests slow and the underlying I/O still present.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-22",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Feature flag testing",
+      "question": "Your codebase has 30 feature flags. What is the pragmatic testing strategy?",
+      "options": {
+        "A": "Test all 2^30 combinations",
+        "B": "Test only the current production configuration",
+        "C": "Test each flag's on and off states for its own behaviour, test the current and next planned production configurations end to end, and actively retire stale flags to keep the space small",
+        "D": "Disable all flags in the test environment"
+      },
+      "correct_answer": "C",
+      "explanation": "Exhaustive combinations are impossible, so cover each flag individually plus the configurations you actually intend to run, and reduce the problem by deleting flags that have served their purpose. Testing only the current production configuration is the minimal approach and leaves the next rollout completely unverified.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-23",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Observability in code",
+      "question": "What should be instrumented in application code to make production issues diagnosable?",
+      "options": {
+        "A": "Every function entry and exit at debug level",
+        "B": "Structured logs with correlation identifiers, metrics for key operations, and traces spanning service boundaries — so a single request can be followed end to end",
+        "C": "Only unhandled exceptions",
+        "D": "Only the total request count"
+      },
+      "correct_answer": "B",
+      "explanation": "Correlation identifiers plus metrics and traces let you reconstruct what happened for one specific request across services, which is the question every investigation starts with. Logging every function entry and exit is the maximal approach and produces volume that costs money and buries the signal.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-24",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Selecting what to unit test",
+      "question": "Which code most repays thorough unit testing?",
+      "options": {
+        "A": "Simple getters and setters",
+        "B": "Framework configuration classes",
+        "C": "Code with meaningful branching and business rules — pricing, eligibility, state transitions — where the cost of being wrong is high",
+        "D": "Code that has never changed"
+      },
+      "correct_answer": "C",
+      "explanation": "Testing effort should follow decision density and consequence, since that is where defects both hide and hurt. Getters and setters are the most commonly over-tested code and produce coverage numbers while verifying behaviour that could not plausibly be wrong.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-25",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Retry semantics",
+      "question": "You add retries to a client calling a remote service. Which operations are safe to retry automatically?",
+      "options": {
+        "A": "All operations, since a retry simply repeats the request",
+        "B": "Only read operations",
+        "C": "Idempotent operations — reads, and writes protected by an idempotency key — while other writes need a deduplication mechanism before retrying is safe",
+        "D": "Only operations that failed with a timeout"
+      },
+      "correct_answer": "C",
+      "explanation": "Retrying is safe when repeating the request cannot cause a second effect, which reads satisfy naturally and writes satisfy only with an idempotency guarantee. Retrying only on timeout is the closest heuristic and is the most dangerous case, since a timeout often means the request did succeed and you simply never saw the response.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-26",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Test data builders",
+      "question": "A test needs a customer object with fifteen required fields, but only the country matters to the assertion. What is the cleanest approach?",
+      "options": {
+        "A": "Construct all fifteen fields explicitly in the test",
+        "B": "Use a builder that supplies valid defaults and lets the test override only the country, so the test reads as its own intent",
+        "C": "Copy the object from another test",
+        "D": "Make the other fourteen fields optional in the production model"
+      },
+      "correct_answer": "B",
+      "explanation": "Overriding only the relevant field makes the test's intent obvious and insulates it from later additions to the model. Making production fields optional to suit the test is the most damaging option, because it weakens the domain model to serve test convenience.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-27",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Reviewing generated code",
+      "question": "You use an AI assistant to write a utility function and its tests. What must you verify before merging?",
+      "options": {
+        "A": "That it compiles and the tests pass",
+        "B": "That the style matches the codebase",
+        "C": "That the logic is correct for edge cases you have reasoned about yourself, and that the tests would fail if the logic were wrong",
+        "D": "That the function has documentation comments"
+      },
+      "correct_answer": "C",
+      "explanation": "Generated code and its generated tests can be wrong in agreement, so passing tests prove nothing unless you have checked the reasoning and confirmed the tests can fail. Verifying it compiles and passes is the obvious gate and is precisely the check that a self-consistent but incorrect pair will sail through.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-28",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Environment parity in code",
+      "question": "A bug occurs only in production, where the application runs with a different locale. What practice would have caught it earlier?",
+      "options": {
+        "A": "Running more tests locally",
+        "B": "Making environment-affecting settings — locale, time zone, character encoding — explicit and exercised in tests rather than inherited from the host machine",
+        "C": "Increasing the log level in production",
+        "D": "Deploying more frequently"
+      },
+      "correct_answer": "B",
+      "explanation": "Implicit host settings vary silently between a developer laptop and a server, so pinning and testing them removes an invisible variable. Running more tests locally is the natural suggestion and would reproduce the same local defaults, so the defect stays hidden however many tests you add.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-29",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Debugging production issues",
+      "question": "A production bug cannot be reproduced locally. What is the most effective next step?",
+      "options": {
+        "A": "Add extensive logging and wait for it to happen again",
+        "B": "Reproduce the production conditions — the same data shape, configuration, concurrency and dependency versions — in a controlled environment, guided by the trace of a real failing request",
+        "C": "Rewrite the affected component",
+        "D": "Assume it was a one-off and close it"
+      },
+      "correct_answer": "B",
+      "explanation": "Reproduction is a matter of matching the conditions that differ, and a real request's trace tells you which conditions to replicate. Adding logging and waiting is the common fallback and is a slow, passive approach that leaves users exposed until it recurs.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-int-30",
+      "skillset": "sdet",
+      "difficulty": "intermediate",
+      "sub_topic": "Balancing test levels",
+      "question": "A single business rule is verified by a unit test, an integration test and an end-to-end test. Is this a problem?",
+      "options": {
+        "A": "Yes — deliberate overlap at boundaries is reasonable, but duplicating the same detailed rule at every level multiplies maintenance for little added confidence; verify the detail once at the lowest capable level",
+        "B": "No, more coverage is always better",
+        "C": "Yes, every behaviour should be tested at exactly one level with no overlap",
+        "D": "No, provided all three tests pass"
+      },
+      "correct_answer": "A",
+      "explanation": "Detailed rules belong at the lowest level that can verify them, with higher levels confirming the pieces are wired together rather than re-checking every case. Insisting on no overlap at all is the opposite extreme and is impractical, since some duplication at integration boundaries is genuinely valuable.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-06",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Testing distributed systems",
+      "question": "How do you test that a service correctly handles a network partition to its database?",
+      "options": {
+        "A": "Unplug the network cable during a manual test",
+        "B": "Assume the cloud provider guarantees connectivity",
+        "C": "Inject the fault deterministically — a proxy that drops or delays traffic, or a container-level partition — and assert the service's timeout, circuit breaking, retry and recovery behaviour",
+        "D": "Test only that the database connection string is correct"
+      },
+      "correct_answer": "C",
+      "explanation": "Fault injection makes partitions reproducible and lets you assert specific behaviour, including whether the service recovers once connectivity returns. Unplugging a cable is the closest real-world approach and is neither repeatable nor precise enough to test a specific timeout or breaker threshold.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-07",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Deterministic simulation testing",
+      "question": "What advantage does deterministic simulation testing offer for concurrent and distributed logic?",
+      "options": {
+        "A": "It runs the tests faster than normal",
+        "B": "A seeded scheduler controls all interleavings and I/O, so rare orderings are explored systematically and any failure replays exactly from its seed",
+        "C": "It removes the need for unit tests",
+        "D": "It guarantees the code has no bugs"
+      },
+      "correct_answer": "B",
+      "explanation": "Controlling the scheduler makes concurrency bugs reproducible, which is the hardest part of diagnosing them, and lets the suite explore orderings that occur once in millions of real runs. Guaranteeing no bugs is the overstatement — it explores far more of the state space than ordinary testing, not all of it.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-08",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Test suite architecture",
+      "question": "A monorepo's test suite takes 90 minutes because everything runs on every change. What is the most effective architectural change?",
+      "options": {
+        "A": "Add more CI machines",
+        "B": "Delete the slowest tests",
+        "C": "Use the dependency graph to build and test only affected projects, with content-addressed caching so unchanged targets are skipped entirely",
+        "D": "Run tests only on the main branch"
+      },
+      "correct_answer": "C",
+      "explanation": "Graph-aware selection plus caching skips work that provably cannot be affected, which is sound rather than merely faster. Adding machines is the immediate lever and hits diminishing returns quickly, because the bottleneck is the volume of unnecessary work rather than the speed of each unit.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-09",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Backward compatibility",
+      "question": "Your service serialises events consumed by three other teams. You need to remove a field. What is the safe sequence?",
+      "options": {
+        "A": "Remove it and notify the consuming teams",
+        "B": "Stop producing the field but keep it in the schema, confirm through telemetry that no consumer reads it, then remove it from the schema in a later release",
+        "C": "Rename the field so consumers notice",
+        "D": "Remove it behind a feature flag consumers can disable"
+      },
+      "correct_answer": "B",
+      "explanation": "Verifying non-use through telemetry before removing turns a hopeful assumption into evidence, and the staged approach means no consumer breaks at any point. Removing it and notifying teams is the common approach and puts the burden of a coordinated release on three other teams' schedules.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-10",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Test infrastructure as a product",
+      "question": "You own test infrastructure used by fifteen teams. What most determines whether it succeeds?",
+      "options": {
+        "A": "The number of features it offers",
+        "B": "Treating it as a product — measured adoption, fast reliable feedback, clear documentation, migration support and a deprecation policy",
+        "C": "Mandating its use through an engineering policy",
+        "D": "Using the most modern technology available"
+      },
+      "correct_answer": "B",
+      "explanation": "Internal platforms succeed on the same basis as external ones: they must be genuinely better than the alternative and easy to adopt, which requires treating consumers as users. Mandating adoption by policy is the fastest route to nominal compliance, where teams technically use it while routing around its weaknesses.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-11",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Flakiness at scale",
+      "question": "Across 50,000 tests, roughly 0.1% fail spuriously per run. What is the practical consequence and response?",
+      "options": {
+        "A": "0.1% is negligible and needs no action",
+        "B": "Around 50 spurious failures per run means an all-green build is nearly impossible — so measure flake rate per test, quarantine automatically above a threshold, and treat flakiness as a tracked defect class with owners",
+        "C": "Enable retries globally until builds pass",
+        "D": "Reduce the suite to 5,000 tests"
+      },
+      "correct_answer": "B",
+      "explanation": "At scale a tiny per-test flake rate makes green builds statistically unlikely, so flakiness must be measured and owned rather than tolerated. Enabling global retries is the obvious mitigation and hides real intermittent product defects while the underlying flake rate continues to grow.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-12",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Consumer-driven contracts at scale",
+      "question": "With 60 services and hundreds of consumer-provider pairs, what is essential for contract testing to remain manageable?",
+      "options": {
+        "A": "A single shared contract repository maintained manually",
+        "B": "A broker that versions contracts, records which consumer and provider versions have verified against each other, and can answer whether a given deployment pair is compatible",
+        "C": "Requiring all services to deploy simultaneously",
+        "D": "Testing contracts only for the most important services"
+      },
+      "correct_answer": "B",
+      "explanation": "At that scale the essential question is whether this provider version is safe to deploy given the consumer versions in production, which only a versioned broker with recorded verification results can answer. Requiring simultaneous deployment is the closest coordination approach and abandons independent deployability, which is usually why the services were split.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-13",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Formal specification",
+      "question": "When is a formal specification tool such as TLA+ worth applying?",
+      "options": {
+        "A": "For any application with more than 10,000 lines of code",
+        "B": "For user interface layouts",
+        "C": "For concurrent or distributed algorithms — consensus, replication, locking — where subtle interleavings cause data loss and testing cannot cover the state space",
+        "D": "As a replacement for the entire test suite"
+      },
+      "correct_answer": "C",
+      "explanation": "Formal methods pay for themselves where the state space is too large to test but small enough to model, which is exactly the profile of coordination protocols. Treating it as a replacement for testing is the overreach — a verified model says nothing about whether the implementation matches it.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-14",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Performance regression in code",
+      "question": "How should algorithmic performance regressions be caught before release?",
+      "options": {
+        "A": "By code review alone",
+        "B": "By profiling in production after each release",
+        "C": "By running the full load test suite on every commit",
+        "D": "By micro-benchmarks on stable hardware with statistically sound comparison against a rolling baseline, plus complexity assertions where growth matters"
+      },
+      "correct_answer": "D",
+      "explanation": "Repeatable micro-benchmarks judged against a baseline with a tolerance band detect a change from linear to quadratic behaviour long before it reaches production scale. Relying on code review alone is a genuine first line of defence and misses regressions that emerge only from data volume or library changes.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-15",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Data-intensive testing",
+      "question": "A pipeline transforms billions of records nightly. How should its correctness be verified?",
+      "options": {
+        "A": "Manually inspect a sample of output rows",
+        "B": "Unit test the transformation logic on small crafted datasets, assert invariants and reconciliation totals on every production run, and compare against the previous implementation during migration",
+        "C": "Run the full pipeline in a test environment with all production data",
+        "D": "Rely on the pipeline framework's built-in guarantees"
+      },
+      "correct_answer": "B",
+      "explanation": "Small deterministic tests catch logic errors while continuous invariant and reconciliation checks catch the data-shaped surprises that only appear at full volume. Running the full pipeline over all production data in test is the closest thorough option and is usually prohibitively expensive while still only testing one day's data shape.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-16",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Testing idempotency",
+      "question": "A message consumer must tolerate duplicate deliveries from an at-least-once queue. How would you verify it?",
+      "options": {
+        "A": "Confirm the queue is configured for exactly-once delivery",
+        "B": "Deliver the same message twice — including concurrently and after a restart — and assert the resulting state and side effects are identical to a single delivery",
+        "C": "Check that the consumer logs a warning on duplicates",
+        "D": "Measure how quickly duplicates are processed"
+      },
+      "correct_answer": "B",
+      "explanation": "Idempotency is a property of the resulting state, so the test must deliver duplicates in the awkward orders that occur in practice and assert the outcome is unchanged. Relying on exactly-once delivery configuration is the closest alternative and is unsafe, since exactly-once is extremely difficult to guarantee end to end and most systems only approximate it.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-17",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Legacy code testing",
+      "question": "You must change a 4,000-line class with no tests and no clear seams. What is the recognised approach?",
+      "options": {
+        "A": "Rewrite the class before changing it",
+        "B": "Make the change carefully and test manually",
+        "C": "Add characterisation tests that capture the current behaviour — whatever it is, including any bugs — then refactor to introduce seams, then make the intended change",
+        "D": "Add unit tests for the new behaviour only"
+      },
+      "correct_answer": "C",
+      "explanation": "Characterisation tests give you a safety net describing what the code does today, which is what makes subsequent refactoring safe even where the current behaviour is wrong. Rewriting first is the tempting clean-slate option and discards behaviour nobody documented, which is where the expensive regressions come from.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-18",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Chaos engineering",
+      "question": "What distinguishes a well-run chaos experiment from simply breaking things?",
+      "options": {
+        "A": "It is run only in production",
+        "B": "It uses automated tooling",
+        "C": "It targets the most critical service first",
+        "D": "It states a hypothesis about steady-state behaviour, defines the blast radius and abort conditions, injects one variable, and measures whether the hypothesis held"
+      },
+      "correct_answer": "D",
+      "explanation": "A hypothesis with a bounded blast radius and abort criteria turns an outage into an experiment that produces knowledge. Running it in production is a hallmark of mature chaos practice and is a consequence of confidence rather than what makes an experiment sound.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-19",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Build reproducibility",
+      "question": "Why do teams pursue reproducible builds?",
+      "options": {
+        "A": "To make builds faster",
+        "B": "So the same source always produces a bit-identical artefact, which enables reliable caching, exact rollback and verification that a deployed binary matches audited source",
+        "C": "To reduce the size of build artefacts",
+        "D": "Because it is required by most CI platforms"
+      },
+      "correct_answer": "B",
+      "explanation": "Determinism underpins trustworthy caching, precise rollback and supply-chain verification that the artefact you audited is the one running. Faster builds are a genuine downstream benefit of the caching reproducibility enables, but they are an effect rather than the objective.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-20",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Quality metrics for engineering",
+      "question": "Which set of measures best reflects engineering delivery health?",
+      "options": {
+        "A": "Lines of code and story points completed",
+        "B": "Number of tests and code coverage percentage",
+        "C": "Deployment frequency, lead time for change, change failure rate and time to restore service — the DORA metrics — read together rather than individually",
+        "D": "Number of bugs found by QA"
+      },
+      "correct_answer": "C",
+      "explanation": "The DORA measures balance speed against stability, which is why they resist the gaming that afflicts single metrics. Test count with coverage is the pairing engineering teams most often report and can improve steadily while delivery gets slower and more failure-prone.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-21",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Security in test infrastructure",
+      "question": "Your CI pipeline has credentials to deploy to production. What is the most important control?",
+      "options": {
+        "A": "Store the credentials in the CI platform's encrypted secret store",
+        "B": "Rotate the credentials annually",
+        "C": "Restrict who can view the pipeline configuration",
+        "D": "Scope credentials narrowly, issue them short-lived via workload identity rather than as long-lived secrets, and prevent pull requests from untrusted branches accessing them"
+      },
+      "correct_answer": "D",
+      "explanation": "CI is a high-value target precisely because it can deploy, so short-lived scoped credentials and blocking untrusted branches from secrets removes the main exfiltration path. Using the encrypted secret store is necessary and insufficient, since a malicious pull request that can run a build step may simply print the decrypted value.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-22",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Snapshot testing at scale",
+      "question": "A large codebase uses snapshot tests extensively, and reviewers routinely approve snapshot updates without reading them. What is the underlying issue?",
+      "options": {
+        "A": "The snapshots are stored in the wrong directory",
+        "B": "Snapshots are too coarse, so ordinary changes produce large diffs — the remedy is narrower assertions on the properties that matter, keeping snapshots for genuinely stable structures",
+        "C": "Snapshot testing is always inappropriate",
+        "D": "The team needs a faster review tool"
+      },
+      "correct_answer": "B",
+      "explanation": "When a diff is too large to read, updating becomes reflexive and the test stops detecting anything, so the fix is to assert less but more meaningfully. Declaring snapshot testing always inappropriate is the overcorrection — it works well for small, stable outputs where a diff is genuinely reviewable.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-23",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Multi-region correctness",
+      "question": "An application runs active-active across two regions with asynchronous replication. What correctness scenario must be tested explicitly?",
+      "options": {
+        "A": "That both regions have identical hardware",
+        "B": "That failover completes within the recovery time objective",
+        "C": "Conflicting concurrent writes to the same entity in different regions, and whether the resolution strategy produces an acceptable and predictable outcome",
+        "D": "That latency is equal from both regions"
+      },
+      "correct_answer": "C",
+      "explanation": "Active-active with asynchronous replication makes write conflicts inevitable, and the conflict resolution strategy is a business decision that must be verified, not assumed. Failover time is a genuine and commonly tested objective and concerns availability rather than the data correctness this architecture puts at risk.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-24",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Technical influence",
+      "question": "You have identified that the team's architecture makes testing expensive. How do you most effectively drive change?",
+      "options": {
+        "A": "Escalate to management that the architecture is untestable",
+        "B": "Refuse to write tests until the architecture changes",
+        "C": "Quantify the cost in terms the team already cares about — cycle time, escaped defects, time spent debugging — then propose an incremental change and demonstrate the benefit on one component",
+        "D": "Document the problem in the test strategy"
+      },
+      "correct_answer": "C",
+      "explanation": "Evidence framed in the team's own pain plus a working demonstration is what shifts engineering decisions, because it converts an opinion into a measured trade-off. Escalating to management is the closest alternative and typically produces a mandate the team resents rather than agreement they own.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-25",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Testing machine learning components",
+      "question": "A service includes a machine learning model whose outputs vary with each retraining. How should it be tested?",
+      "options": {
+        "A": "Assert exact predictions for a fixed set of inputs",
+        "B": "Skip testing the model and test only the surrounding code",
+        "C": "Test the deterministic surrounding code normally, and evaluate the model against a held-out dataset with agreed threshold metrics, gating releases on those thresholds rather than on exact outputs",
+        "D": "Retrain the model during each test run for consistency"
+      },
+      "correct_answer": "C",
+      "explanation": "Model quality is a statistical property measured against held-out data with agreed thresholds, while the code around it remains ordinarily testable. Asserting exact predictions is the instinct carried over from deterministic testing and produces a suite that breaks on every retraining regardless of whether quality improved.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-26",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Dependency injection at scale",
+      "question": "A large application's dependency injection configuration has become difficult to reason about, with runtime resolution failures. What helps most?",
+      "options": {
+        "A": "Switch to service locator lookups instead",
+        "B": "Prefer explicit constructor injection with compile-time or startup-time validation of the object graph, so missing or ambiguous dependencies fail fast rather than at first use",
+        "C": "Register everything as a singleton",
+        "D": "Remove dependency injection entirely"
+      },
+      "correct_answer": "B",
+      "explanation": "Validating the graph at startup converts a runtime surprise into an immediate, obvious failure, and constructor injection makes each class's dependencies explicit. Switching to a service locator is the closest alternative and makes matters worse by hiding dependencies inside method bodies where neither the compiler nor a reader can see them.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-27",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Release engineering",
+      "question": "What makes a rollback genuinely reliable rather than nominally available?",
+      "options": {
+        "A": "Keeping the previous artefact available for redeployment",
+        "B": "Documenting the rollback procedure in a runbook",
+        "C": "Having a manager authorised to approve rollbacks",
+        "D": "Regularly practising it, keeping database changes backward compatible so the previous version still runs, and ensuring no irreversible data migration has occurred"
+      },
+      "correct_answer": "D",
+      "explanation": "Most failed rollbacks fail because the database has moved on and the old code can no longer run, so backward-compatible schema changes and regular practice are what make it real. Keeping the previous artefact available is necessary and is the part teams usually have, which is why they discover the database problem mid-incident.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-28",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Cost of quality",
+      "question": "How should an SDET argue for investment in test infrastructure to a sceptical executive?",
+      "options": {
+        "A": "Cite industry best practice and benchmarks",
+        "B": "Explain that testing is a professional obligation",
+        "C": "Quantify current costs — engineer hours lost to slow feedback and debugging flaky failures, incident frequency and cost, delayed releases — and present the investment against that measured baseline",
+        "D": "Point out that competitors invest more"
+      },
+      "correct_answer": "C",
+      "explanation": "A measured baseline of what the status quo already costs turns the request into a business case with a comparable return. Citing industry best practice is the most common framing and is easily dismissed, because it describes what others do rather than what this organisation is currently losing.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-29",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Evolving test strategy",
+      "question": "A start-up grows from 5 to 200 engineers. How should its testing approach change?",
+      "options": {
+        "A": "It should not change; good practices scale automatically",
+        "B": "Move from informal shared understanding to explicit contracts between teams, self-service test infrastructure, ownership boundaries and automated enforcement — because coordination that worked by conversation no longer does",
+        "C": "Introduce a central QA gate before every release",
+        "D": "Increase the proportion of end-to-end tests to cover the larger system"
+      },
+      "correct_answer": "B",
+      "explanation": "What changes at scale is coordination cost, so implicit agreement must be replaced by explicit contracts and tooling that teams can use without asking anyone. Increasing end-to-end tests is the intuitive response to a bigger system and produces exactly the slow, flaky, shared-ownership suite that becomes unmaintainable at 200 engineers.",
+      "status": "approved"
+    },
+    {
+      "id": "sdet-exp-30",
+      "skillset": "sdet",
+      "difficulty": "expert",
+      "sub_topic": "Judgement under uncertainty",
+      "question": "A release is due in two hours. A test fails intermittently and you cannot determine whether it is a flaky test or a real intermittent defect. What is the most professional course of action?",
+      "options": {
+        "A": "Assume it is flaky, since it passes most of the time, and release",
+        "B": "Block the release until the cause is known, regardless of impact",
+        "C": "Investigate what the failure would mean if real, check production telemetry for corroborating evidence, and present the risk and options to the accountable decision-maker rather than deciding alone",
+        "D": "Re-run until green and release on the passing result"
+      },
+      "correct_answer": "C",
+      "explanation": "With uncertainty and time pressure, your value is characterising the risk with evidence and surfacing it to whoever owns the consequences. Assuming it is flaky because it usually passes is the most common resolution and is precisely how intermittent production defects ship, since real race conditions also pass most of the time.",
+      "status": "approved"
+    }
+  ]
+}

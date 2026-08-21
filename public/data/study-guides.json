@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "note": "Cached output of 'Prompt B — Study Guideline Generator'. Regenerated in batch, never per user.",
+  "guides": [
+    {
+      "skillset": "functional",
+      "market_summary": "Pure manual functional testing roles are shrinking, but functional testers who can reason about risk, write precise acceptance criteria and work inside a CI pipeline remain in steady demand. The strongest 2026 candidates pair classic test design with enough automation literacy to read a failing pipeline and enough product sense to challenge a requirement before it is built.",
+      "must_know_tools": [
+        "Jira or Azure DevOps for work and defect tracking",
+        "TestRail, Xray or Zephyr for test case management",
+        "Postman for exercising APIs behind the UI",
+        "Browser DevTools — network, console, application storage",
+        "A basic Playwright or Cypress suite you can read and run"
+      ],
+      "core_concepts": [
+        "Equivalence partitioning, boundary value analysis, decision tables, state transitions",
+        "Risk-based test prioritisation and impact analysis",
+        "Severity versus priority, and a clean defect lifecycle",
+        "Entry and exit criteria, definition of done, acceptance criteria",
+        "Exploratory and session-based testing with charters",
+        "Shift-left: reviewing requirements before code exists"
+      ],
+      "study_roadmap": [
+        {
+          "phase": "Week 1-2",
+          "focus": "Test design techniques until you can derive a minimal test set from any requirement on a whiteboard",
+          "resources_type": "ISTQB Foundation syllabus, practice exercises on real specs"
+        },
+        {
+          "phase": "Week 3-4",
+          "focus": "Defect reporting quality, risk-based prioritisation, and writing acceptance criteria that cannot be misread",
+          "resources_type": "Team retrospectives, real bug reports, BDD/Gherkin practice"
+        },
+        {
+          "phase": "Week 5-6",
+          "focus": "Exploratory testing with charters and time-boxed sessions; produce coverage evidence a manager would accept",
+          "resources_type": "Session-based test management articles, Ministry of Testing"
+        },
+        {
+          "phase": "Week 7-8",
+          "focus": "Enough automation and API literacy to read a pipeline failure and test below the UI",
+          "resources_type": "Playwright docs, Postman learning centre, your own CI logs"
+        }
+      ],
+      "common_interview_topics": [
+        "Walk me through how you would test a login page",
+        "Severity versus priority, with a real example from your work",
+        "How you decide what NOT to test when time is short",
+        "A defect you found that others missed — how did you find it?",
+        "How you handle a requirement that is ambiguous or contradictory",
+        "Your approach to regression scope after a small change"
+      ],
+      "red_flags_to_avoid": [
+        "Reciting ISTQB definitions without a concrete example from your own work",
+        "Saying 'I test everything' — it signals no risk-based thinking",
+        "Being unable to explain what happens after you click submit",
+        "Blaming developers when discussing defect disputes",
+        "Claiming zero interest in automation or CI"
+      ]
+    },
+    {
+      "skillset": "automation",
+      "market_summary": "Playwright has become the default choice for new web automation work, with Cypress still widespread in existing estates and Selenium dominant in large enterprises. Hiring managers in 2026 screen hard for flakiness management and CI integration — writing a passing test is assumed; keeping a thousand of them green and fast is the actual job.",
+      "must_know_tools": [
+        "Playwright (TypeScript or Python) — traces, fixtures, projects, sharding",
+        "Selenium WebDriver with Grid, for enterprise estates",
+        "Cypress, at least well enough to discuss its trade-offs",
+        "A CI platform — GitHub Actions, GitLab CI or Jenkins",
+        "Docker for reproducible test environments",
+        "Allure or the built-in HTML reporters"
+      ],
+      "core_concepts": [
+        "The test pyramid, and what an inverted one costs you",
+        "Auto-waiting and actionability versus explicit waits and sleeps",
+        "Locator strategy and test-only attributes",
+        "Test independence, isolation and parallel-safe data",
+        "Flakiness: measuring it, quarantining it, fixing root causes rather than retrying",
+        "Page objects, fixtures and layered framework design",
+        "Sharding, tiered pipelines and fast pull-request feedback"
+      ],
+      "study_roadmap": [
+        {
+          "phase": "Week 1-2",
+          "focus": "Build a Playwright suite from scratch against a real public site — locators, assertions, fixtures",
+          "resources_type": "Playwright official docs and trace viewer"
+        },
+        {
+          "phase": "Week 3-4",
+          "focus": "Framework structure: layering, configuration, test data, and running the suite in parallel without collisions",
+          "resources_type": "Open-source framework repositories, your own refactoring"
+        },
+        {
+          "phase": "Week 5-6",
+          "focus": "CI integration — sharding, artefacts on failure, tiered pull-request versus nightly runs",
+          "resources_type": "GitHub Actions docs, real pipeline YAML"
+        },
+        {
+          "phase": "Week 7-8",
+          "focus": "Flakiness engineering: instrument flake rate, quarantine, and fix a genuinely racy test end to end",
+          "resources_type": "Engineering blogs from Google, Spotify and Microsoft on flaky tests"
+        }
+      ],
+      "common_interview_topics": [
+        "How do you decide what to automate and what to leave manual?",
+        "A flaky test you fixed — what was the real root cause?",
+        "Why is your suite structured the way it is?",
+        "How would you cut a four-hour suite to under fifteen minutes?",
+        "Playwright versus Selenium versus Cypress, with honest trade-offs",
+        "How do you keep tests passing when the UI is redesigned?"
+      ],
+      "red_flags_to_avoid": [
+        "Defending Thread.sleep or fixed waits",
+        "Treating blanket retries as flakiness management",
+        "Automating everything through the UI regardless of level",
+        "Not knowing how your suite runs in CI",
+        "Copy-pasted page objects with no abstraction rationale"
+      ]
+    },
+    {
+      "skillset": "performance",
+      "market_summary": "Performance specialists are comparatively scarce and well paid, and the role has shifted from running a pre-release load test to owning continuous performance signals. In 2026 employers expect k6 or Gatling in code, observability fluency, and the ability to argue about percentiles and capacity with engineers rather than just hand over a PDF.",
+      "must_know_tools": [
+        "k6 or Gatling for scripted, version-controlled load tests",
+        "JMeter, still ubiquitous in enterprise environments",
+        "Grafana with Prometheus for correlating load with system metrics",
+        "APM tooling — Dynatrace, New Relic, Datadog or OpenTelemetry",
+        "Browser performance tooling: Lighthouse and Core Web Vitals"
+      ],
+      "core_concepts": [
+        "Load, stress, soak, spike and breakpoint tests, and when each applies",
+        "Throughput, latency, concurrency, and Little's Law relating them",
+        "Percentiles over averages; why p99 matters at scale",
+        "Coordinated omission and open versus closed workload models",
+        "Correlation and parameterisation in scripts",
+        "Bottleneck analysis: CPU, memory, I/O, locks, pools, garbage collection",
+        "Workload modelling from production telemetry"
+      ],
+      "study_roadmap": [
+        {
+          "phase": "Week 1-2",
+          "focus": "Fundamentals and vocabulary — test types, metrics, percentiles, Little's Law",
+          "resources_type": "k6 learning materials, Brendan Gregg's systems performance writing"
+        },
+        {
+          "phase": "Week 3-4",
+          "focus": "Write and debug real scripts: correlation, parameterisation, realistic think time and ramp profiles",
+          "resources_type": "k6 or JMeter docs against a demo application"
+        },
+        {
+          "phase": "Week 5-6",
+          "focus": "Bottleneck analysis — read dashboards under load and locate the constraint before guessing",
+          "resources_type": "Grafana dashboards, APM traces, database slow query logs"
+        },
+        {
+          "phase": "Week 7-8",
+          "focus": "Capacity modelling from production data, and performance guardrails in CI",
+          "resources_type": "Your own production telemetry, CI benchmark tooling"
+        }
+      ],
+      "common_interview_topics": [
+        "Response times are fine on average but users complain — how do you investigate?",
+        "Explain a bottleneck you found and how you proved it",
+        "How do you build a realistic workload model?",
+        "What is coordinated omission and why does it matter?",
+        "How would you performance test when the test environment is a quarter of production?",
+        "What would you monitor during a canary release?"
+      ],
+      "red_flags_to_avoid": [
+        "Reporting averages only",
+        "Multiplying scaled-down results to claim production capacity",
+        "Running load tests with no view of server-side metrics",
+        "Removing think time and calling the result realistic",
+        "Treating the load tool's own limits as the system's limits"
+      ]
+    },
+    {
+      "skillset": "security",
+      "market_summary": "Security testing skills command a clear salary premium, and the demand is increasingly for engineers who can embed checks into a pipeline rather than deliver an annual report. Employers in 2026 look for OWASP fluency, hands-on Burp Suite ability, and enough understanding of cloud and supply-chain risk to reason about API and CI/CD attack surfaces.",
+      "must_know_tools": [
+        "Burp Suite Community or Professional",
+        "OWASP ZAP for automated DAST in pipelines",
+        "SAST tooling — Semgrep, SonarQube or CodeQL",
+        "SCA and dependency scanning — Dependabot, Snyk, Trivy",
+        "nmap and basic network reconnaissance",
+        "Secret scanning — gitleaks or TruffleHog"
+      ],
+      "core_concepts": [
+        "OWASP Top 10 for web and the OWASP API Security Top 10",
+        "Authentication versus authorisation; broken object-level authorisation (IDOR)",
+        "Injection classes and their real fixes — parameterisation, contextual output encoding",
+        "Session handling, cookie attributes, CSRF and SameSite",
+        "JWT and OAuth 2.0 pitfalls, and why PKCE exists",
+        "SSRF and cloud instance metadata exposure",
+        "Supply-chain risk: pinning, integrity hashes, CI secret hygiene",
+        "Threat modelling with STRIDE during design"
+      ],
+      "study_roadmap": [
+        {
+          "phase": "Week 1-2",
+          "focus": "Work the OWASP Top 10 hands-on rather than reading it — exploit each class yourself in a lab",
+          "resources_type": "PortSwigger Web Security Academy (free), OWASP Juice Shop"
+        },
+        {
+          "phase": "Week 3-4",
+          "focus": "Burp Suite proficiency: intercept, repeat, fuzz, and understand what each finding really means",
+          "resources_type": "PortSwigger labs, DVWA"
+        },
+        {
+          "phase": "Week 5-6",
+          "focus": "API and authorisation testing — IDOR, JWT handling, OAuth flows, rate limit and business-logic abuse",
+          "resources_type": "OWASP API Security Top 10, crAPI intentionally vulnerable API"
+        },
+        {
+          "phase": "Week 7-8",
+          "focus": "Pipeline integration: SAST, DAST and SCA in CI, plus triaging findings without drowning the team",
+          "resources_type": "Semgrep and ZAP documentation, your own CI configuration"
+        }
+      ],
+      "common_interview_topics": [
+        "How would you security test a login and password reset flow?",
+        "Explain IDOR and how you would find it in an API",
+        "Why are parameterised queries the fix for SQL injection?",
+        "What is the difference between SAST, DAST and SCA?",
+        "How do you triage scanner output full of false positives?",
+        "Walk me through threat modelling a new service"
+      ],
+      "red_flags_to_avoid": [
+        "Treating scanner output as findings without validating exploitability",
+        "Claiming HTTPS prevents injection or XSS",
+        "Suggesting error message suppression as a fix for injection",
+        "Confusing authentication with authorisation",
+        "Testing systems without written authorisation — say this explicitly in interviews"
+      ]
+    },
+    {
+      "skillset": "sdet",
+      "market_summary": "SDET remains the highest-paid mainstream QA track because it is a software engineering role judged by software engineering standards. In 2026 interviews you should expect a live coding exercise, a test framework design discussion, and questions about CI performance — the automation is assumed, the engineering judgement is what is being assessed.",
+      "must_know_tools": [
+        "One language to real depth — TypeScript, Python, Java or C#",
+        "Its ecosystem test runner — Vitest/Jest, pytest, JUnit 5 or xUnit",
+        "Git beyond the basics: rebase, bisect, conflict resolution",
+        "Docker and Testcontainers for real dependencies in tests",
+        "A CI platform and its caching and matrix features",
+        "Mocking and fake-service tooling — WireMock, MSW, Prism"
+      ],
+      "core_concepts": [
+        "Data structures and complexity well enough to justify a choice out loud",
+        "Dependency injection and designing for testability",
+        "Test doubles: dummy, stub, spy, mock, fake — and the cost of over-mocking",
+        "Determinism: controlling time, randomness and ordering",
+        "Concurrency and shared mutable state in test infrastructure",
+        "Property-based testing and where it beats example-based tests",
+        "Coverage as a diagnostic, never as a target",
+        "CI performance: affected-target selection, caching, sharding"
+      ],
+      "study_roadmap": [
+        {
+          "phase": "Week 1-3",
+          "focus": "Coding fluency — arrays, hash maps, strings, recursion; solve problems while narrating your reasoning",
+          "resources_type": "LeetCode Easy and Medium, NeetCode roadmap"
+        },
+        {
+          "phase": "Week 4-5",
+          "focus": "Build a small test framework yourself: layering, configuration, reporting, parallel-safe fixtures",
+          "resources_type": "Your own repository, reading open-source framework internals"
+        },
+        {
+          "phase": "Week 6-7",
+          "focus": "Real dependencies in tests with Testcontainers, plus contract testing between two services",
+          "resources_type": "Testcontainers and Pact documentation"
+        },
+        {
+          "phase": "Week 8",
+          "focus": "System design for test infrastructure — how you would test a system at scale, and how you would keep CI fast",
+          "resources_type": "Engineering blogs, mock interviews"
+        }
+      ],
+      "common_interview_topics": [
+        "Live coding: string, array or hash map problem with tests",
+        "Design a test framework for a team of thirty engineers",
+        "How would you test a rate limiter?",
+        "Explain a race condition you have debugged",
+        "Why is 100% coverage not a goal?",
+        "How would you cut CI time from ninety minutes to fifteen?"
+      ],
+      "red_flags_to_avoid": [
+        "Coding silently — interviewers assess your reasoning, not just the answer",
+        "Mocking everything and calling the result a unit test",
+        "Not knowing the complexity of code you just wrote",
+        "Framework designs with global mutable state",
+        "Dismissing production code quality as 'the developers' problem'"
+      ]
+    },
+    {
+      "skillset": "api",
+      "market_summary": "API testing is now a baseline expectation across almost every QA role rather than a specialisation, and the differentiator is contract testing and schema discipline. With microservices and event-driven architectures standard in 2026, employers value engineers who can test asynchronous flows and reason about backward compatibility, not just send requests in Postman.",
+      "must_know_tools": [
+        "Postman or Bruno for exploration and collections",
+        "A code-based client — RestAssured, requests + pytest, supertest or Playwright's APIRequestContext",
+        "JSON Schema or OpenAPI for response validation",
+        "Pact for consumer-driven contract testing",
+        "WireMock, Prism or MSW for stubbing downstream services",
+        "curl and jq for quick command-line investigation"
+      ],
+      "core_concepts": [
+        "HTTP method semantics: safe, idempotent, PUT versus PATCH",
+        "Status codes used precisely — 201, 202, 204, 400, 401, 403, 409, 422, 429",
+        "Authentication schemes: API keys, OAuth 2.0, JWT validation",
+        "Schema and contract validation versus value assertions",
+        "Pagination models and why offset paging drifts under writes",
+        "Idempotency keys and safe retry behaviour",
+        "Rate limiting, Retry-After, backoff with jitter",
+        "Testing eventual consistency in asynchronous and event-driven APIs"
+      ],
+      "study_roadmap": [
+        {
+          "phase": "Week 1-2",
+          "focus": "HTTP fundamentals and REST conventions until status code and method choices are automatic",
+          "resources_type": "MDN HTTP reference, a public API to explore"
+        },
+        {
+          "phase": "Week 3-4",
+          "focus": "Move from Postman clicking to code-based, version-controlled API tests with schema validation",
+          "resources_type": "RestAssured or pytest + requests tutorials, JSON Schema docs"
+        },
+        {
+          "phase": "Week 5-6",
+          "focus": "Stubbing, test isolation and negative testing — auth failures, malformed payloads, boundary values",
+          "resources_type": "WireMock or Prism documentation"
+        },
+        {
+          "phase": "Week 7-8",
+          "focus": "Contract testing between two services, plus asynchronous and eventual-consistency scenarios",
+          "resources_type": "Pact documentation, a small two-service sample project"
+        }
+      ],
+      "common_interview_topics": [
+        "How would you test a POST /orders endpoint thoroughly?",
+        "401 versus 403 — when does each apply?",
+        "PUT versus PATCH, with the failure mode of getting it wrong",
+        "How do you test an endpoint that returns 202 Accepted?",
+        "What is contract testing and what problem does it solve?",
+        "How would you test pagination and rate limiting?"
+      ],
+      "red_flags_to_avoid": [
+        "Only asserting on status codes and never on the response body or schema",
+        "Only testing happy paths",
+        "Being unable to explain the difference between 401 and 403",
+        "Manual Postman collections with no version control",
+        "Fixed sleeps in tests for asynchronous endpoints"
+      ]
+    },
+    {
+      "skillset": "genai",
+      "market_summary": "Testing LLM-backed features is the fastest-growing QA specialism of 2026, and demand comfortably outstrips supply because the skill set is genuinely new — deterministic assertions do not work, so evaluation replaces them. Candidates who can design an eval suite, quantify hallucination and reason about prompt injection are commanding a clear premium, and many roles now carry titles like AI Quality Engineer rather than QA.",
+      "must_know_tools": [
+        "An LLM API directly — OpenAI, Anthropic, Gemini or Groq — called from code, not just a chat window",
+        "An eval framework: Promptfoo, DeepEval, Ragas or OpenAI Evals",
+        "LLM observability and tracing: LangSmith, Langfuse or Phoenix",
+        "A vector database — pgvector, Pinecone, Chroma or Qdrant",
+        "Python with an orchestration library (LangChain or LlamaIndex), enough to read and modify a pipeline",
+        "Guardrail tooling: NeMo Guardrails, Guardrails AI, or provider-native safety filters"
+      ],
+      "core_concepts": [
+        "Tokens, context windows, temperature and top_p, and why output is non-deterministic",
+        "Property-based and semantic assertions instead of exact string matching",
+        "Eval design: golden datasets, LLM-as-judge, and calibrating a judge against human labels",
+        "Judge pitfalls — position bias, self-preference bias, inter-annotator agreement",
+        "RAG architecture, and evaluating retrieval separately from generation",
+        "Groundedness and hallucination measurement at claim level",
+        "Prompt injection, indirect injection through retrieved content, and defence in depth",
+        "Agent testing: tool permissions, trajectory evaluation, compounding error rates",
+        "Cost and latency as tested budgets — tokens per request, time to first token",
+        "Model version regression and provider fallback"
+      ],
+      "study_roadmap": [
+        {
+          "phase": "Week 1-2",
+          "focus": "Call an LLM API from code and feel the non-determinism yourself — vary temperature, hit token limits, force structured output, break the JSON parsing",
+          "resources_type": "Provider quickstarts (Groq and Gemini have free tiers), your own scratch scripts"
+        },
+        {
+          "phase": "Week 3-4",
+          "focus": "Build a real eval suite: write a golden dataset, score with an LLM judge, then check the judge against your own human labels",
+          "resources_type": "Promptfoo or DeepEval docs, Anthropic and OpenAI evaluation guides"
+        },
+        {
+          "phase": "Week 5-6",
+          "focus": "Build a small RAG app and break it deliberately — measure recall@k, then measure groundedness, and prove which component causes each bad answer",
+          "resources_type": "Ragas documentation, a local vector store, your own documents"
+        },
+        {
+          "phase": "Week 7-8",
+          "focus": "Security and agents: work through prompt injection and indirect injection hands-on, then test an agent's tool permissions and trajectory",
+          "resources_type": "OWASP Top 10 for LLM Applications, Lakera Gandalf, agent framework docs"
+        }
+      ],
+      "common_interview_topics": [
+        "How do you test a feature whose output is different every time?",
+        "How would you measure a hallucination rate and defend the number?",
+        "Explain prompt injection, and why 'tell the model to ignore it' is not a fix",
+        "How do you evaluate a RAG pipeline, and how do you tell retrieval faults from generation faults?",
+        "The provider is retiring your model version — what is your test plan?",
+        "How would you red team a customer-facing assistant?",
+        "What would you log in production to make an LLM incident diagnosable?"
+      ],
+      "red_flags_to_avoid": [
+        "Claiming temperature 0 makes output deterministic and snapshot-testable",
+        "Using an LLM judge with no human calibration and quoting its scores as fact",
+        "Treating a 2-point eval improvement on 100 cases as proof of anything",
+        "Only testing harmful prompts and never measuring over-refusal",
+        "Assuming prompt injection is solved by a well-worded system prompt",
+        "Sending real customer data to a free provider tier that trains on prompts",
+        "Talking only about using ChatGPT, with no experience of evaluating an LLM system"
+      ]
+    }
+  ]
+}

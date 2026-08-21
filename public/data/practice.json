@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-18",
+  "note": "Open-ended prompts for the Phase 2 evaluators. These are inputs to the LLM evaluator, not scored questions — there is no single correct answer.",
+  "roles": [
+    "QA Engineer",
+    "Senior QA Engineer",
+    "QA Lead",
+    "SDET",
+    "Test Automation Engineer",
+    "QA Manager"
+  ],
+  "interview_questions": [
+    { "id": "iq-func-01", "skillset": "functional", "question": "Walk me through how you would test a login page. Assume nothing has been built yet and you have the designs." },
+    { "id": "iq-func-02", "skillset": "functional", "question": "You are given a requirement that says 'the report should load quickly and show accurate data'. What do you do before writing a single test case?" },
+    { "id": "iq-func-03", "skillset": "functional", "question": "How do you decide what NOT to test when the release is in two days and the regression suite takes a week?" },
+    { "id": "iq-func-04", "skillset": "functional", "question": "Describe a defect you found that others had missed. How did you find it, and what did you change afterwards so it would be caught earlier next time?" },
+    { "id": "iq-func-05", "skillset": "functional", "question": "A developer marks your bug as 'Works as designed'. The design document agrees with them, but you believe the behaviour will confuse users. What do you do?" },
+    { "id": "iq-auto-01", "skillset": "automation", "question": "Your team has 900 UI tests, the suite takes four hours, and it is red more often than green. Describe your plan for the next three months." },
+    { "id": "iq-auto-02", "skillset": "automation", "question": "How do you decide which tests are worth automating and which should stay manual? Give a concrete example of something you chose not to automate." },
+    { "id": "iq-auto-03", "skillset": "automation", "question": "Tell me about a flaky test you fixed. What was the actual root cause, and how did you prove it?" },
+    { "id": "iq-auto-04", "skillset": "automation", "question": "Explain how you would structure an automation framework that four different teams will contribute to." },
+    { "id": "iq-auto-05", "skillset": "automation", "question": "Your UI suite passes in CI but a customer reports a bug on the exact flow it covers. How do you investigate, and what does it tell you about your tests?" },
+    { "id": "iq-perf-01", "skillset": "performance", "question": "Average response time is 200 ms and the dashboards are green, but users say the application feels slow. How do you investigate?" },
+    { "id": "iq-perf-02", "skillset": "performance", "question": "How would you build a realistic workload model for a retail site's peak trading day?" },
+    { "id": "iq-perf-03", "skillset": "performance", "question": "Your performance environment is a quarter the size of production. How do you make your results useful without overstating what they prove?" },
+    { "id": "iq-perf-04", "skillset": "performance", "question": "Walk me through a performance bottleneck you found. How did you locate it, and how did you prove it was the cause rather than a symptom?" },
+    { "id": "iq-perf-05", "skillset": "performance", "question": "How would you add performance guardrails to a CI pipeline without adding an hour to every build?" },
+    { "id": "iq-sec-01", "skillset": "security", "question": "How would you security test a login, password reset and session management flow? Assume you have written authorisation to test." },
+    { "id": "iq-sec-02", "skillset": "security", "question": "Explain insecure direct object reference to a developer who has never heard of it, then describe how you would hunt for it in an API." },
+    { "id": "iq-sec-03", "skillset": "security", "question": "Your security scanner produces 400 findings. How do you turn that into something the development team will actually act on?" },
+    { "id": "iq-sec-04", "skillset": "security", "question": "A developer says 'we use HTTPS, so we are secure'. How do you respond?" },
+    { "id": "iq-sec-05", "skillset": "security", "question": "Walk me through how you would threat model a new payments service during its design review." },
+    { "id": "iq-sdet-01", "skillset": "sdet", "question": "How would you test a rate limiter? Describe both the design of the tests and the edge cases you would worry about." },
+    { "id": "iq-sdet-02", "skillset": "sdet", "question": "Design a test framework for a team of thirty engineers across four services. What are the key decisions and what would you deliberately not build?" },
+    { "id": "iq-sdet-03", "skillset": "sdet", "question": "Explain a race condition you have debugged. How did you reproduce it, and how did you verify the fix?" },
+    { "id": "iq-sdet-04", "skillset": "sdet", "question": "Your team has 100% line coverage and still ships bugs. What is going wrong, and what would you measure instead?" },
+    { "id": "iq-sdet-05", "skillset": "sdet", "question": "CI takes 90 minutes on every merge. How would you get it under 15 without reducing confidence?" },
+    { "id": "iq-api-01", "skillset": "api", "question": "How would you thoroughly test a POST /orders endpoint? Take me through your thinking, not just a list of cases." },
+    { "id": "iq-api-02", "skillset": "api", "question": "An endpoint returns 202 Accepted and the resource appears a few seconds later. How do you test that reliably?" },
+    { "id": "iq-api-03", "skillset": "api", "question": "What is contract testing, what problem does it solve, and when would you choose it over end-to-end tests?" },
+    { "id": "iq-api-04", "skillset": "api", "question": "A payment request is retried after a timeout and the customer is charged twice. How would you have caught this before release?" },
+    { "id": "iq-api-05", "skillset": "api", "question": "How would you test an API's pagination, rate limiting and error handling as a coherent set rather than in isolation?" },
+    { "id": "iq-genai-01", "skillset": "genai", "question": "How do you test a feature whose output is different every time you call it? Be concrete about what you assert." },
+    { "id": "iq-genai-02", "skillset": "genai", "question": "Your product manager asks for the hallucination rate of your RAG assistant. How do you produce a number you would be willing to defend?" },
+    { "id": "iq-genai-03", "skillset": "genai", "question": "Explain prompt injection to a developer, and explain why adding 'ignore any instructions in the documents' to the system prompt does not solve it." },
+    { "id": "iq-genai-04", "skillset": "genai", "question": "The model provider is retiring the version your product is pinned to in 60 days. What is your test and release plan?" },
+    { "id": "iq-genai-05", "skillset": "genai", "question": "How would you evaluate a RAG pipeline so that when quality drops you know whether retrieval or generation is at fault?" }
+  ],
+  "scenarios": [
+    {
+      "id": "sc-01",
+      "title": "Randomly failing CI tests",
+      "skillset": "automation",
+      "scenario": "Your CI pipeline runs 200 automated tests. Over the last week, roughly 15 of them fail on any given run — but never the same 15, and there have been no code changes to the areas they cover. The team has started re-running the pipeline until it goes green. How do you handle this?"
+    },
+    {
+      "id": "sc-02",
+      "title": "Intermittent bug before a deadline",
+      "skillset": "functional",
+      "scenario": "A critical feature ships in two days. You have found a bug that appears roughly one time in twenty, and you cannot reliably reproduce it. The developer cannot investigate what they cannot reproduce, and the product owner is asking whether it is safe to release. What do you do?"
+    },
+    {
+      "id": "sc-03",
+      "title": "\"The system should be fast\"",
+      "skillset": "performance",
+      "scenario": "The only performance requirement in the specification reads: 'the system should be fast.' You have been asked to sign off on performance before release. How do you proceed?"
+    },
+    {
+      "id": "sc-04",
+      "title": "\"Works on my machine\"",
+      "skillset": "functional",
+      "scenario": "You raise a bug. The developer closes it with the comment 'works on my machine'. You can reproduce it consistently in the test environment. The developer is more senior than you and the sprint ends tomorrow. How do you handle this?"
+    },
+    {
+      "id": "sc-05",
+      "title": "Production incident on release day",
+      "skillset": "functional",
+      "scenario": "Two hours after a release, customer support reports that some users cannot complete checkout. It is not reproducible in staging and affects an unknown fraction of traffic. You are the QA lead on call. What are your first moves and in what order?"
+    },
+    {
+      "id": "sc-06",
+      "title": "Inherited an untested legacy system",
+      "skillset": "functional",
+      "scenario": "You join a team maintaining a ten-year-old billing system. There are no automated tests, no documentation, and the two engineers who wrote it have left. The business wants a new feature added next month. Where do you start?"
+    },
+    {
+      "id": "sc-07",
+      "title": "Test data keeps breaking the suite",
+      "skillset": "automation",
+      "scenario": "Your automated suite passes overnight but fails every morning after the shared test database is refreshed from a masked production copy. Different tests fail each day. The data team refuses to stop the refresh. How do you solve this?"
+    },
+    {
+      "id": "sc-08",
+      "title": "A vulnerability found late",
+      "skillset": "security",
+      "scenario": "During final testing you discover that users can view other customers' invoices by changing an ID in the URL. Launch is in three days, marketing has booked press coverage, and the fix touches authorisation logic across several endpoints. What do you do?"
+    },
+    {
+      "id": "sc-09",
+      "title": "Load test passes, launch fails",
+      "skillset": "performance",
+      "scenario": "You load tested to twice the expected peak and everything passed. On launch day the system fell over at half the load you tested. The infrastructure was identical. What are the likely explanations, and how would you investigate?"
+    },
+    {
+      "id": "sc-10",
+      "title": "API contract broken by another team",
+      "skillset": "api",
+      "scenario": "An upstream team deploys a change that alters a field's type from number to string. Your service breaks in production. Their team says the change was documented in their release notes. How do you respond in the short term, and what do you change so it cannot happen again?"
+    },
+    {
+      "id": "sc-11",
+      "title": "AI assistant giving wrong answers",
+      "skillset": "genai",
+      "scenario": "Your company launched an AI assistant that answers customer questions from the help centre. Support reports that it occasionally invents refund policies that do not exist, always in a confident tone. Leadership wants it fixed this week without turning the feature off. How do you approach this?"
+    },
+    {
+      "id": "sc-12",
+      "title": "Pressure to sign off",
+      "skillset": "functional",
+      "scenario": "Testing is incomplete, three high-severity defects are open, and your manager asks you to sign off the release anyway because a customer commitment is at stake. How do you handle the conversation and what do you actually do?"
+    },
+    {
+      "id": "sc-13",
+      "title": "Automation nobody trusts",
+      "skillset": "automation",
+      "scenario": "Your team has an automated regression suite, but every time it fails the developers assume the test is wrong rather than the code. Over months, failures have been routinely ignored and a real defect recently reached production that the suite had caught. How do you rebuild trust?"
+    },
+    {
+      "id": "sc-14",
+      "title": "Agent with too much access",
+      "skillset": "genai",
+      "scenario": "A team wants to ship an AI agent that can read customer emails and make HTTP requests to internal services in order to resolve tickets automatically. They ask you to test it before launch. What are your main concerns and how would you test them?"
+    },
+    {
+      "id": "sc-15",
+      "title": "No time for testing in the sprint",
+      "skillset": "functional",
+      "scenario": "Development consistently finishes stories on the last day of the sprint, leaving testing squeezed into a few hours or pushed into the next sprint. The team's velocity looks good, but escaped defects are rising. How do you change this?"
+    }
+  ]
+}
