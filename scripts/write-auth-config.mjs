@@ -16,7 +16,7 @@
 import { access, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const OUTPUT_DIR = join(process.cwd(), 'dist', 'interview-ready', 'browser');
+const OUTPUT_DIR = join(process.cwd(), 'dist', 'interview-ready-hub', 'browser');
 const OUTPUT_FILE = join(OUTPUT_DIR, 'auth-config.json');
 
 const supabaseUrl = process.env.SUPABASE_URL ?? '';

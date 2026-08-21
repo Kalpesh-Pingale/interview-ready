@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "interview-ready": {
+    "interview-ready-hub": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "interview-ready:build:production"
+              "buildTarget": "interview-ready-hub:build:production"
             },
             "development": {
-              "buildTarget": "interview-ready:build:development"
+              "buildTarget": "interview-ready-hub:build:development"
             }
           },
           "defaultConfiguration": "development"

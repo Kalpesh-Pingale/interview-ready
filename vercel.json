@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build:vercel",
-  "outputDirectory": "dist/interview-ready/browser",
+  "outputDirectory": "dist/interview-ready-hub/browser",
   "headers": [
     {
       "source": "/data/(.*)",
